@@ -4,6 +4,8 @@ import { Text, View } from "react-native";
 import { type Community, currentMemberId, plans } from "@/data/demo";
 import { cardBadges, isMember, locationLabel, upcomingPlan } from "@/lib/communityCards";
 import { useThemeColors } from "@/lib/theme";
+import { type } from "@/lib/typography";
+import { cn } from "@/lib/utils";
 import { CardIcon } from "./CardIcon";
 import { CardMedia } from "./CardMedia";
 import { FigmaIcon } from "./FigmaIcon";
@@ -13,15 +15,15 @@ function FooterAction({ icon, size, label }: { icon: "share" | "saved"; size: nu
   const colors = useThemeColors();
   return <View accessible accessibilityLabel={`${label}, coming later`} className="min-h-[44px] flex-1 flex-row items-center justify-center gap-2 rounded-[12px]" style={{ backgroundColor: colors.lowChip }}>
     {icon === "share" ? <CardIcon name="share" size={size} /> : <FigmaIcon name={icon} width={size} />}
-    <Text className="font-jakarta-medium text-[14px] leading-[20px]" style={{ color: colors.lowBody }}>{label}</Text>
+    <Text className={type.chip} style={{ color: colors.lowBody }}>{label}</Text>
   </View>;
 }
 
 function Fact({ icon, label, describe }: { icon: "members" | "location"; label: string; describe?: string }) {
   const colors = useThemeColors();
-  return <View accessible accessibilityLabel={describe ?? label} className="min-h-[32px] flex-row items-center gap-2 rounded-[10px] px-2 py-1" style={{ backgroundColor: colors.lowChip }}>
+  return <View accessible accessibilityLabel={describe ?? label} className="min-h-[36px] flex-row items-center gap-2 rounded-[10px] px-2 py-1" style={{ backgroundColor: colors.lowChip }}>
     {icon === "location" ? <FigmaIcon name="location" width={16} /> : <CardIcon name={icon} size={16} />}
-    <Text className="font-jakarta-medium text-[14px] leading-[20px]" style={{ color: colors.lowBody }}>{label}</Text>
+    <Text className={type.chip} style={{ color: colors.lowBody }}>{label}</Text>
   </View>;
 }
 
@@ -46,25 +48,25 @@ export function CommunityCard({ community, reason }: { community: Community; rea
         <View className="flex-row flex-wrap gap-2">
           {community.tags.map((tag) => <Pill key={tag} label={tag} />)}
         </View>
-        <Text accessibilityRole="header" numberOfLines={2} className="mt-3 font-jakarta-semibold text-[20px] leading-[28px] text-ink">{community.name}</Text>
+        <Text accessibilityRole="header" numberOfLines={2} className={cn(type.cardTitle, "mt-3 text-ink")}>{community.name}</Text>
         <View className="mt-2 flex-row flex-wrap gap-2">
           <Fact icon="members" label={`${community.memberCount} members`} />
           <Fact icon="location" label={location} describe={member ? `Location: ${location}` : "Location hidden until accepted"} />
         </View>
         {next ? <View testID={`upcoming-${community.id}`} className="mt-3 flex-row items-center gap-3 rounded-[12px] border-[1px] p-3" style={{ borderColor: colors.lowOutline }}>
-          <View className="h-[48px] w-[48px] overflow-hidden rounded-[10px] bg-low-media">
+          <View className="h-[56px] w-[56px] overflow-hidden rounded-[10px] bg-low-media">
             {community.photo !== undefined ? <Image source={community.extraPhotos?.[0] ?? community.photo} style={{ width: "100%", height: "100%" }} contentFit="cover" accessibilityLabel={`Activity image for ${next.title}`} /> : <View className="flex-1 items-center justify-center"><CardIcon name="calendar" size={24} /></View>}
           </View>
-          <View className="flex-1 gap-1">
-            <Text className="font-jakarta-medium text-[12px] leading-[16px]" style={{ color: colors.lowMuted }}>Upcoming Plan</Text>
-            <Text numberOfLines={2} className="font-jakarta-medium text-[14px] leading-[20px] text-ink">{next.title}</Text>
-            <Text className="font-jakarta text-[12px] leading-[18px]" style={{ color: colors.lowMuted }}>{date} · {time}</Text>
+          <View className="flex-1 gap-[2px]">
+            <Text className={type.badge} style={{ color: colors.lowMuted }}>Upcoming Plan</Text>
+            <Text numberOfLines={2} className={cn(type.supportingStrong, "text-ink")}>{next.title}</Text>
+            <Text className={type.meta} style={{ color: colors.lowMuted }}>{date} · {time}</Text>
           </View>
         </View> : null}
-        <Text numberOfLines={3} ellipsizeMode="tail" className="mt-3 font-jakarta text-[14px] leading-[22px]" style={{ color: colors.lowBody }}>{community.about}</Text>
+        <Text numberOfLines={3} ellipsizeMode="tail" className={cn(type.body, "mt-3")} style={{ color: colors.lowBody }}>{community.about}</Text>
         {reason !== undefined ? <View className="mt-3 flex-row items-center gap-2 rounded-[12px] bg-brand/10 px-3 py-2">
           <FigmaIcon name="discovery" width={20} tone="brand" />
-          <Text className="flex-1 font-jakarta-medium text-[13px] leading-[18px]" style={{ color: colors.lowBody }}>{reason}</Text>
+          <Text className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>{reason}</Text>
         </View> : null}
         <View testID={`actions-${community.id}`} className="mt-4 flex-row gap-2 border-t-[1px] pt-3" style={{ borderColor: colors.lowOutline }}>
           <FooterAction icon="share" size={20} label="Share" />

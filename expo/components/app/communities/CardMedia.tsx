@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { Pressable, ScrollView, type ScrollViewInstance, StyleSheet, Text, View, type ViewInstance } from "react-native";
 import type { Community } from "@/data/demo";
 import { useThemeColors } from "@/lib/theme";
+import { type } from "@/lib/typography";
 import { cn } from "@/lib/utils";
 import { CardIcon } from "./CardIcon";
 import { FigmaIcon } from "./FigmaIcon";
@@ -32,7 +33,7 @@ export function CardMedia({ community }: { community: Community }) {
   }}>
     {media.length === 0 ? <View className="flex-1 items-center justify-center gap-3">
       <FigmaIcon name={topicIcon[community.areas[0] ?? "Social"]} width={56} />
-      <Text className="font-jakarta text-[14px]" style={{ color: colors.lowMuted }}>Community photo coming soon</Text>
+      <Text className={type.supporting} style={{ color: colors.lowMuted }}>Community photo coming soon</Text>
     </View> : <ScrollView ref={scroll} horizontal pagingEnabled showsHorizontalScrollIndicator={false}
       testID={`media-${community.id}`} onScroll={({ nativeEvent }) => {
         if (width > 0) setIndex(Math.min(media.length - 1, Math.max(0, Math.round(nativeEvent.contentOffset.x / width))));
@@ -42,7 +43,7 @@ export function CardMedia({ community }: { community: Community }) {
           accessibilityLabel={`${community.name}, ${item.video ? "demo video thumbnail" : `photo ${i + 1}`}`} />
         {item.video ? <View className="absolute bottom-[64px] left-4 right-4 items-center gap-2">
           <View className="h-[52px] w-[52px] items-center justify-center rounded-full bg-paper"><CardIcon name="play" size={28} onPhoto /></View>
-          <Text className="rounded-full bg-charcoal px-3 py-1 font-jakarta-medium text-[12px] text-paper">Video preview · Demo thumbnail</Text>
+          <Text className="rounded-full bg-charcoal px-3 py-1 font-jakarta-medium text-[13px] leading-[18px] text-paper">Video preview · Demo thumbnail</Text>
         </View> : null}
       </View>) : null}
     </ScrollView>}

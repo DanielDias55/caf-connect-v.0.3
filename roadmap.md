@@ -12,3 +12,5 @@
 - Completed: approved community card refinements, compact icon facts, upcoming plan section, membership and first-timer labels, extra photos and a labelled mock video thumbnail. Checked in Quick view (light/dark and tablet) and media paging on iPhone. Android and larger system text not checked; detail, Save and Share actions remain deferred.
 
 - Completed: Discover / My communities switch (joined communities only under My communities), location box hidden until accepted, photos draggable with a mouse in Quick view. Checked in Quick view (light and dark), not on phone simulators. Open question for the user: search by neighbourhood and the distance filter still work on communities whose location is hidden.
+
+- Completed: larger type scale on the Communities page through shared text styles (title 26, headings 20, card titles 18, body 16), with the subtitle moved under the title row. Checked in Quick view at 390 and 360 wide (light and dark); not on phone simulators, not with enlarged system text, and the two filter panels still use their earlier sizes.

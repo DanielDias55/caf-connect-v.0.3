@@ -9,6 +9,7 @@ import { communitySearch, useCommunitySearch } from "@/lib/communitySearch";
 import { suggestCommunities } from "@/lib/communitySuggestions";
 import { useThemeColors } from "@/lib/theme";
 import { withChosen } from "@/lib/topicRanking";
+import { type } from "@/lib/typography";
 import { topicUsage, useTopicUsage } from "@/lib/topicUsage";
 import { cn } from "@/lib/utils";
 
@@ -26,10 +27,10 @@ export const SEARCH_PATH =
 export const COMMUNITIES_MARGIN = 18;
 
 function SectionHeading({ title, link, onLink }: { title: string; link?: string; onLink?: () => void }) {
-  const label = <Text className="font-jakarta-medium text-[12px] leading-[15px] text-brand-deep underline">{link}</Text>;
+  const label = <Text className={cn(type.chip, "text-brand-deep underline")}>{link}</Text>;
   return (
-    <View className="flex-row items-center justify-between gap-3">
-      <Text accessibilityRole="header" className="flex-1 font-jakarta-medium text-[14px] leading-[18px] text-ink">
+    <View className="flex-row items-center justify-between gap-2">
+      <Text accessibilityRole="header" className={cn(type.sectionHeading, "flex-1 text-ink")}>
         {title}
       </Text>
       {link === undefined ? null : onLink === undefined ? (
@@ -40,7 +41,7 @@ function SectionHeading({ title, link, onLink }: { title: string; link?: string;
           accessibilityRole="button"
           accessibilityLabel={link}
           onPress={onLink}
-          className="-my-[13px] min-h-[44px] justify-center pl-3 active:opacity-60"
+          className="-my-[9px] min-h-[44px] justify-center pl-2 active:opacity-60"
         >
           {label}
         </Pressable>
@@ -91,34 +92,33 @@ export function CommunitiesHeader({
   const bleedContent = { paddingHorizontal: COMMUNITIES_MARGIN };
   return (
     <View>
-      <View className="flex-row items-start justify-between">
-        <View className="flex-1 gap-1">
-          <Text accessibilityRole="header" className="font-jakarta-medium text-[20px] leading-[25px] text-ink">
-            Communities
-          </Text>
-          <Text className="font-jakarta text-[14px] leading-[20px]" style={{ color: colors.lowMuted }}>{mine ? "Communities you belong to" : "Discover local communities near you"}</Text>
-        </View>
-        <View className="flex-row items-start gap-3">
+      <View className="flex-row items-center justify-between">
+        <Text accessibilityRole="header" className={cn(type.pageTitle, "flex-1 text-ink")}>
+          Communities
+        </Text>
+        <View className="flex-row items-center gap-3 pl-3">
           <FigmaIcon name="location" width={28} height={26} />
           <FigmaIcon name="savedCommunities" width={24} />
           <FigmaIcon name="settings" width={24} />
         </View>
       </View>
+      {/* Under the title row, at full width, so it stays on one line beside nothing. */}
+      <Text className={cn(type.supporting, "mt-1")} style={{ color: colors.lowMuted }}>{mine ? "Communities you belong to" : "Discover local communities near you"}</Text>
 
       <ViewToggle view={view} onChange={onView} joined={joined} />
       {mine ? (
-        <View className="-mb-2 mt-5">
+        <View className="-mb-2 mt-6">
           <SectionHeading title={joined === 1 ? "You belong to 1 community" : `You belong to ${joined} communities`} />
         </View>
       ) : (
       <>
       <View
         onLayout={({ nativeEvent: { layout } }) => setSearchBottom(layout.y + layout.height)}
-        className="mt-5 min-h-[44px] flex-row rounded-[14px] border-[1px] bg-low-field"
+        className="mt-5 min-h-[48px] flex-row rounded-[14px] border-[1px] bg-low-field"
         style={[{ borderColor: colors.lowOutline }, open ? { borderBottomLeftRadius: 0, borderBottomRightRadius: 0 } : undefined]}
       >
         <View className="flex-1 flex-row items-center gap-3 pl-4">
-          <Svg width={14} height={14} viewBox="0 0 14 14" fill="none">
+          <Svg width={16} height={16} viewBox="0 0 14 14" fill="none">
             <Path d={SEARCH_PATH} fill={colors.iconTint} />
           </Svg>
           <TextInput
@@ -133,7 +133,7 @@ export function CommunitiesHeader({
             returnKeyType="search"
             autoCorrect={false}
             autoCapitalize="none"
-            className="min-h-[44px] flex-1 py-0 font-jakarta text-[14px] text-ink"
+            className="min-h-[48px] flex-1 py-0 font-jakarta text-[16px] text-ink"
           />
           {query !== "" ? (
             <Pressable
@@ -151,12 +151,12 @@ export function CommunitiesHeader({
           accessibilityRole="button"
           accessibilityLabel={activeCount > 0 ? `Filters, ${activeCount} active` : "Filters"}
           onPress={() => router.push("/community-filters")}
-          className="min-h-[44px] w-[48px] items-center justify-center active:opacity-60"
+          className="min-h-[48px] w-[48px] items-center justify-center active:opacity-60"
         >
           <FigmaIcon name="sort" width={20} />
           {activeCount > 0 ? (
-            <View className="absolute right-[4px] top-[4px] h-[18px] min-w-[18px] items-center justify-center rounded-full bg-ink px-1">
-              <Text className="font-jakarta-semibold text-[11px] leading-[14px] text-low-card">{activeCount}</Text>
+            <View className="absolute right-[4px] top-[4px] min-h-[20px] min-w-[20px] items-center justify-center rounded-full bg-ink px-1">
+              <Text className="font-jakarta-semibold text-[12px] leading-[16px] text-low-card">{activeCount}</Text>
             </View>
           ) : null}
         </Pressable>
@@ -177,20 +177,20 @@ export function CommunitiesHeader({
               accessibilityRole="button"
               accessibilityLabel={`Remove filter: ${filter.label}`}
               onPress={() => communitySearch.setFilters(filter.without)}
-              hitSlop={{ top: 6, bottom: 6 }}
+              hitSlop={{ top: 4, bottom: 4 }}
               style={{ backgroundColor: colors.lowSelected, borderColor: colors.lowSelectedOutline }}
-              className="min-h-[32px] flex-row items-center gap-1 rounded-full border-[1px] pl-3 pr-2 active:opacity-80"
+              className="min-h-[36px] flex-row items-center gap-1 rounded-full border-[1px] pl-3 pr-2 active:opacity-80"
             >
-              <Text className="font-jakarta-medium text-[12px] leading-[16px]" style={{ color: colors.lowSelectedText }}>
+              <Text className={type.chip} style={{ color: colors.lowSelectedText }}>
                 {filter.label}
               </Text>
-              <Glyph name="close" size={14} color={colors.lowSelectedText} />
+              <Glyph name="close" size={16} color={colors.lowSelectedText} />
             </Pressable>
           ))}
         </ScrollView>
       ) : null}
 
-      <View className="mt-5">
+      <View className="mt-6">
         <SectionHeading title="What are you looking for?" link="Explore all" onLink={() => router.push("/community-topics")} />
       </View>
       <ScrollView
@@ -222,7 +222,7 @@ export function CommunitiesHeader({
               )}
             >
               <FigmaIcon name={topicIcon[area]} width={20} tone={selected ? "selected" : "brand"} />
-              <Text className="font-jakarta-medium text-[14px] leading-[20px]" style={{ color: selected ? colors.lowSelectedText : colors.iconTint }}>
+              <Text className={type.chip} style={{ color: selected ? colors.lowSelectedText : colors.iconTint }}>
                 {area}
               </Text>
               {selected ? <Glyph name="close" size={16} color={colors.lowSelectedText} /> : null}
@@ -234,7 +234,7 @@ export function CommunitiesHeader({
       <View className="mt-5 h-[1px]" style={{ backgroundColor: colors.lowOutline }} />
 
       {/* The list adds 20 below the header; -8 brings the first card to 12 under its heading. */}
-      <View className="-mb-2 mt-5">
+      <View className="-mb-2 mt-6">
         {results === undefined ? (
           <SectionHeading title="Communities for you" link="All communities" />
         ) : (

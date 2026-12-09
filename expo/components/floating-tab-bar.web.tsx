@@ -5,6 +5,7 @@ import { Platform, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useThemeColors } from "@/lib/theme";
+import { tabLabel } from "@/lib/typography";
 
 import type { TabAction } from "./tab-action-shared";
 
@@ -157,9 +158,7 @@ export function FloatingTabBar({
                 </View>
                 <Text
                   style={{
-                    fontSize: 12,
-                    lineHeight: 16,
-                    fontFamily: "PlusJakartaSans_600SemiBold",
+                    ...tabLabel,
                     color: tint,
                   }}
                 >

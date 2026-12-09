@@ -12,6 +12,8 @@ import { countActiveFilters, filterCommunities, relaxations } from "@/lib/commun
 import { communitySearch, useCommunitySearch } from "@/lib/communitySearch";
 import { readable } from "@/lib/layout";
 import { useThemeColors } from "@/lib/theme";
+import { type } from "@/lib/typography";
+import { cn } from "@/lib/utils";
 import { topicUsage } from "@/lib/topicUsage";
 
 interface Row {
@@ -34,10 +36,10 @@ function NoResults() {
   const ways = relaxations(discoverCommunities, query, filters);
   return (
     <View className="items-center rounded-[20px] border-[1px] bg-low-card px-5 py-8" style={{ borderColor: colors.lowOutline }}>
-      <Text className="text-center font-jakarta-semibold text-[16px] leading-[22px] text-ink">
+      <Text className={cn(type.cardTitle, "text-center text-ink")}>
         {text === "" ? "No communities match" : `No communities match “${text}”`}
       </Text>
-      <Text className="mt-1 text-center font-jakarta text-[14px] leading-[20px]" style={{ color: colors.lowMuted }}>
+      <Text className={cn(type.supporting, "mt-1 text-center")} style={{ color: colors.lowMuted }}>
         {ways.length > 0 ? "One change would bring some back:" : "Try a different search or remove some filters."}
       </Text>
       {ways.length > 0 ? (
@@ -54,8 +56,8 @@ function NoResults() {
               className="min-h-[44px] flex-row items-center justify-between gap-3 rounded-[14px] border-[1px] px-4 py-2 active:opacity-70"
               style={{ borderColor: colors.lowOutline }}
             >
-              <Text className="flex-1 font-jakarta-medium text-[14px] leading-[20px] text-ink">{way.label}</Text>
-              <Text className="font-jakarta text-[12px] leading-[16px]" style={{ color: colors.lowMuted }}>
+              <Text className={cn(type.chip, "flex-1 text-ink")}>{way.label}</Text>
+              <Text className={type.meta} style={{ color: colors.lowMuted }}>
                 {way.count === 1 ? "shows 1" : `shows ${way.count}`}
               </Text>
             </Pressable>
@@ -65,9 +67,9 @@ function NoResults() {
       <Pressable
         accessibilityRole="button"
         onPress={communitySearch.clear}
-        className="mt-5 min-h-[44px] items-center justify-center rounded-[14px] bg-ink px-5 active:opacity-80"
+        className="mt-5 min-h-[48px] items-center justify-center rounded-[14px] bg-ink px-5 active:opacity-80"
       >
-        <Text className="font-jakarta-semibold text-[14px] leading-[20px] text-low-card">Clear search and filters</Text>
+        <Text className={cn(type.action, "text-low-card")}>Clear search and filters</Text>
       </Pressable>
     </View>
   );
@@ -79,16 +81,16 @@ function NoneJoined({ onDiscover }: { onDiscover: () => void }) {
   const colors = useThemeColors();
   return (
     <View className="items-center rounded-[20px] border-[1px] bg-low-card px-5 py-8" style={{ borderColor: colors.lowOutline }}>
-      <Text className="text-center font-jakarta-semibold text-[16px] leading-[22px] text-ink">No communities yet</Text>
-      <Text className="mt-1 text-center font-jakarta text-[14px] leading-[20px]" style={{ color: colors.lowMuted }}>
+      <Text className={cn(type.cardTitle, "text-center text-ink")}>No communities yet</Text>
+      <Text className={cn(type.supporting, "mt-1 text-center")} style={{ color: colors.lowMuted }}>
         Communities you join will be kept here.
       </Text>
       <Pressable
         accessibilityRole="button"
         onPress={onDiscover}
-        className="mt-5 min-h-[44px] items-center justify-center rounded-[14px] bg-ink px-5 active:opacity-80"
+        className="mt-5 min-h-[48px] items-center justify-center rounded-[14px] bg-ink px-5 active:opacity-80"
       >
-        <Text className="font-jakarta-semibold text-[14px] leading-[20px] text-low-card">Discover communities</Text>
+        <Text className={cn(type.action, "text-low-card")}>Discover communities</Text>
       </Pressable>
     </View>
   );

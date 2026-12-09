@@ -1,6 +1,7 @@
 import { Pressable, Text, View } from "react-native";
 
 import { useThemeColors } from "@/lib/theme";
+import { type } from "@/lib/typography";
 
 export type CommunitiesView = "discover" | "mine";
 
@@ -31,12 +32,12 @@ export function ViewToggle({ view, onChange, joined }: { view: CommunitiesView; 
             }}
             className="min-h-[44px] flex-1 flex-row items-center justify-center gap-2 rounded-full border-[1px] px-3 active:opacity-80"
           >
-            <Text numberOfLines={1} className="font-jakarta-medium text-[14px] leading-[20px]" style={{ color }}>
+            <Text numberOfLines={1} className={type.chip} style={{ color }}>
               {option.label}
             </Text>
             {option.count === undefined ? null : (
-              <View className="min-w-[22px] items-center rounded-full px-[6px] py-[1px]" style={{ backgroundColor: colors.lowCard }}>
-                <Text className="font-jakarta-semibold text-[12px] leading-[16px]" style={{ color }}>
+              <View className="min-w-[24px] items-center rounded-full px-[6px] py-[1px]" style={{ backgroundColor: colors.lowCard }}>
+                <Text className={type.badge} style={{ color }}>
                   {option.count}
                 </Text>
               </View>

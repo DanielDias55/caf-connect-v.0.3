@@ -42,7 +42,7 @@ export function SearchSuggestions({
             accessibilityRole="button"
             accessibilityLabel={`${suggestion.label}, ${isCommunity ? "community" : "topic"}`}
             onPress={() => onPick(suggestion)}
-            className="min-h-[48px] flex-row items-center gap-3 px-4 active:bg-low-background"
+            className="min-h-[52px] flex-row items-center gap-3 px-4 active:bg-low-background"
           >
             {isCommunity && suggestion.community.photo !== undefined ? (
               <Image source={suggestion.community.photo} style={{ width: 28, height: 28, borderRadius: 8 }} contentFit="cover" />
@@ -53,7 +53,7 @@ export function SearchSuggestions({
                 </Svg>
               </View>
             )}
-            <Text numberOfLines={1} className="flex-1 font-jakarta text-[14px] leading-[20px]" style={{ color: colors.lowBody }}>
+            <Text numberOfLines={1} className="flex-1 font-jakarta text-[16px] leading-[24px]" style={{ color: colors.lowBody }}>
               {suggestion.label.slice(0, start)}
               <Text className="bg-brand/20 font-jakarta-semibold text-ink">{suggestion.label.slice(start, end)}</Text>
               {suggestion.label.slice(end)}
