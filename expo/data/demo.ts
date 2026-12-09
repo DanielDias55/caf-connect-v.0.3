@@ -12,7 +12,7 @@ export type Interest =
   | "Football"
   | "Photography"
   | "Cooking"
-  | "Surf"
+  | "Sea swimming"
   | "Volunteering";
 
 export interface Member {
@@ -50,16 +50,16 @@ export interface Plan {
   interests: Interest[];
 }
 
-export const city = "Lisbon";
+export const city = "Aarhus";
 
 export const members: Member[] = [
   { id: "m1", name: "Lena Hoffmann", from: "Munich, Germany", kind: "newcomer", interests: ["Coffee", "Hiking", "Photography"] },
-  { id: "m2", name: "Tiago Marques", from: "Lisbon", kind: "local", interests: ["Surf", "Live music", "Language exchange"] },
+  { id: "m2", name: "Mads Kjær", from: "Aarhus", kind: "local", interests: ["Sea swimming", "Live music", "Language exchange"] },
   { id: "m3", name: "Aiko Tanaka", from: "Osaka, Japan", kind: "newcomer", interests: ["Cooking", "Board games", "Language exchange"] },
-  { id: "m4", name: "Inês Carvalho", from: "Lisbon", kind: "local", interests: ["Volunteering", "Coffee", "Hiking"] },
-  { id: "m5", name: "Mateo Ruiz", from: "Valencia, Spain", kind: "newcomer", interests: ["Football", "Live music", "Surf"] },
+  { id: "m4", name: "Freja Nielsen", from: "Aarhus", kind: "local", interests: ["Volunteering", "Coffee", "Hiking"] },
+  { id: "m5", name: "Mateo Ruiz", from: "Valencia, Spain", kind: "newcomer", interests: ["Football", "Live music", "Sea swimming"] },
   { id: "m6", name: "Sofia Lindqvist", from: "Gothenburg, Sweden", kind: "newcomer", interests: ["Photography", "Coffee", "Cooking"] },
-  { id: "m7", name: "Rui Almeida", from: "Porto", kind: "local", interests: ["Board games", "Football", "Coffee"] },
+  { id: "m7", name: "Rasmus Holm", from: "Aalborg", kind: "local", interests: ["Board games", "Football", "Coffee"] },
 ];
 
 /** The person using the app in demo mode. */
@@ -68,10 +68,10 @@ export const currentMemberId = "m1";
 export const communities: Community[] = [
   {
     id: "c1",
-    name: "Erasmus Lisboa",
+    name: "Erasmus Aarhus",
     kind: "established",
     about: "Weekly meet-ups for exchange students arriving this semester, run by returning students.",
-    neighbourhood: "Saldanha",
+    neighbourhood: "Universitetsparken",
     memberCount: 412,
     interests: ["Language exchange", "Live music", "Coffee"],
     organiserId: "m4",
@@ -80,40 +80,40 @@ export const communities: Community[] = [
     id: "c2",
     name: "Tandem Tuesdays",
     kind: "informal",
-    about: "Swap Portuguese for your own language over a coffee. Any level, no sign-up.",
-    neighbourhood: "Príncipe Real",
+    about: "Swap Danish for your own language over a coffee. Any level, no sign-up.",
+    neighbourhood: "Latin Quarter",
     memberCount: 86,
     interests: ["Language exchange", "Coffee"],
     organiserId: "m2",
   },
   {
     id: "c3",
-    name: "Sintra Trail Crew",
+    name: "Marselis Trail Crew",
     kind: "informal",
-    about: "Easy weekend hikes by train from Rossio. We wait for everyone.",
-    neighbourhood: "Rossio",
+    about: "Easy weekend walks through the Marselisborg forests, starting from Tangkrogen. We wait for everyone.",
+    neighbourhood: "Marselisborg",
     memberCount: 53,
     interests: ["Hiking", "Photography"],
     organiserId: "m4",
   },
   {
     id: "c4",
-    name: "Dice & Pastéis",
+    name: "Dice & Kanelsnegle",
     kind: "informal",
-    about: "Board games and pastries on Thursday evenings. Beginners get a teacher.",
-    neighbourhood: "Graça",
+    about: "Board games and cinnamon rolls on Thursday evenings. Beginners get a teacher.",
+    neighbourhood: "Midtbyen",
     memberCount: 38,
     interests: ["Board games", "Coffee"],
     organiserId: "m7",
   },
   {
     id: "c5",
-    name: "Caparica Dawn Patrol",
+    name: "Risskov Morning Dip",
     kind: "established",
-    about: "Shared rides to Costa da Caparica for early surf, boards to borrow.",
-    neighbourhood: "Cais do Sodré",
+    about: "We cycle out together for an early swim at Den Permanente, all year round.",
+    neighbourhood: "Risskov",
     memberCount: 124,
-    interests: ["Surf"],
+    interests: ["Sea swimming"],
     organiserId: "m2",
   },
 ];
@@ -129,11 +129,11 @@ function inDays(days: number, hour: number, minute = 0): string {
 export const plans: Plan[] = [
   {
     id: "p1",
-    title: "Coffee and Portuguese basics",
+    title: "Coffee and Danish basics",
     about: "An hour of everyday phrases with two locals. Bring a question you could not ask this week.",
     startsAt: inDays(1, 18, 30),
-    place: "Copenhagen Coffee Lab",
-    neighbourhood: "Príncipe Real",
+    place: "La Cabra, Graven",
+    neighbourhood: "Latin Quarter",
     hostId: "m2",
     communityId: "c2",
     spots: 10,
@@ -142,11 +142,11 @@ export const plans: Plan[] = [
   },
   {
     id: "p2",
-    title: "Sunset at Miradouro da Graça",
-    about: "Meet at the kiosk, watch the light go over the castle, then dinner for whoever is hungry.",
+    title: "Sunset on Salling Rooftop",
+    about: "Meet by the Skywalk, watch the light go over the harbour, then dinner for whoever is hungry.",
     startsAt: inDays(2, 17, 0),
-    place: "Miradouro da Graça",
-    neighbourhood: "Graça",
+    place: "Salling Rooftop",
+    neighbourhood: "Midtbyen",
     hostId: "m4",
     spots: 15,
     attendeeIds: ["m1", "m6"],
@@ -155,10 +155,10 @@ export const plans: Plan[] = [
   {
     id: "p3",
     title: "Catan night for beginners",
-    about: "Three tables, one teacher each. Pastries from the bakery next door.",
+    about: "Three tables, one teacher each. Cinnamon rolls from the bakery next door.",
     startsAt: inDays(3, 19, 30),
-    place: "Café da Garagem",
-    neighbourhood: "Graça",
+    place: "Aarhus Brætspilscafé",
+    neighbourhood: "Midtbyen",
     hostId: "m7",
     communityId: "c4",
     spots: 12,
@@ -167,11 +167,11 @@ export const plans: Plan[] = [
   },
   {
     id: "p4",
-    title: "Sintra forest loop, 9 km",
-    about: "Train from Rossio at 9:11. Easy pace, bring water and a rain jacket.",
+    title: "Forest walk to Moesgaard, 9 km",
+    about: "Along the coast through Marselisborg forest. Easy pace, bring water and a rain jacket.",
     startsAt: inDays(5, 9, 0),
-    place: "Rossio station, main hall",
-    neighbourhood: "Rossio",
+    place: "Tangkrogen, by the marina",
+    neighbourhood: "Marselisborg",
     hostId: "m4",
     communityId: "c3",
     spots: 14,
@@ -180,11 +180,11 @@ export const plans: Plan[] = [
   },
   {
     id: "p5",
-    title: "Five-a-side at Alvalade",
-    about: "Mixed teams, all levels. We split the pitch fee between whoever plays.",
+    title: "Five-a-side at Frederiksbjerg",
+    about: "Mixed teams, all levels. We split the hall fee between whoever plays.",
     startsAt: inDays(6, 20, 0),
-    place: "Estádio Universitário, pitch 3",
-    neighbourhood: "Alvalade",
+    place: "Frederiksbjerg Idrætscenter",
+    neighbourhood: "Frederiksbjerg",
     hostId: "m5",
     spots: 10,
     attendeeIds: ["m7", "m2"],
@@ -195,8 +195,8 @@ export const plans: Plan[] = [
     title: "Cook a dish from home",
     about: "Everyone brings one dish and its story. Shared kitchen, shared table.",
     startsAt: inDays(8, 19, 0),
-    place: "Residência Saldanha, common kitchen",
-    neighbourhood: "Saldanha",
+    place: "Skjoldhøjkollegiet, common kitchen",
+    neighbourhood: "Brabrand",
     hostId: "m3",
     communityId: "c1",
     spots: 8,
