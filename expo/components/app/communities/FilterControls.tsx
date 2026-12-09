@@ -5,6 +5,9 @@ import Svg, { Path } from "react-native-svg";
 import { useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
+import { FigmaIcon } from "./FigmaIcon";
+import type { CommunityIconName } from "./icons";
+
 /** A small line glyph for the filter controls: the close cross and the tick. */
 export function Glyph({ name, size, color }: { name: "close" | "check"; size: number; color: string }) {
   return (
@@ -58,11 +61,14 @@ export function ChoicePill({
   selected,
   onPress,
   kind,
+  icon,
 }: {
   label: string;
   selected: boolean;
   onPress: () => void;
   kind: "radio" | "checkbox";
+  /** A line icon in front of the label: the accent when not chosen, the text colour when chosen. */
+  icon?: CommunityIconName;
 }) {
   const colors = useThemeColors();
   return (
@@ -71,12 +77,16 @@ export function ChoicePill({
       accessibilityLabel={label}
       accessibilityState={kind === "radio" ? { selected } : { checked: selected }}
       onPress={onPress}
-      className="min-h-[44px] items-center justify-center rounded-full border-[1px] px-4 active:opacity-80"
+      className={cn(
+        "min-h-[44px] flex-row items-center justify-center gap-2 rounded-full border-[1px] pr-4 active:opacity-80",
+        icon === undefined ? "pl-4" : "pl-3",
+      )}
       style={{
         backgroundColor: selected ? colors.lowSelected : colors.lowCard,
         borderColor: selected ? colors.lowSelectedOutline : colors.lowOutline,
       }}
     >
+      {icon === undefined ? null : <FigmaIcon name={icon} width={20} tone={selected ? "selected" : "brand"} />}
       <Text className="font-jakarta-medium text-[14px] leading-[20px]" style={{ color: selected ? colors.lowSelectedText : colors.iconTint }}>
         {label}
       </Text>

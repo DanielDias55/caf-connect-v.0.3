@@ -102,16 +102,19 @@ export default function RootLayout() {
                       ...platformStackOptions,
                     }}
                   >
-                    <Stack.Screen
-                      name="community-filters"
-                      // The panel draws itself over the blurred page and slides in on its own, so the screen is see-through and unanimated.
-                      options={{
-                        presentation: "transparentModal",
-                        animation: "none",
-                        gestureEnabled: false,
-                        contentStyle: { backgroundColor: "transparent" },
-                      }}
-                    />
+                    {/* Each panel draws itself over the blurred page and slides in on its own, so the screens are see-through and unanimated. */}
+                    {["community-filters", "community-topics"].map((name) => (
+                      <Stack.Screen
+                        key={name}
+                        name={name}
+                        options={{
+                          presentation: "transparentModal",
+                          animation: "none",
+                          gestureEnabled: false,
+                          contentStyle: { backgroundColor: "transparent" },
+                        }}
+                      />
+                    ))}
                   </Stack>
                 </ExpandHost>
                 <ToastHost />

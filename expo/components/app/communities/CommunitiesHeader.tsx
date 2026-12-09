@@ -3,8 +3,8 @@ import { useRef, useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, type TextInputInstance, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 
-import { categoryArea, communities, communityCategories, type CommunityCategory } from "@/data/demo";
-import { countActiveFilters, removableFilters, toggleArea } from "@/lib/communityFilters";
+import { categoryArea, communities, communityCategories } from "@/data/demo";
+import { countPreferences, removableFilters, toggleArea } from "@/lib/communityFilters";
 import { communitySearch, useCommunitySearch } from "@/lib/communitySearch";
 import { suggestCommunities } from "@/lib/communitySuggestions";
 import { useThemeColors } from "@/lib/theme";
@@ -12,18 +12,11 @@ import { cn } from "@/lib/utils";
 
 import { FigmaIcon } from "./FigmaIcon";
 import { Glyph } from "./FilterControls";
-import type { CommunityIconName } from "./icons";
 import { SearchSuggestions } from "./SearchSuggestions";
+import { topicIcon } from "./topicIcons";
 
 // Interests that have a category button; those are not repeated in the removable filters row.
 const quickAreas = communityCategories.map((category) => categoryArea[category]);
-
-const categoryIcon: Record<CommunityCategory, CommunityIconName> = {
-  Social: "cup",
-  Music: "headphone",
-  Volunteering: "star",
-  Culture: "edit",
-};
 
 // The magnifier from the design's `vector.svg`, path unchanged.
 export const SEARCH_PATH =
@@ -69,7 +62,8 @@ export function CommunitiesHeader({ results }: { results?: number }) {
   const colors = useThemeColors();
   const router = useRouter();
   const { query, filters } = useCommunitySearch();
-  const activeCount = countActiveFilters(filters);
+  // The filter button counts only its own panel; topics are chosen under "Explore all".
+  const activeCount = countPreferences(filters);
   const removable = removableFilters(filters, quickAreas);
   const input = useRef<TextInputInstance>(null);
   const [focused, setFocused] = useState(false);
@@ -174,7 +168,7 @@ export function CommunitiesHeader({ results }: { results?: number }) {
       ) : null}
 
       <View className="mt-5">
-        <SectionHeading title="What are you looking for?" link="Explore all" onLink={() => router.push("/community-filters")} />
+        <SectionHeading title="What are you looking for?" link="Explore all" onLink={() => router.push("/community-topics")} />
       </View>
       <ScrollView
         horizontal
@@ -201,7 +195,7 @@ export function CommunitiesHeader({ results }: { results?: number }) {
                 selected ? "pr-3" : "pr-4",
               )}
             >
-              <FigmaIcon name={categoryIcon[category]} width={20} tone={selected ? "selected" : "brand"} />
+              <FigmaIcon name={topicIcon[categoryArea[category]]} width={20} tone={selected ? "selected" : "brand"} />
               <Text className="font-jakarta-medium text-[14px] leading-[20px]" style={{ color: selected ? colors.lowSelectedText : colors.iconTint }}>
                 {category}
               </Text>

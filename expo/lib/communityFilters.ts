@@ -257,6 +257,24 @@ export function countActiveFilters(filters: CommunityFilters): number {
   return activeFilters(filters).length;
 }
 
+/**
+ * Topics (the interests) are chosen in the "Explore topics" panel and every other filter in the "Filter communities"
+ * panel. Each panel clears and counts only its own part.
+ */
+export function clearTopics(filters: CommunityFilters): CommunityFilters {
+  return { ...filters, areas: [] };
+}
+
+/** Every filter back to its default, with the chosen topics kept. */
+export function clearPreferences(filters: CommunityFilters): CommunityFilters {
+  return { ...defaultFilters, areas: filters.areas };
+}
+
+/** How many filters other than topics are active: the number on the filter button. */
+export function countPreferences(filters: CommunityFilters): number {
+  return countActiveFilters(clearTopics(filters));
+}
+
 /** One change that would bring results back when nothing matches. */
 export interface Relaxation {
   id: string;

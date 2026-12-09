@@ -2,6 +2,9 @@ import { describe, expect, test } from "bun:test";
 
 import {
   activeFilters,
+  clearPreferences,
+  clearTopics,
+  countPreferences,
   countActiveFilters,
   defaultFilters,
   filterCommunities,
@@ -202,5 +205,24 @@ describe("quick category filters", () => {
     expect(removableFilters(chosen, ["Social", "Music"]).map((f) => f.label)).toEqual(["Outdoors", "Free to join"]);
     expect(removableFilters({ ...defaultFilters, areas: ["Social" as const] }, ["Social", "Music"])).toEqual([]);
     expect(countActiveFilters(chosen)).toBe(3);
+  });
+});
+
+describe("topics and the other filters live in separate panels", () => {
+  const chosen = { ...defaultFilters, areas: ["Music", "Books"] as const, types: ["Hobby clubs"] as const, free: true, distance: "walking" as const };
+  const filters = { ...chosen, areas: [...chosen.areas], types: [...chosen.types] };
+
+  test("clearing the topics panel removes only the topics", () => {
+    expect(clearTopics(filters)).toEqual({ ...filters, areas: [] });
+  });
+
+  test("clearing the filter panel resets everything except the topics", () => {
+    expect(clearPreferences(filters)).toEqual({ ...defaultFilters, areas: ["Music", "Books"] });
+  });
+
+  test("the filter button counts only the filters that are not topics", () => {
+    expect(countActiveFilters(filters)).toBe(5);
+    expect(countPreferences(filters)).toBe(3);
+    expect(countPreferences({ ...defaultFilters, areas: ["Music"] })).toBe(0);
   });
 });
