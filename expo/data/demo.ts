@@ -3,7 +3,7 @@
  * replacing this module with real data later must not require changes to the pages' shapes.
  */
 
-import type { FilterableCommunity } from "@/lib/communityFilters";
+import type { FilterableCommunity, InterestArea } from "@/lib/communityFilters";
 
 export type Interest =
   | "Coffee"
@@ -248,12 +248,17 @@ export const communityPicks: CommunityPick[] = [
   { communityId: "c6", reason: "Matches your interest in Movies" },
 ];
 
-/** Example searches offered under the Communities search bar. */
-export const communitySearchSuggestions = ["Something social", "Football", "Chess", "I want to be outdoors", "Board games", "Live music"];
-
 /** The quick filters under "What are you looking for?". */
 export const communityCategories = ["Social", "Music", "Volunteering", "Culture"] as const;
 export type CommunityCategory = (typeof communityCategories)[number];
+
+/** The interest each quick filter switches on and off in the filters. */
+export const categoryArea: Record<CommunityCategory, InterestArea> = {
+  Social: "Social",
+  Music: "Music",
+  Volunteering: "Volunteering",
+  Culture: "Arts & culture",
+};
 
 /** A date-time `days` from today at the given hour, so demo plans are always upcoming. */
 function inDays(days: number, hour: number, minute = 0): string {

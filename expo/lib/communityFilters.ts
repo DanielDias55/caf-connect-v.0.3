@@ -159,6 +159,12 @@ export function filterCommunities<T extends FilterableCommunity>(all: readonly T
   return all.filter((community) => matchesCommunity(community, query, filters));
 }
 
+/** The filters with one interest switched: added when it was not chosen, removed when it was. Nothing else changes. */
+export function toggleArea(filters: CommunityFilters, area: InterestArea): CommunityFilters {
+  const areas = filters.areas.includes(area) ? filters.areas.filter((a) => a !== area) : [...filters.areas, area];
+  return { ...filters, areas };
+}
+
 export interface ActiveFilter {
   id: string;
   label: string;

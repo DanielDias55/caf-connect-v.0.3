@@ -6,6 +6,7 @@ import {
   defaultFilters,
   filterCommunities,
   type FilterableCommunity,
+  toggleArea,
 } from "./communityFilters";
 
 const base: FilterableCommunity = {
@@ -109,5 +110,19 @@ describe("community search and filters", () => {
     expect(activeFilters(chosen).map((f) => f.label)).toEqual(["Outdoors", "Music", "Free", "English"]);
     expect(activeFilters(chosen)[0].without.areas).toEqual(["Music"]);
     expect(activeFilters(chosen)[3].without.language).toBe("any");
+  });
+});
+
+describe("quick category filters", () => {
+  test("tapping a category switches its interest on, tapping it again switches it off", () => {
+    const on = toggleArea(defaultFilters, "Music");
+    expect(on.areas).toEqual(["Music"]);
+    expect(toggleArea(on, "Music")).toEqual(defaultFilters);
+  });
+
+  test("switching a category leaves the other filters and interests as they were", () => {
+    const chosen = { ...defaultFilters, free: true, areas: ["Social" as const] };
+    expect(toggleArea(chosen, "Arts & culture")).toEqual({ ...chosen, areas: ["Social", "Arts & culture"] });
+    expect(toggleArea(toggleArea(chosen, "Arts & culture"), "Social")).toEqual({ ...chosen, areas: ["Arts & culture"] });
   });
 });

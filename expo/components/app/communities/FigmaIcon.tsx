@@ -4,9 +4,9 @@ import { useThemeColors } from "@/lib/theme";
 
 import { communityIcons, type CommunityIconName, type TracedIcon } from "./icons";
 
-type IconTone = "ink" | "brand" | "onPhoto";
+type IconTone = "ink" | "brand" | "onPhoto" | "onInk";
 
-/** One of the Figma line icons at its design size. `tone` picks charcoal ink, the terracotta accent or the fixed ink used over photos. */
+/** One of the Figma line icons at its design size. `tone` picks charcoal ink, the terracotta accent, the fixed ink used over photos or the card tone used on an ink fill. */
 export function FigmaIcon({
   name,
   width,
@@ -19,7 +19,8 @@ export function FigmaIcon({
   tone?: IconTone;
 }) {
   const colors = useThemeColors();
-  const fill = tone === "brand" ? colors.iconBrand : tone === "onPhoto" ? colors.iconOnPhoto : colors.iconTint;
+  const fill =
+    tone === "brand" ? colors.iconBrand : tone === "onPhoto" ? colors.iconOnPhoto : tone === "onInk" ? colors.lowCard : colors.iconTint;
   const icon: TracedIcon = communityIcons[name];
   const [w, h] = icon.size;
   return (

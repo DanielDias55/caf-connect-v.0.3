@@ -3,11 +3,12 @@ import { useRef, useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, type TextInputInstance, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 
-import { communities, communityCategories, communitySearchSuggestions, type CommunityCategory } from "@/data/demo";
-import { activeFilters } from "@/lib/communityFilters";
+import { categoryArea, communities, communityCategories, type CommunityCategory } from "@/data/demo";
+import { activeFilters, toggleArea } from "@/lib/communityFilters";
 import { communitySearch, useCommunitySearch } from "@/lib/communitySearch";
 import { suggestCommunities } from "@/lib/communitySuggestions";
 import { useThemeColors } from "@/lib/theme";
+import { cn } from "@/lib/utils";
 
 import { FigmaIcon } from "./FigmaIcon";
 import { Glyph } from "./FilterControls";
@@ -47,7 +48,7 @@ function resultsTitle(count: number): string {
 }
 
 /**
- * Everything above the community cards: title, search, active filters, example searches, quick filters and the list
+ * Everything above the community cards: title, search, active filters, quick filters and the list
  * heading. `results` is the number of matches while a search or filter is active, and undefined otherwise.
  */
 export function CommunitiesHeader({ results }: { results?: number }) {
@@ -154,20 +155,6 @@ export function CommunitiesHeader({ results }: { results?: number }) {
         </ScrollView>
       ) : null}
 
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        className="mt-3"
-        style={bleed}
-        contentContainerStyle={{ ...bleedContent, gap: 8 }}
-      >
-        {communitySearchSuggestions.map((suggestion) => (
-          <View key={suggestion} className="min-h-[28px] items-center justify-center rounded-full px-3" style={{ backgroundColor: colors.lowChip }}>
-            <Text className="font-jakarta text-[12px] leading-[16px]" style={{ color: colors.lowBody }}>{suggestion}</Text>
-          </View>
-        ))}
-      </ScrollView>
-
       <View className="mt-5">
         <SectionHeading title="What are you looking for?" link="Explore all" />
       </View>
@@ -178,16 +165,29 @@ export function CommunitiesHeader({ results }: { results?: number }) {
         style={bleed}
         contentContainerStyle={{ ...bleedContent, gap: 8 }}
       >
-        {communityCategories.map((category) => (
-          <View
-            key={category}
-            style={{ borderColor: colors.lowOutline }}
-            className="min-h-[40px] flex-row items-center gap-2 rounded-full border-[1px] bg-low-card pl-3 pr-4"
-          >
-            <FigmaIcon name={categoryIcon[category]} width={20} tone="brand" />
-            <Text className="font-jakarta-medium text-[14px] leading-[20px] text-ink">{category}</Text>
-          </View>
-        ))}
+        {communityCategories.map((category) => {
+          const selected = filters.areas.includes(categoryArea[category]);
+          return (
+            <Pressable
+              key={category}
+              accessibilityRole="button"
+              accessibilityState={{ selected }}
+              accessibilityLabel={selected ? `Remove ${category} filter` : `Show ${category} communities`}
+              onPress={() => communitySearch.setFilters(toggleArea(filters, categoryArea[category]))}
+              style={{ borderColor: selected ? colors.iconTint : colors.lowOutline }}
+              className={cn(
+                "min-h-[44px] flex-row items-center gap-2 rounded-full border-[1px] pl-3 active:opacity-80",
+                selected ? "bg-ink pr-3" : "bg-low-card pr-4",
+              )}
+            >
+              <FigmaIcon name={categoryIcon[category]} width={20} tone={selected ? "onInk" : "brand"} />
+              <Text className={cn("font-jakarta-medium text-[14px] leading-[20px]", selected ? "text-low-card" : "text-ink")}>
+                {category}
+              </Text>
+              {selected ? <Glyph name="close" size={16} color={colors.lowCard} /> : null}
+            </Pressable>
+          );
+        })}
       </ScrollView>
 
       <View className="mt-5 h-[1px]" style={{ backgroundColor: colors.lowOutline }} />
