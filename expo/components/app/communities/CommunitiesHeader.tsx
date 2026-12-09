@@ -23,11 +23,11 @@ export const COMMUNITIES_MARGIN = 18;
 
 function SectionHeading({ title, link }: { title: string; link: string }) {
   return (
-    <View className="flex-row items-center justify-between">
-      <Text accessibilityRole="header" className="font-jakarta-medium text-[14px] leading-[18px] text-ink">
+    <View className="flex-row items-center justify-between gap-3">
+      <Text accessibilityRole="header" className="flex-1 font-jakarta-medium text-[14px] leading-[18px] text-ink">
         {title}
       </Text>
-      <Text className="font-jakarta text-[12px] leading-[15px] text-ink underline">{link}</Text>
+      <Text className="font-jakarta-medium text-[12px] leading-[15px] text-brand-deep underline">{link}</Text>
     </View>
   );
 }
@@ -41,28 +41,29 @@ export function CommunitiesHeader() {
     <View>
       <View className="flex-row items-start justify-between">
         <View className="flex-1 gap-1">
-          <Text accessibilityRole="header" className="font-jakarta-medium text-[20px] leading-[25px] text-ink/80">
+          <Text accessibilityRole="header" className="font-jakarta-medium text-[20px] leading-[25px] text-ink">
             Communities
           </Text>
-          <Text className="font-jakarta text-[12px] leading-[15px] text-ink/70">Discover local communities near you</Text>
+          <Text className="font-jakarta text-[12px] leading-[15px] text-ink/65">Discover local communities near you</Text>
         </View>
-        <View className="flex-row items-start gap-[10px]">
+        <View className="flex-row items-start gap-3">
           <FigmaIcon name="location" width={28} height={26} />
           <FigmaIcon name="savedCommunities" width={24} />
           <FigmaIcon name="settings" width={24} />
         </View>
       </View>
 
-      <View className="mt-5 min-h-[38px] flex-row">
-        <View className="flex-1 flex-row items-center gap-[14px] rounded-l-[10px] border-[0.86px] border-ink/20 bg-low-field pl-3">
+      <View className="mt-5 min-h-[44px] flex-row rounded-[14px] border-hairline border-ink/15 bg-low-field">
+        <View className="flex-1 flex-row items-center gap-3 pl-4">
           <Svg width={14} height={14} viewBox="0 0 14 14" fill="none">
             <Path d={SEARCH_PATH} fill={colors.iconTint} />
           </Svg>
-          <Text className="flex-1 font-jakarta text-[12px] leading-[15px] text-ink/50" numberOfLines={1}>
+          <Text className="flex-1 font-jakarta text-[12px] leading-[15px] text-ink/60" numberOfLines={1}>
             Search communities...
           </Text>
         </View>
-        <View className="w-10 items-center justify-center rounded-r-[10px] border-[0.86px] border-l-0 border-ink/20 bg-low-field">
+        <View className="my-2 w-[1px] bg-ink/10" />
+        <View className="w-[44px] items-center justify-center">
           <FigmaIcon name="sort" width={20} />
         </View>
       </View>
@@ -70,16 +71,13 @@ export function CommunitiesHeader() {
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        className="mt-2"
+        className="mt-3"
         style={bleed}
         contentContainerStyle={{ ...bleedContent, gap: 8 }}
       >
         {communitySearchSuggestions.map((suggestion) => (
-          <View
-            key={suggestion}
-            className="min-h-[25px] items-center justify-center rounded-full border-[0.5px] border-ink/20 px-[10px]"
-          >
-            <Text className="font-jakarta text-[10px] leading-[13px] text-ink/50">{suggestion}</Text>
+          <View key={suggestion} className="min-h-[28px] items-center justify-center rounded-full bg-ink/[0.06] px-3">
+            <Text className="font-jakarta text-[10px] leading-[13px] text-ink/70">{suggestion}</Text>
           </View>
         ))}
       </ScrollView>
@@ -92,22 +90,23 @@ export function CommunitiesHeader() {
         showsHorizontalScrollIndicator={false}
         className="mt-3"
         style={bleed}
-        contentContainerStyle={{ ...bleedContent, gap: 10 }}
+        contentContainerStyle={{ ...bleedContent, gap: 8 }}
       >
         {communityCategories.map((category) => (
           <View
             key={category}
-            className="min-h-[38px] flex-row items-center gap-[6px] rounded-full border-[0.5px] border-ink/50 px-[10px]"
+            className="min-h-[40px] flex-row items-center gap-2 rounded-full border-hairline border-ink/15 bg-low-card pl-3 pr-4"
           >
-            <FigmaIcon name={categoryIcon[category]} width={20} />
-            <Text className="font-jakarta text-[12px] leading-[15px] text-ink">{category}</Text>
+            <FigmaIcon name={categoryIcon[category]} width={20} tone="brand" />
+            <Text className="font-jakarta-medium text-[12px] leading-[15px] text-ink">{category}</Text>
           </View>
         ))}
       </ScrollView>
 
-      <View className="mt-5 h-px bg-ink/[0.14]" />
+      <View className="mt-5 h-[1px] bg-ink/10" />
 
-      <View className="mt-5">
+      {/* The list adds 20 below the header; -8 brings the first card to 12 under its heading. */}
+      <View className="-mb-2 mt-5">
         <SectionHeading title="Communities for you" link="All communities" />
       </View>
     </View>

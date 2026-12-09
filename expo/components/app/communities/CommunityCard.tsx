@@ -2,6 +2,7 @@ import { Image } from "expo-image";
 import { StyleSheet, Text, View } from "react-native";
 
 import type { Community } from "@/data/demo";
+import { useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 import { FigmaIcon } from "./FigmaIcon";
@@ -9,73 +10,74 @@ import { Pill } from "./Pill";
 
 // The design shows four photo positions on every card; each demo community has one photo so far.
 const PHOTO_SLOTS = 4;
+// The status label that gets the orange treatment.
+const NEW_BADGE = "New!";
 
 function RoundAction({ icon, size, label }: { icon: "send" | "saved"; size: number; label: string }) {
   return (
     <View
       accessibilityLabel={label}
-      className="h-[35px] w-[35px] items-center justify-center rounded-full border border-ink/20 bg-low-background"
+      className="h-[40px] w-[40px] items-center justify-center rounded-full bg-custard/95"
     >
-      <FigmaIcon name={icon} width={size} />
+      <FigmaIcon name={icon} width={size} tone="onPhoto" />
     </View>
   );
 }
 
 /** A community as shown under "Communities for you": photo area, labels, name, size, description and match reason. */
 export function CommunityCard({ community, reason }: { community: Community; reason: string }) {
-  const onPhoto = community.photo !== undefined;
+  const colors = useThemeColors();
   return (
-    <View className="overflow-hidden rounded-[20px] border border-low-media bg-low-background">
-      {/* Photo area: 366 x 414 in the design, kept at that shape on every screen width. */}
-      <View className="bg-low-media" style={{ aspectRatio: 366 / 414 }}>
-        {onPhoto ? (
-          <Image
-            source={community.photo}
-            style={StyleSheet.absoluteFill}
-            contentFit="cover"
-            accessibilityLabel={`Photo of ${community.name}`}
-          />
-        ) : null}
-        <View className="absolute left-[13px] top-[15px] flex-row gap-1">
-          {community.badges.map((badge) => (
-            <Pill key={badge} label={badge} strong onPhoto={onPhoto} />
-          ))}
-        </View>
-        <View className="absolute right-[11px] top-[9px] flex-row gap-1">
-          <RoundAction icon="send" size={22} label="Share" />
-          <RoundAction icon="saved" size={20} label="Save" />
-        </View>
-        <View className="absolute bottom-[6px] left-0 right-0 flex-row justify-center gap-2">
-          {Array.from({ length: PHOTO_SLOTS }, (_, i) => (
-            <View
-              key={i}
-              className={cn(
-                "h-2 w-2 rounded-full border-[0.88px]",
-                // On a photo the design's faint grey dots disappear, so they turn white there.
-                onPhoto ? "border-white/80" : "border-ink/20",
-                i === 0 && (onPhoto ? "bg-white/80" : "bg-ink/10"),
-              )}
+    <View className="rounded-[20px] bg-low-card" style={{ boxShadow: `0 10px 28px ${colors.cardShadow}` }}>
+      <View className="overflow-hidden rounded-[20px] border-hairline border-ink/10">
+        {/* Photo area: 366 x 414 in the design, kept at that shape on every screen width. */}
+        <View className="bg-low-media" style={{ aspectRatio: 366 / 414 }}>
+          {community.photo !== undefined ? (
+            <Image
+              source={community.photo}
+              style={StyleSheet.absoluteFill}
+              contentFit="cover"
+              accessibilityLabel={`Photo of ${community.name}`}
             />
-          ))}
+          ) : null}
+          <View className="absolute left-3 top-3 min-h-[40px] flex-row items-center gap-1">
+            {community.badges.map((badge) => (
+              <Pill key={badge} label={badge} tone={badge === NEW_BADGE ? "accent" : "badge"} />
+            ))}
+          </View>
+          <View className="absolute right-3 top-3 flex-row gap-2">
+            <RoundAction icon="send" size={22} label="Share" />
+            <RoundAction icon="saved" size={20} label="Save" />
+          </View>
+          <View className="absolute bottom-3 left-0 right-0 items-center">
+            <View className="flex-row items-center gap-[6px] rounded-full bg-espresso/40 px-2 py-[6px]">
+              {Array.from({ length: PHOTO_SLOTS }, (_, i) => (
+                <View
+                  key={i}
+                  className={cn("h-[6px] rounded-full", i === 0 ? "w-4 bg-custard" : "w-[6px] bg-custard/55")}
+                />
+              ))}
+            </View>
+          </View>
         </View>
-      </View>
 
-      <View className="px-[11px] pb-[11px] pt-[22px]">
-        <View className="flex-row flex-wrap gap-2">
-          {community.tags.map((tag) => (
-            <Pill key={tag} label={tag} />
-          ))}
-        </View>
-        <Text accessibilityRole="header" className="mt-[6px] font-jakarta-semibold text-[20px] leading-[28px] text-ink">
-          {community.name}
-        </Text>
-        <Text className="mt-[9px] font-jakarta text-[12px] leading-[15px] text-ink/90">
-          <Text className="font-jakarta-semibold">{community.memberCount}</Text> members
-        </Text>
-        <Text className="mt-[10px] font-jakarta text-[12px] leading-[15px] text-ink/90">{community.about}</Text>
-        <View className="mt-[9px] flex-row items-center gap-1">
-          <FigmaIcon name="discovery" width={20} />
-          <Text className="flex-1 font-jakarta text-[11px] leading-[14px] text-ink/80">{reason}</Text>
+        <View className="p-4">
+          <View className="flex-row flex-wrap gap-2">
+            {community.tags.map((tag) => (
+              <Pill key={tag} label={tag} />
+            ))}
+          </View>
+          <Text accessibilityRole="header" className="mt-3 font-jakarta-semibold text-[20px] leading-[28px] text-ink">
+            {community.name}
+          </Text>
+          <Text className="mt-1 font-jakarta text-[12px] leading-[15px] text-ink/65">
+            <Text className="font-jakarta-semibold text-ink">{community.memberCount}</Text> members
+          </Text>
+          <Text className="mt-3 font-jakarta text-[12px] leading-[18px] text-ink/80">{community.about}</Text>
+          <View className="mt-3 flex-row items-center gap-2 rounded-[12px] bg-brand/10 px-3 py-2">
+            <FigmaIcon name="discovery" width={20} tone="brand" />
+            <Text className="flex-1 font-jakarta-medium text-[11px] leading-[14px] text-ink/85">{reason}</Text>
+          </View>
         </View>
       </View>
     </View>

@@ -27,8 +27,12 @@ export const palette = {
     destructiveForeground: "#ffffff",
     border: "#e7e7e8",
     input: "#e5e5ea",
-    // Colour of the Figma line icons (their exported colour in light).
-    iconTint: "#363853",
+    // Line icons: espresso ink, the readable orange, and the fixed ink for icons on a custard button over a photo.
+    iconTint: "#200f07",
+    iconBrand: "#b8470f",
+    iconOnPhoto: "#200f07",
+    // Espresso-tinted lift under white cards.
+    cardShadow: "rgba(32, 15, 7, 0.09)",
   },
   dark: {
     background: "#000000",
@@ -45,7 +49,10 @@ export const palette = {
     destructiveForeground: "#000000",
     border: "#38383a",
     input: "#2c2c2e",
-    iconTint: "#d5d6e6",
+    iconTint: "#fff9eb",
+    iconBrand: "#ff9a62",
+    iconOnPhoto: "#200f07",
+    cardShadow: "rgba(0, 0, 0, 0.5)",
   },
 } as const;
 

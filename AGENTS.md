@@ -5,8 +5,10 @@
 - Each main page is one route file in `expo/app/(tabs)/`; screens pushed from a page go in `expo/app/` outside the group. Why: pages are developed one at a time.
 - App-specific components live in `expo/components/app/`; `components/ui` and `components/native` are scaffold parts. Why: keeps imported designs separate from the kit.
 - All demo content lives in `expo/data/demo.ts` and pages read only from it. Why: one place to swap for real data later.
-- Figma design tokens are added beside the scaffold tokens (`low-*` and `ink` colours, `font-jakarta*` families) in `expo/global.css`, `expo/tailwind.config.ts` and `expo/lib/theme.ts`; scaffold tokens stay unchanged. Why: pages without a Figma design must keep looking as they did.
+- Page design tokens are added beside the scaffold tokens (`low-*`, `ink` and `brand` colours, fixed `custard` and `espresso`, `font-jakarta*` families) in `expo/global.css`, `expo/tailwind.config.ts` and `expo/lib/theme.ts`; scaffold tokens stay unchanged. Why: pages without an approved design must keep looking as they did.
 - Pages built from Figma use `ink` with opacity for the design's black-with-opacity text and lines, never `black`, except on top of a photo. Why: `ink` flips in dark appearance, a photo does not.
+- Orange (`brand`) is for small marks only (links, category icons, the match reason, the New label); text in orange uses `brand-deep`, and text on orange uses `espresso`. Why: plain orange text and white on orange are too faint to read.
+- Anything drawn over a photo uses the fixed `custard` and `espresso` colours and the `onPhoto` icon tone. Why: photos stay bright in dark appearance.
 - Each Figma page's parts live in `expo/components/app/<page>/`, and its demo photos are bundled from `expo/assets/<page>/` with `require`. Why: Lovable asset URLs are relative and do not load on a phone.
 - Figma icons are vector paths in the page's `icons.ts`, drawn with `react-native-svg` through its `FigmaIcon`; an icon that arrives as a picture is traced to paths first. Why: pictures blur on dense screens and cannot follow light and dark.
 - Controls without an approved feature spec are drawn as plain views, not pressables. Why: the user approves functionality page by page.

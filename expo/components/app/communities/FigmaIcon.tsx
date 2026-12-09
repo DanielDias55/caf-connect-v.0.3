@@ -4,15 +4,28 @@ import { useThemeColors } from "@/lib/theme";
 
 import { communityIcons, type CommunityIconName, type TracedIcon } from "./icons";
 
-/** One of the Figma line icons at its design size, in the icon colour of the current appearance. */
-export function FigmaIcon({ name, width, height = width }: { name: CommunityIconName; width: number; height?: number }) {
+type IconTone = "ink" | "brand" | "onPhoto";
+
+/** One of the Figma line icons at its design size. `tone` picks espresso ink, the brand orange or the fixed ink used over photos. */
+export function FigmaIcon({
+  name,
+  width,
+  height = width,
+  tone = "ink",
+}: {
+  name: CommunityIconName;
+  width: number;
+  height?: number;
+  tone?: IconTone;
+}) {
   const colors = useThemeColors();
+  const fill = tone === "brand" ? colors.iconBrand : tone === "onPhoto" ? colors.iconOnPhoto : colors.iconTint;
   const icon: TracedIcon = communityIcons[name];
   const [w, h] = icon.size;
   return (
     <Svg width={width} height={height} viewBox={`0 0 ${w} ${h}`} opacity={icon.opacity}>
       {/* The tracer's coordinates are tenths of a unit with the y axis pointing up. */}
-      <G transform={`translate(0 ${h}) scale(0.1 -0.1)`} fill={colors.iconTint}>
+      <G transform={`translate(0 ${h}) scale(0.1 -0.1)`} fill={fill}>
         {icon.paths.map((d, i) => (
           <Path key={i} d={d} />
         ))}
