@@ -45,6 +45,8 @@ export const palette = {
     lowSelected: "#fdf1eb",
     lowSelectedOutline: "#e26d28",
     lowSelectedText: "#a84810",
+    // Dim laid over the blurred page behind a panel.
+    scrim: "rgba(28, 28, 30, 0.32)",
     tabOutline: "#d5d8dd",
     tabShadow: "0 8px 28px rgba(0,0,0,0.08)",
     // Bottom bar: white surface like the cards, clear selected backing, and strong secondary text.
@@ -82,6 +84,7 @@ export const palette = {
     lowSelected: "#3a2418",
     lowSelectedOutline: "#f0935a",
     lowSelectedText: "#f0935a",
+    scrim: "rgba(0, 0, 0, 0.6)",
     tabOutline: "#4c4c51",
     tabShadow: "0 8px 28px rgba(0,0,0,0.45)",
     tabBar: "#1c1c1e",

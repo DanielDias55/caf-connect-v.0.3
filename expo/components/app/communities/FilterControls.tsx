@@ -38,7 +38,21 @@ export function ChoiceRow({ children }: { children: ReactNode }) {
   return <View className="flex-row flex-wrap gap-2">{children}</View>;
 }
 
-/** A pill that is either chosen (dark fill) or not (card with an outline). `kind` only changes how it is announced. */
+/** A smaller label for one group of choices inside a section. */
+export function SubLabel({ title, first }: { title: string; first?: boolean }) {
+  const colors = useThemeColors();
+  return (
+    <Text
+      accessibilityRole="header"
+      className={cn("mb-2 font-jakarta-medium text-[12px] leading-[16px]", first ? "" : "mt-5")}
+      style={{ color: colors.lowMuted }}
+    >
+      {title}
+    </Text>
+  );
+}
+
+/** A pill that is either chosen (terracotta tint) or not (card with an outline). `kind` only changes how it is announced. */
 export function ChoicePill({
   label,
   selected,
@@ -57,13 +71,15 @@ export function ChoicePill({
       accessibilityLabel={label}
       accessibilityState={kind === "radio" ? { selected } : { checked: selected }}
       onPress={onPress}
-      className={cn(
-        "min-h-[44px] items-center justify-center rounded-full border-[1px] px-4 active:opacity-80",
-        selected ? "bg-ink" : "bg-low-card",
-      )}
-      style={{ borderColor: selected ? colors.iconTint : colors.lowOutline }}
+      className="min-h-[44px] items-center justify-center rounded-full border-[1px] px-4 active:opacity-80"
+      style={{
+        backgroundColor: selected ? colors.lowSelected : colors.lowCard,
+        borderColor: selected ? colors.lowSelectedOutline : colors.lowOutline,
+      }}
     >
-      <Text className={cn("font-jakarta-medium text-[14px] leading-[20px]", selected ? "text-low-card" : "text-ink")}>{label}</Text>
+      <Text className="font-jakarta-medium text-[14px] leading-[20px]" style={{ color: selected ? colors.lowSelectedText : colors.iconTint }}>
+        {label}
+      </Text>
     </Pressable>
   );
 }
@@ -93,11 +109,15 @@ export function MarkRow({
         className={cn(
           "h-[22px] w-[22px] items-center justify-center border-[1.5px]",
           kind === "radio" ? "rounded-full" : "rounded-[6px]",
-          selected && kind === "checkbox" ? "bg-ink" : "bg-low-card",
         )}
-        style={{ borderColor: selected ? colors.iconTint : colors.lowMuted }}
+        style={{
+          backgroundColor: selected && kind === "checkbox" ? colors.lowSelectedText : colors.lowCard,
+          borderColor: selected ? colors.lowSelectedText : colors.lowMuted,
+        }}
       >
-        {selected && kind === "radio" ? <View className="h-[10px] w-[10px] rounded-full bg-ink" /> : null}
+        {selected && kind === "radio" ? (
+          <View className="h-[10px] w-[10px] rounded-full" style={{ backgroundColor: colors.lowSelectedText }} />
+        ) : null}
         {selected && kind === "checkbox" ? <Glyph name="check" size={16} color={colors.lowCard} /> : null}
       </View>
       <Text className="flex-1 font-jakarta text-[14px] leading-[20px] text-ink">{label}</Text>

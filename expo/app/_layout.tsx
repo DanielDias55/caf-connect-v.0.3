@@ -104,12 +104,13 @@ export default function RootLayout() {
                   >
                     <Stack.Screen
                       name="community-filters"
-                      // Android's form sheet cuts off the pinned buttons and closes on scroll, so it opens full height there.
-                      options={
-                        Platform.OS === "android"
-                          ? { presentation: "modal", animation: "slide_from_bottom" }
-                          : { presentation: "formSheet", sheetGrabberVisible: true, sheetCornerRadius: 24 }
-                      }
+                      // The panel draws itself over the blurred page and slides in on its own, so the screen is see-through and unanimated.
+                      options={{
+                        presentation: "transparentModal",
+                        animation: "none",
+                        gestureEnabled: false,
+                        contentStyle: { backgroundColor: "transparent" },
+                      }}
                     />
                   </Stack>
                 </ExpandHost>

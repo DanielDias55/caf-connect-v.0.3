@@ -6,19 +6,50 @@
 export const interestAreas = [
   "Social",
   "Outdoors",
-  "Arts & culture",
-  "Volunteering",
-  "Music",
-  "Games",
   "Sports",
-  "Food & drink",
-  "Learning",
+  "Arts & Culture",
+  "Music",
+  "Food & Cooking",
+  "Gaming",
+  "Books",
+  "Volunteering",
+  "Technology",
   "Wellness",
+  "Sustainability",
+  "Travel",
 ] as const;
 export type InterestArea = (typeof interestAreas)[number];
 
+/** How a community is organised and who runs it. */
+export const communityTypes = [
+  "Volunteer-led",
+  "Hobby clubs",
+  "Student communities",
+  "Cultural groups",
+  "Creative collectives",
+  "Language exchange",
+  "Sports clubs",
+  "Neighbourhood groups",
+  "Support circles",
+] as const;
+export type CommunityType = (typeof communityTypes)[number];
+
+/** What a meetup feels like, as the organiser describes it. */
+export const atmospheres = [
+  "Small groups",
+  "Relaxed & casual",
+  "Quiet spaces",
+  "Lively & outgoing",
+  "Structured activities",
+  "Beginner-friendly",
+  "First-timer friendly",
+] as const;
+export type Atmosphere = (typeof atmospheres)[number];
+
 export type MeetingRhythm = "weekly" | "biweekly" | "monthly" | "flexible";
 export type CommunityLanguage = "English" | "Danish";
+/** How much a community expects of its members. */
+export type Commitment = "dropIn" | "regular" | "signUp";
 
 /** What a community must state about itself to be searched and filtered. */
 export interface FilterableCommunity {
@@ -26,14 +57,15 @@ export interface FilterableCommunity {
   about: string;
   neighbourhood: string;
   tags: string[];
-  memberCount: number;
   areas: InterestArea[];
+  types: CommunityType[];
+  atmosphere: Atmosphere[];
   /** Distance from the current member, in kilometres. */
   distanceKm: number;
   free: boolean;
-  beginnerFriendly: boolean;
   openToJoin: boolean;
   exchangeFriendly: boolean;
+  commitment: Commitment;
   rhythm: MeetingRhythm;
   languages: CommunityLanguage[];
   stepFree: boolean;
@@ -41,32 +73,33 @@ export interface FilterableCommunity {
 }
 
 export type DistanceChoice = "anywhere" | "within5" | "walking";
-export type SizeChoice = "any" | "small" | "medium" | "large";
 
 export interface CommunityFilters {
-  distance: DistanceChoice;
   areas: InterestArea[];
+  types: CommunityType[];
+  atmosphere: Atmosphere[];
+  distance: DistanceChoice;
+  languages: CommunityLanguage[];
   free: boolean;
-  beginnerFriendly: boolean;
   openToJoin: boolean;
   exchangeFriendly: boolean;
-  rhythm: MeetingRhythm | "any";
-  size: SizeChoice;
-  language: CommunityLanguage | "any";
+  commitment: Commitment[];
+  rhythm: MeetingRhythm[];
   stepFree: boolean;
   lowSensory: boolean;
 }
 
 export const defaultFilters: CommunityFilters = {
-  distance: "anywhere",
   areas: [],
+  types: [],
+  atmosphere: [],
+  distance: "anywhere",
+  languages: [],
   free: false,
-  beginnerFriendly: false,
   openToJoin: false,
   exchangeFriendly: false,
-  rhythm: "any",
-  size: "any",
-  language: "any",
+  commitment: [],
+  rhythm: [],
   stepFree: false,
   lowSensory: false,
 };
@@ -86,32 +119,28 @@ export const distanceOptions: Option<DistanceChoice>[] = [
   { value: "walking", label: "Walking distance" },
 ];
 
-export const rhythmOptions: Option<MeetingRhythm | "any">[] = [
-  { value: "any", label: "Any rhythm" },
+export const languageOptions: Option<CommunityLanguage>[] = [
+  { value: "English", label: "English" },
+  { value: "Danish", label: "Danish" },
+];
+
+export const commitmentOptions: Option<Commitment>[] = [
+  { value: "dropIn", label: "Drop in anytime" },
+  { value: "regular", label: "Come regularly" },
+  { value: "signUp", label: "Sign-up required" },
+];
+
+export const rhythmOptions: Option<MeetingRhythm>[] = [
   { value: "weekly", label: "Weekly" },
   { value: "biweekly", label: "Every two weeks" },
   { value: "monthly", label: "Monthly" },
   { value: "flexible", label: "Flexible" },
 ];
 
-export const sizeOptions: Option<SizeChoice>[] = [
-  { value: "any", label: "Any size" },
-  { value: "small", label: "2–5 people" },
-  { value: "medium", label: "6–15 people" },
-  { value: "large", label: "16+ people" },
-];
+export type ToggleKey = "free" | "openToJoin" | "exchangeFriendly" | "stepFree" | "lowSensory";
 
-export const languageOptions: Option<CommunityLanguage | "any">[] = [
-  { value: "any", label: "Any language" },
-  { value: "English", label: "English" },
-  { value: "Danish", label: "Danish" },
-];
-
-export type ToggleKey = "free" | "beginnerFriendly" | "openToJoin" | "exchangeFriendly" | "stepFree" | "lowSensory";
-
-export const moreOptions: Option<ToggleKey>[] = [
-  { value: "free", label: "Free" },
-  { value: "beginnerFriendly", label: "Beginner-friendly" },
+export const joiningOptions: Option<ToggleKey>[] = [
+  { value: "free", label: "Free to join" },
   { value: "openToJoin", label: "Open to join" },
   { value: "exchangeFriendly", label: "Exchange-friendly" },
 ];
@@ -121,35 +150,53 @@ export const accessibilityOptions: Option<ToggleKey>[] = [
   { value: "lowSensory", label: "Low sensory" },
 ];
 
-function matchesSize(members: number, size: SizeChoice): boolean {
-  if (size === "small") return members >= 2 && members <= 5;
-  if (size === "medium") return members >= 6 && members <= 15;
-  if (size === "large") return members >= 16;
-  return true;
+/** The filter sections where several choices can be made and any one of them is enough. */
+export type ListKey = "areas" | "types" | "atmosphere" | "languages" | "commitment" | "rhythm";
+
+/** The filters with one choice of a multi-choice section switched: added when it was not chosen, removed when it was. */
+export function toggleChoice<K extends ListKey>(filters: CommunityFilters, key: K, value: CommunityFilters[K][number]): CommunityFilters {
+  const list = filters[key] as readonly string[];
+  const next = list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
+  return { ...filters, [key]: next };
+}
+
+/** The filters with one interest switched: added when it was not chosen, removed when it was. Nothing else changes. */
+export function toggleArea(filters: CommunityFilters, area: InterestArea): CommunityFilters {
+  return toggleChoice(filters, "areas", area);
 }
 
 function matchesQuery(community: FilterableCommunity, query: string): boolean {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   if (words.length === 0) return true;
-  const text = [community.name, community.about, community.neighbourhood, ...community.tags, ...community.areas]
+  const text = [community.name, community.about, community.neighbourhood, ...community.tags, ...community.areas, ...community.types]
     .join(" ")
     .toLowerCase();
   return words.every((word) => text.includes(word));
 }
 
-/** True when the community fits the search text and every chosen filter. Chosen interests match when any one fits. */
+/** True when nothing is chosen, or the community has at least one of the chosen values. */
+function anyOf<T>(chosen: readonly T[], has: readonly T[]): boolean {
+  return chosen.length === 0 || chosen.some((value) => has.includes(value));
+}
+
+/**
+ * True when the community fits the search text and every filter section. Inside a section any one chosen value is
+ * enough. The yes/no requirements (free, open to join, exchange-friendly and both accessibility needs) must each hold:
+ * someone who needs step-free access and low sensory needs both.
+ */
 export function matchesCommunity(community: FilterableCommunity, query: string, filters: CommunityFilters): boolean {
   if (!matchesQuery(community, query)) return false;
+  if (!anyOf(filters.areas, community.areas)) return false;
+  if (!anyOf(filters.types, community.types)) return false;
+  if (!anyOf(filters.atmosphere, community.atmosphere)) return false;
   if (filters.distance === "within5" && community.distanceKm > NEARBY_KM) return false;
   if (filters.distance === "walking" && community.distanceKm > WALKING_KM) return false;
-  if (filters.areas.length > 0 && !filters.areas.some((area) => community.areas.includes(area))) return false;
+  if (!anyOf(filters.languages, community.languages)) return false;
   if (filters.free && !community.free) return false;
-  if (filters.beginnerFriendly && !community.beginnerFriendly) return false;
   if (filters.openToJoin && !community.openToJoin) return false;
   if (filters.exchangeFriendly && !community.exchangeFriendly) return false;
-  if (filters.rhythm !== "any" && community.rhythm !== filters.rhythm) return false;
-  if (!matchesSize(community.memberCount, filters.size)) return false;
-  if (filters.language !== "any" && !community.languages.includes(filters.language)) return false;
+  if (!anyOf(filters.commitment, [community.commitment])) return false;
+  if (!anyOf(filters.rhythm, [community.rhythm])) return false;
   if (filters.stepFree && !community.stepFree) return false;
   if (filters.lowSensory && !community.lowSensory) return false;
   return true;
@@ -157,12 +204,6 @@ export function matchesCommunity(community: FilterableCommunity, query: string, 
 
 export function filterCommunities<T extends FilterableCommunity>(all: readonly T[], query: string, filters: CommunityFilters): T[] {
   return all.filter((community) => matchesCommunity(community, query, filters));
-}
-
-/** The filters with one interest switched: added when it was not chosen, removed when it was. Nothing else changes. */
-export function toggleArea(filters: CommunityFilters, area: InterestArea): CommunityFilters {
-  const areas = filters.areas.includes(area) ? filters.areas.filter((a) => a !== area) : [...filters.areas, area];
-  return { ...filters, areas };
 }
 
 export interface ActiveFilter {
@@ -176,30 +217,30 @@ function labelOf<T>(options: Option<T>[], value: T): string {
   return options.find((option) => option.value === value)?.label ?? "";
 }
 
-/** Every choice that narrows the list, in the order the sheet shows them. */
+/** Every choice that narrows the list, in the order the filter panel shows them. */
 export function activeFilters(filters: CommunityFilters): ActiveFilter[] {
   const active: ActiveFilter[] = [];
+  const list = <K extends ListKey>(key: K, prefix: string, label: (value: CommunityFilters[K][number]) => string) => {
+    for (const value of filters[key] as CommunityFilters[K][number][]) {
+      active.push({ id: `${prefix}:${value}`, label: label(value), without: toggleChoice(filters, key, value) });
+    }
+  };
+  const toggles = (options: Option<ToggleKey>[]) => {
+    for (const { value, label } of options) {
+      if (filters[value]) active.push({ id: value, label, without: { ...filters, [value]: false } });
+    }
+  };
+  list("areas", "area", (value) => value);
+  list("types", "type", (value) => value);
+  list("atmosphere", "atmosphere", (value) => value);
   if (filters.distance !== "anywhere") {
     active.push({ id: "distance", label: labelOf(distanceOptions, filters.distance), without: { ...filters, distance: "anywhere" } });
   }
-  for (const area of filters.areas) {
-    active.push({ id: `area:${area}`, label: area, without: { ...filters, areas: filters.areas.filter((a) => a !== area) } });
-  }
-  for (const { value, label } of moreOptions) {
-    if (filters[value]) active.push({ id: value, label, without: { ...filters, [value]: false } });
-  }
-  if (filters.rhythm !== "any") {
-    active.push({ id: "rhythm", label: labelOf(rhythmOptions, filters.rhythm), without: { ...filters, rhythm: "any" } });
-  }
-  if (filters.size !== "any") {
-    active.push({ id: "size", label: labelOf(sizeOptions, filters.size), without: { ...filters, size: "any" } });
-  }
-  if (filters.language !== "any") {
-    active.push({ id: "language", label: filters.language, without: { ...filters, language: "any" } });
-  }
-  for (const { value, label } of accessibilityOptions) {
-    if (filters[value]) active.push({ id: value, label, without: { ...filters, [value]: false } });
-  }
+  list("languages", "language", (value) => value);
+  toggles(joiningOptions);
+  list("commitment", "commitment", (value) => labelOf(commitmentOptions, value));
+  list("rhythm", "rhythm", (value) => labelOf(rhythmOptions, value));
+  toggles(accessibilityOptions);
   return active;
 }
 
@@ -214,4 +255,46 @@ export function removableFilters(filters: CommunityFilters, quickAreas: readonly
 
 export function countActiveFilters(filters: CommunityFilters): number {
   return activeFilters(filters).length;
+}
+
+/** One change that would bring results back when nothing matches. */
+export interface Relaxation {
+  id: string;
+  label: string;
+  /** How many communities match once the change is made. */
+  count: number;
+  query: string;
+  filters: CommunityFilters;
+}
+
+/** The most ways out offered on the "no results" card. */
+export const MAX_RELAXATIONS = 3;
+
+/**
+ * Single changes that give at least one result: clearing the search text, or removing one filter. The change that
+ * brings back the most communities comes first.
+ */
+export function relaxations<T extends FilterableCommunity>(
+  all: readonly T[],
+  query: string,
+  filters: CommunityFilters,
+  limit = MAX_RELAXATIONS,
+): Relaxation[] {
+  const options: Relaxation[] = [];
+  if (query.trim() !== "") {
+    options.push({ id: "query", label: "Clear the search text", count: filterCommunities(all, "", filters).length, query: "", filters });
+  }
+  for (const filter of activeFilters(filters)) {
+    options.push({
+      id: filter.id,
+      label: `Remove “${filter.label}”`,
+      count: filterCommunities(all, query, filter.without).length,
+      query,
+      filters: filter.without,
+    });
+  }
+  return options
+    .filter((option) => option.count > 0)
+    .sort((a, b) => b.count - a.count)
+    .slice(0, limit);
 }

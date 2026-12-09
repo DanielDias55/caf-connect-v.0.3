@@ -32,15 +32,26 @@ export const SEARCH_PATH =
 /** Side margin of the Communities page; the chip rows scroll out to the screen edge through it. */
 export const COMMUNITIES_MARGIN = 18;
 
-function SectionHeading({ title, link }: { title: string; link?: string }) {
+function SectionHeading({ title, link, onLink }: { title: string; link?: string; onLink?: () => void }) {
+  const label = <Text className="font-jakarta-medium text-[12px] leading-[15px] text-brand-deep underline">{link}</Text>;
   return (
     <View className="flex-row items-center justify-between gap-3">
       <Text accessibilityRole="header" className="flex-1 font-jakarta-medium text-[14px] leading-[18px] text-ink">
         {title}
       </Text>
-      {link !== undefined ? (
-        <Text className="font-jakarta-medium text-[12px] leading-[15px] text-brand-deep underline">{link}</Text>
-      ) : null}
+      {link === undefined ? null : onLink === undefined ? (
+        label
+      ) : (
+        // A 44px target around the small link; the negative margin keeps the heading row at its designed height.
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={link}
+          onPress={onLink}
+          className="-my-[13px] min-h-[44px] justify-center pl-3 active:opacity-60"
+        >
+          {label}
+        </Pressable>
+      )}
     </View>
   );
 }
@@ -163,7 +174,7 @@ export function CommunitiesHeader({ results }: { results?: number }) {
       ) : null}
 
       <View className="mt-5">
-        <SectionHeading title="What are you looking for?" link="Explore all" />
+        <SectionHeading title="What are you looking for?" link="Explore all" onLink={() => router.push("/community-filters")} />
       </View>
       <ScrollView
         horizontal
