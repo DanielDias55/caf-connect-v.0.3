@@ -4,7 +4,7 @@ import { Pressable, ScrollView, Text, TextInput, type TextInputInstance, View } 
 import Svg, { Path } from "react-native-svg";
 
 import { categoryArea, communities, communityCategories, type CommunityCategory } from "@/data/demo";
-import { activeFilters, toggleArea } from "@/lib/communityFilters";
+import { countActiveFilters, removableFilters, toggleArea } from "@/lib/communityFilters";
 import { communitySearch, useCommunitySearch } from "@/lib/communitySearch";
 import { suggestCommunities } from "@/lib/communitySuggestions";
 import { useThemeColors } from "@/lib/theme";
@@ -14,6 +14,9 @@ import { FigmaIcon } from "./FigmaIcon";
 import { Glyph } from "./FilterControls";
 import type { CommunityIconName } from "./icons";
 import { SearchSuggestions } from "./SearchSuggestions";
+
+// Interests that have a category button; those are not repeated in the removable filters row.
+const quickAreas = communityCategories.map((category) => categoryArea[category]);
 
 const categoryIcon: Record<CommunityCategory, CommunityIconName> = {
   Social: "cup",
@@ -55,7 +58,8 @@ export function CommunitiesHeader({ results }: { results?: number }) {
   const colors = useThemeColors();
   const router = useRouter();
   const { query, filters } = useCommunitySearch();
-  const active = activeFilters(filters);
+  const activeCount = countActiveFilters(filters);
+  const removable = removableFilters(filters, quickAreas);
   const input = useRef<TextInputInstance>(null);
   const [focused, setFocused] = useState(false);
   // Where the search box ends inside the header; the suggestions hang from there.
@@ -117,20 +121,20 @@ export function CommunitiesHeader({ results }: { results?: number }) {
         <View className="my-2 w-[1px]" style={{ backgroundColor: colors.lowOutline }} />
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={active.length > 0 ? `Filters, ${active.length} active` : "Filters"}
+          accessibilityLabel={activeCount > 0 ? `Filters, ${activeCount} active` : "Filters"}
           onPress={() => router.push("/community-filters")}
           className="min-h-[44px] w-[48px] items-center justify-center active:opacity-60"
         >
           <FigmaIcon name="sort" width={20} />
-          {active.length > 0 ? (
+          {activeCount > 0 ? (
             <View className="absolute right-[4px] top-[4px] h-[18px] min-w-[18px] items-center justify-center rounded-full bg-ink px-1">
-              <Text className="font-jakarta-semibold text-[11px] leading-[14px] text-low-card">{active.length}</Text>
+              <Text className="font-jakarta-semibold text-[11px] leading-[14px] text-low-card">{activeCount}</Text>
             </View>
           ) : null}
         </Pressable>
       </View>
 
-      {active.length > 0 ? (
+      {removable.length > 0 ? (
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -139,17 +143,20 @@ export function CommunitiesHeader({ results }: { results?: number }) {
           style={bleed}
           contentContainerStyle={{ ...bleedContent, gap: 8 }}
         >
-          {active.map((filter) => (
+          {removable.map((filter) => (
             <Pressable
               key={filter.id}
               accessibilityRole="button"
               accessibilityLabel={`Remove filter: ${filter.label}`}
               onPress={() => communitySearch.setFilters(filter.without)}
               hitSlop={{ top: 6, bottom: 6 }}
-              className="min-h-[32px] flex-row items-center gap-1 rounded-full bg-ink pl-3 pr-2 active:opacity-80"
+              style={{ backgroundColor: colors.lowSelected, borderColor: colors.lowSelectedOutline }}
+              className="min-h-[32px] flex-row items-center gap-1 rounded-full border-[1px] pl-3 pr-2 active:opacity-80"
             >
-              <Text className="font-jakarta-medium text-[12px] leading-[16px] text-low-card">{filter.label}</Text>
-              <Glyph name="close" size={14} color={colors.lowCard} />
+              <Text className="font-jakarta-medium text-[12px] leading-[16px]" style={{ color: colors.lowSelectedText }}>
+                {filter.label}
+              </Text>
+              <Glyph name="close" size={14} color={colors.lowSelectedText} />
             </Pressable>
           ))}
         </ScrollView>
@@ -174,17 +181,20 @@ export function CommunitiesHeader({ results }: { results?: number }) {
               accessibilityState={{ selected }}
               accessibilityLabel={selected ? `Remove ${category} filter` : `Show ${category} communities`}
               onPress={() => communitySearch.setFilters(toggleArea(filters, categoryArea[category]))}
-              style={{ borderColor: selected ? colors.iconTint : colors.lowOutline }}
+              style={{
+                backgroundColor: selected ? colors.lowSelected : colors.lowCard,
+                borderColor: selected ? colors.lowSelectedOutline : colors.lowOutline,
+              }}
               className={cn(
                 "min-h-[44px] flex-row items-center gap-2 rounded-full border-[1px] pl-3 active:opacity-80",
-                selected ? "bg-ink pr-3" : "bg-low-card pr-4",
+                selected ? "pr-3" : "pr-4",
               )}
             >
-              <FigmaIcon name={categoryIcon[category]} width={20} tone={selected ? "onInk" : "brand"} />
-              <Text className={cn("font-jakarta-medium text-[14px] leading-[20px]", selected ? "text-low-card" : "text-ink")}>
+              <FigmaIcon name={categoryIcon[category]} width={20} tone="brand" />
+              <Text className="font-jakarta-medium text-[14px] leading-[20px]" style={{ color: selected ? colors.lowSelectedText : colors.iconTint }}>
                 {category}
               </Text>
-              {selected ? <Glyph name="close" size={16} color={colors.lowCard} /> : null}
+              {selected ? <Glyph name="close" size={16} color={colors.lowSelectedText} /> : null}
             </Pressable>
           );
         })}

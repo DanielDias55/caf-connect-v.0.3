@@ -41,6 +41,10 @@ export const palette = {
     lowOutline: "#d5d8dd",
     // Solid grey behind suggestion chips and tags (no see-through tints).
     lowChip: "#eef0f3",
+    // A chosen filter button: soft terracotta fill, accent outline, deep terracotta text (5.3:1 on the fill).
+    lowSelected: "#fdf1eb",
+    lowSelectedOutline: "#e26d28",
+    lowSelectedText: "#a84810",
     tabOutline: "#d5d8dd",
     tabShadow: "0 8px 28px rgba(0,0,0,0.08)",
     // Bottom bar: white surface like the cards, clear selected backing, and strong secondary text.
@@ -74,6 +78,10 @@ export const palette = {
     lowBody: "#c8c8cc",
     lowOutline: "#4c4c51",
     lowChip: "#2c2c2e",
+    // Dark counterpart: deep brown fill with light terracotta text (6.2:1 on the fill).
+    lowSelected: "#3a2418",
+    lowSelectedOutline: "#f0935a",
+    lowSelectedText: "#f0935a",
     tabOutline: "#4c4c51",
     tabShadow: "0 8px 28px rgba(0,0,0,0.45)",
     tabBar: "#1c1c1e",

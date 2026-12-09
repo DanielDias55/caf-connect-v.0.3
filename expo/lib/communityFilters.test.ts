@@ -5,6 +5,7 @@ import {
   countActiveFilters,
   defaultFilters,
   filterCommunities,
+  removableFilters,
   type FilterableCommunity,
   toggleArea,
 } from "./communityFilters";
@@ -124,5 +125,12 @@ describe("quick category filters", () => {
     const chosen = { ...defaultFilters, free: true, areas: ["Social" as const] };
     expect(toggleArea(chosen, "Arts & culture")).toEqual({ ...chosen, areas: ["Social", "Arts & culture"] });
     expect(toggleArea(toggleArea(chosen, "Arts & culture"), "Social")).toEqual({ ...chosen, areas: ["Arts & culture"] });
+  });
+
+  test("an interest with its own category button is not repeated as a small removable button, but still counts", () => {
+    const chosen = { ...defaultFilters, free: true, areas: ["Social" as const, "Outdoors" as const] };
+    expect(removableFilters(chosen, ["Social", "Music"]).map((f) => f.label)).toEqual(["Outdoors", "Free"]);
+    expect(removableFilters({ ...defaultFilters, areas: ["Social" as const] }, ["Social", "Music"])).toEqual([]);
+    expect(countActiveFilters(chosen)).toBe(3);
   });
 });

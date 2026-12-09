@@ -203,6 +203,15 @@ export function activeFilters(filters: CommunityFilters): ActiveFilter[] {
   return active;
 }
 
+/**
+ * The active choices to list as small removable buttons: every one except the interests that already have a
+ * quick category button on the page, which shows its own selected state and its own remove cross.
+ */
+export function removableFilters(filters: CommunityFilters, quickAreas: readonly InterestArea[]): ActiveFilter[] {
+  const hidden = new Set(quickAreas.map((area) => `area:${area}`));
+  return activeFilters(filters).filter((filter) => !hidden.has(filter.id));
+}
+
 export function countActiveFilters(filters: CommunityFilters): number {
   return activeFilters(filters).length;
 }
