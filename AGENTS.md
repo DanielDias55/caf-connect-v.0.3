@@ -7,5 +7,6 @@
 - All demo content lives in `expo/data/demo.ts` and pages read only from it. Why: one place to swap for real data later.
 - Figma design tokens are added beside the scaffold tokens (`low-*` and `ink` colours, `font-jakarta*` families) in `expo/global.css`, `expo/tailwind.config.ts` and `expo/lib/theme.ts`; scaffold tokens stay unchanged. Why: pages without a Figma design must keep looking as they did.
 - Pages built from Figma use `ink` with opacity for the design's black-with-opacity text and lines, never `black`, except on top of a photo. Why: `ink` flips in dark appearance, a photo does not.
-- Each Figma page's parts live in `expo/components/app/<page>/`, and its exported icons and demo photos are bundled from `expo/assets/<page>/` with `require`. Why: Lovable asset URLs are relative and do not load on a phone.
+- Each Figma page's parts live in `expo/components/app/<page>/`, and its demo photos are bundled from `expo/assets/<page>/` with `require`. Why: Lovable asset URLs are relative and do not load on a phone.
+- Figma icons are vector paths in the page's `icons.ts`, drawn with `react-native-svg` through its `FigmaIcon`; an icon that arrives as a picture is traced to paths first. Why: pictures blur on dense screens and cannot follow light and dark.
 - Controls without an approved feature spec are drawn as plain views, not pressables. Why: the user approves functionality page by page.
