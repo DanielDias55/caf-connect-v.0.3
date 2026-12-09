@@ -9,10 +9,10 @@ import { CardMedia } from "./CardMedia";
 import { FigmaIcon } from "./FigmaIcon";
 import { Pill } from "./Pill";
 
-function FooterAction({ icon, size, label }: { icon: "send" | "saved"; size: number; label: string }) {
+function FooterAction({ icon, size, label }: { icon: "share" | "saved"; size: number; label: string }) {
   const colors = useThemeColors();
   return <View accessible accessibilityLabel={`${label}, coming later`} className="min-h-[44px] flex-1 flex-row items-center justify-center gap-2 rounded-[12px]" style={{ backgroundColor: colors.lowChip }}>
-    <FigmaIcon name={icon} width={size} />
+    {icon === "share" ? <CardIcon name="share" size={size} /> : <FigmaIcon name={icon} width={size} />}
     <Text className="font-jakarta-medium text-[14px] leading-[20px]" style={{ color: colors.lowBody }}>{label}</Text>
   </View>;
 }
@@ -68,7 +68,7 @@ export function CommunityCard({ community, reason }: { community: Community; rea
           <Text className="flex-1 font-jakarta-medium text-[13px] leading-[18px]" style={{ color: colors.lowBody }}>{reason}</Text>
         </View> : null}
         <View testID={`actions-${community.id}`} className="mt-4 flex-row gap-2 border-t-[1px] pt-3" style={{ borderColor: colors.lowOutline }}>
-          <FooterAction icon="send" size={20} label="Share" />
+          <FooterAction icon="share" size={20} label="Share" />
           <FooterAction icon="saved" size={18} label="Save" />
         </View>
       </View>
