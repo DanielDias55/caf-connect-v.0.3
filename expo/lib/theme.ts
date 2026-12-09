@@ -27,6 +27,8 @@ export const palette = {
     destructiveForeground: "#ffffff",
     border: "#e7e7e8",
     input: "#e5e5ea",
+    // Colour of the Figma line icons (their exported colour in light).
+    iconTint: "#363853",
   },
   dark: {
     background: "#000000",
@@ -43,6 +45,7 @@ export const palette = {
     destructiveForeground: "#000000",
     border: "#38383a",
     input: "#2c2c2e",
+    iconTint: "#d5d6e6",
   },
 } as const;
 

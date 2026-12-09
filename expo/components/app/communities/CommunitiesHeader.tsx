@@ -1,0 +1,115 @@
+import { ScrollView, Text, View } from "react-native";
+import Svg, { Path } from "react-native-svg";
+
+import { communityCategories, communitySearchSuggestions, type CommunityCategory } from "@/data/demo";
+import { useThemeColors } from "@/lib/theme";
+
+import { FigmaIcon } from "./FigmaIcon";
+import type { CommunityIconName } from "./icons";
+
+const categoryIcon: Record<CommunityCategory, CommunityIconName> = {
+  Social: "cup",
+  Music: "headphone",
+  Volunteering: "star",
+  Culture: "edit",
+};
+
+// The magnifier from the design's `vector.svg`, path unchanged.
+const SEARCH_PATH =
+  "M0.724383 7.8383L1.22072 7.72187L0.724383 7.8383ZM0.724383 4.12884L1.22072 4.24526V4.24526L0.724383 4.12884ZM11.2426 4.12884L11.739 4.01242V4.01242L11.2426 4.12884ZM11.2426 7.83829L11.739 7.95472L11.2426 7.83829ZM7.83823 11.2427L7.7218 10.7463L7.83823 11.2427ZM4.12878 11.2427L4.01235 11.739L4.12878 11.2427ZM4.12878 0.724444L4.01235 0.228103L4.12878 0.724444ZM7.83823 0.724444L7.95466 0.228103L7.83823 0.724444ZM12.3849 13.1059C12.5839 13.305 12.9067 13.305 13.1058 13.1059C13.3049 12.9068 13.3049 12.584 13.1058 12.3849L12.7453 12.7454L12.3849 13.1059ZM0.724383 7.8383L1.22072 7.72187C0.95253 6.57852 0.95253 5.38862 1.22072 4.24526L0.724383 4.12884L0.228043 4.01241C-0.0760772 5.30892 -0.0760772 6.65821 0.228043 7.95472L0.724383 7.8383ZM11.2426 4.12884L10.7463 4.24527C11.0145 5.38862 11.0145 6.57852 10.7463 7.72187L11.2426 7.83829L11.739 7.95472C12.0431 6.65821 12.0431 5.30892 11.739 4.01242L11.2426 4.12884ZM7.83823 11.2427L7.7218 10.7463C6.57846 11.0145 5.38856 11.0145 4.24521 10.7463L4.12878 11.2427L4.01235 11.739C5.30886 12.0431 6.65815 12.0431 7.95466 11.739L7.83823 11.2427ZM4.12878 0.724444L4.2452 1.22078C5.38855 0.952591 6.57846 0.952591 7.72181 1.22078L7.83823 0.724444L7.95466 0.228103C6.65815 -0.0760161 5.30886 -0.0760158 4.01235 0.228103L4.12878 0.724444ZM4.12878 11.2427L4.24521 10.7463C2.7445 10.3943 1.57274 9.22257 1.22072 7.72187L0.724383 7.8383L0.228043 7.95472C0.668496 9.83244 2.13464 11.2986 4.01235 11.739L4.12878 11.2427ZM7.83823 11.2427L7.95466 11.739C9.83238 11.2986 11.2985 9.83244 11.739 7.95472L11.2426 7.83829L10.7463 7.72187C10.3943 9.22257 9.22251 10.3943 7.7218 10.7463L7.83823 11.2427ZM7.83823 0.724444L7.72181 1.22078C9.22251 1.5728 10.3943 2.74456 10.7463 4.24527L11.2426 4.12884L11.739 4.01242C11.2985 2.1347 9.83238 0.668556 7.95466 0.228103L7.83823 0.724444ZM4.12878 0.724444L4.01235 0.228103C2.13463 0.668556 0.668496 2.13469 0.228043 4.01241L0.724383 4.12884L1.22072 4.24526C1.57274 2.74456 2.7445 1.5728 4.2452 1.22078L4.12878 0.724444ZM10.2541 10.2542L9.89365 10.6147L12.3849 13.1059L12.7453 12.7454L13.1058 12.3849L10.6146 9.89371L10.2541 10.2542Z";
+
+/** Side margin of the Communities page; the chip rows scroll out to the screen edge through it. */
+export const COMMUNITIES_MARGIN = 18;
+
+function SectionHeading({ title, link }: { title: string; link: string }) {
+  return (
+    <View className="flex-row items-center justify-between">
+      <Text accessibilityRole="header" className="font-jakarta-medium text-[14px] leading-[18px] text-ink">
+        {title}
+      </Text>
+      <Text className="font-jakarta text-[12px] leading-[15px] text-ink underline">{link}</Text>
+    </View>
+  );
+}
+
+/** Everything above the community cards: title, search, example searches, quick filters and the list heading. */
+export function CommunitiesHeader() {
+  const colors = useThemeColors();
+  const bleed = { marginHorizontal: -COMMUNITIES_MARGIN };
+  const bleedContent = { paddingHorizontal: COMMUNITIES_MARGIN };
+  return (
+    <View>
+      <View className="flex-row items-start justify-between">
+        <View className="flex-1 gap-1">
+          <Text accessibilityRole="header" className="font-jakarta-medium text-[20px] leading-[25px] text-ink/80">
+            Communities
+          </Text>
+          <Text className="font-jakarta text-[12px] leading-[15px] text-ink/70">Discover local communities near you</Text>
+        </View>
+        <View className="flex-row items-start gap-[10px]">
+          <FigmaIcon name="location" width={28} height={26} />
+          <FigmaIcon name="savedCommunities" width={24} />
+          <FigmaIcon name="settings" width={24} />
+        </View>
+      </View>
+
+      <View className="mt-5 min-h-[38px] flex-row">
+        <View className="flex-1 flex-row items-center gap-[14px] rounded-l-[10px] border-[0.86px] border-ink/20 bg-low-field pl-3">
+          <Svg width={14} height={14} viewBox="0 0 14 14" fill="none">
+            <Path d={SEARCH_PATH} fill={colors.iconTint} />
+          </Svg>
+          <Text className="flex-1 font-jakarta text-[12px] leading-[15px] text-ink/50" numberOfLines={1}>
+            Search communities...
+          </Text>
+        </View>
+        <View className="w-10 items-center justify-center rounded-r-[10px] border-[0.86px] border-l-0 border-ink/20 bg-low-field">
+          <FigmaIcon name="sort" width={20} />
+        </View>
+      </View>
+
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        className="mt-2"
+        style={bleed}
+        contentContainerStyle={{ ...bleedContent, gap: 8 }}
+      >
+        {communitySearchSuggestions.map((suggestion) => (
+          <View
+            key={suggestion}
+            className="min-h-[25px] items-center justify-center rounded-full border-[0.5px] border-ink/20 px-[10px]"
+          >
+            <Text className="font-jakarta text-[10px] leading-[13px] text-ink/50">{suggestion}</Text>
+          </View>
+        ))}
+      </ScrollView>
+
+      <View className="mt-5">
+        <SectionHeading title="What are you looking for?" link="Explore all" />
+      </View>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        className="mt-3"
+        style={bleed}
+        contentContainerStyle={{ ...bleedContent, gap: 10 }}
+      >
+        {communityCategories.map((category) => (
+          <View
+            key={category}
+            className="min-h-[38px] flex-row items-center gap-[6px] rounded-full border-[0.5px] border-ink/50 px-[10px]"
+          >
+            <FigmaIcon name={categoryIcon[category]} width={20} />
+            <Text className="font-jakarta text-[12px] leading-[15px] text-ink">{category}</Text>
+          </View>
+        ))}
+      </ScrollView>
+
+      <View className="mt-5 h-px bg-ink/[0.14]" />
+
+      <View className="mt-5">
+        <SectionHeading title="Communities for you" link="All communities" />
+      </View>
+    </View>
+  );
+}

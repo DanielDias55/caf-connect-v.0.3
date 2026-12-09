@@ -20,6 +20,15 @@
     --destructive-foreground: 255 255 255;
     --border: 231 231 232;
     --input: 229 229 234;
+    /* Figma tokens (Communities design). `ink` carries the design's black-with-opacity text and lines. */
+    --low-background: 245 245 245;
+    --low-card: 224 224 224;
+    --low-muted: 158 158 158;
+    --low-body: 97 97 97;
+    --low-ink: 33 33 33;
+    --low-field: 241 241 241;
+    --low-media: 237 237 237;
+    --ink: 0 0 0;
   }
 
   .dark:root {
@@ -37,6 +46,15 @@
     --destructive-foreground: 0 0 0;
     --border: 56 56 58;
     --input: 44 44 46;
+    /* Dark counterparts of the Figma tokens; the design itself only defines the light values. */
+    --low-background: 18 18 18;
+    --low-card: 48 48 48;
+    --low-muted: 128 128 128;
+    --low-body: 176 176 176;
+    --low-ink: 235 235 235;
+    --low-field: 26 26 26;
+    --low-media: 34 34 34;
+    --ink: 255 255 255;
   }
 }
 

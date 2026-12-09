@@ -13,7 +13,8 @@ export type Interest =
   | "Photography"
   | "Cooking"
   | "Sea swimming"
-  | "Volunteering";
+  | "Volunteering"
+  | "Movies";
 
 export interface Member {
   id: string;
@@ -33,6 +34,18 @@ export interface Community {
   memberCount: number;
   interests: Interest[];
   organiserId: string;
+  /** Status labels shown over the community's photos, such as "Open to join". */
+  badges: string[];
+  /** Short labels and hashtags the community describes itself with. */
+  tags: string[];
+  /** A bundled demo photo (a `require`d image), when the community has one. */
+  photo?: number;
+}
+
+/** A community suggested to the current member, with the reason shown on its card. */
+export interface CommunityPick {
+  communityId: string;
+  reason: string;
 }
 
 export interface Plan {
@@ -53,7 +66,7 @@ export interface Plan {
 export const city = "Aarhus";
 
 export const members: Member[] = [
-  { id: "m1", name: "Lena Hoffmann", from: "Munich, Germany", kind: "newcomer", interests: ["Coffee", "Hiking", "Photography"] },
+  { id: "m1", name: "Lena Hoffmann", from: "Munich, Germany", kind: "newcomer", interests: ["Coffee", "Hiking", "Photography", "Movies"] },
   { id: "m2", name: "Mads Kjær", from: "Aarhus", kind: "local", interests: ["Sea swimming", "Live music", "Language exchange"] },
   { id: "m3", name: "Aiko Tanaka", from: "Osaka, Japan", kind: "newcomer", interests: ["Cooking", "Board games", "Language exchange"] },
   { id: "m4", name: "Freja Nielsen", from: "Aarhus", kind: "local", interests: ["Volunteering", "Coffee", "Hiking"] },
@@ -75,6 +88,8 @@ export const communities: Community[] = [
     memberCount: 412,
     interests: ["Language exchange", "Live music", "Coffee"],
     organiserId: "m4",
+    badges: ["Recurring plans", "Open to join"],
+    tags: ["Students", "Social", "#erasmus"],
   },
   {
     id: "c2",
@@ -85,16 +100,21 @@ export const communities: Community[] = [
     memberCount: 86,
     interests: ["Language exchange", "Coffee"],
     organiserId: "m2",
+    badges: ["Recurring plans", "Open to join"],
+    tags: ["Languages", "Coffee", "#alllevels"],
   },
   {
     id: "c3",
-    name: "Marselis Trail Crew",
+    name: "Student Hiking club",
     kind: "informal",
-    about: "Easy weekend walks through the Marselisborg forests, starting from Tangkrogen. We wait for everyone.",
+    about: "Weekend hikes and outdoors trips through the hills of Mols Bjerge. It’s super fun, so you’re very welcome to join :))",
     neighbourhood: "Marselisborg",
-    memberCount: 53,
+    memberCount: 12,
     interests: ["Hiking", "Photography"],
     organiserId: "m4",
+    badges: ["Recurring plans", "Open to join"],
+    tags: ["Outdoor", "Social", "#introverts"],
+    photo: require("@/assets/communities/photos/student-hiking-club.jpg"),
   },
   {
     id: "c4",
@@ -105,6 +125,8 @@ export const communities: Community[] = [
     memberCount: 38,
     interests: ["Board games", "Coffee"],
     organiserId: "m7",
+    badges: ["Recurring plans", "Open to join"],
+    tags: ["Games", "Social", "#beginners"],
   },
   {
     id: "c5",
@@ -115,8 +137,36 @@ export const communities: Community[] = [
     memberCount: 124,
     interests: ["Sea swimming"],
     organiserId: "m2",
+    badges: ["Recurring plans", "Open to join"],
+    tags: ["Outdoor", "Wellbeing", "#earlybirds"],
+  },
+  {
+    id: "c6",
+    name: "Indie Movie Club",
+    kind: "informal",
+    about: "Hey everyone, we’ve created an indie movie club here in downtown Aarhus for everyone that enjoys the indie scene and want to hang out with us!!",
+    neighbourhood: "Midtbyen",
+    memberCount: 14,
+    interests: ["Movies"],
+    organiserId: "m6",
+    badges: ["New!", "Private community"],
+    tags: ["Social", "Creative", "#Indiemovierevolution"],
+    photo: require("@/assets/communities/photos/indie-movie-club.jpg"),
   },
 ];
+
+/** "Communities for you" for the current member, in the order shown. */
+export const communityPicks: CommunityPick[] = [
+  { communityId: "c3", reason: "Matches your interest in Outdoors" },
+  { communityId: "c6", reason: "Matches your interest in Movies" },
+];
+
+/** Example searches offered under the Communities search bar. */
+export const communitySearchSuggestions = ["Something social", "Football", "Chess", "I want to be outdoors", "Board games", "Live music"];
+
+/** The quick filters under "What are you looking for?". */
+export const communityCategories = ["Social", "Music", "Volunteering", "Culture"] as const;
+export type CommunityCategory = (typeof communityCategories)[number];
 
 /** A date-time `days` from today at the given hour, so demo plans are always upcoming. */
 function inDays(days: number, hour: number, minute = 0): string {
