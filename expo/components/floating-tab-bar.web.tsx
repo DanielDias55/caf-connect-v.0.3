@@ -33,16 +33,16 @@ export function FloatingTabBar({
   const dark = useAppColorScheme() === "dark";
   const insets = useSafeAreaInsets();
   const glass = {
-    backgroundColor: dark ? "rgba(36,36,38,0.82)" : "rgba(255,255,255,0.86)",
+    backgroundColor: dark ? "rgba(41,26,17,0.88)" : "rgba(244,234,214,0.9)",
     borderWidth: 0.5,
-    borderColor: dark ? "rgba(255,255,255,0.10)" : "rgba(0,0,0,0.06)",
+    borderColor: dark ? "rgba(255,249,235,0.10)" : "rgba(32,15,7,0.10)",
     ...(Platform.OS === "web"
       ? ({
           backdropFilter: "blur(24px) saturate(180%)",
           WebkitBackdropFilter: "blur(24px) saturate(180%)",
           boxShadow: dark
             ? "0 8px 28px rgba(0,0,0,0.45)"
-            : "0 8px 28px rgba(0,0,0,0.12)",
+            : "0 8px 28px rgba(32,15,7,0.14)",
         } as object)
       : null),
   };
@@ -91,8 +91,8 @@ export function FloatingTabBar({
             const { options } = descriptors[route.key];
             const focused = state.routes[state.index]?.key === route.key;
             const tint = focused
-              ? (options.tabBarActiveTintColor ?? colors.primary)
-              : colors.foreground;
+              ? (options.tabBarActiveTintColor ?? colors.tabActive)
+              : colors.tabInactive;
             const label =
               typeof options.tabBarLabel === "string"
                 ? options.tabBarLabel
@@ -122,9 +122,7 @@ export function FloatingTabBar({
                   justifyContent: "center",
                   gap: 2,
                   backgroundColor: focused
-                    ? dark
-                      ? "rgba(255,255,255,0.12)"
-                      : "rgba(0,0,0,0.06)"
+                    ? colors.tabIndicator
                     : "transparent",
                 }}
               >
@@ -159,7 +157,11 @@ export function FloatingTabBar({
                 </View>
                 <Text
                   numberOfLines={1}
-                  style={{ fontSize: 11, fontWeight: "600", color: tint }}
+                  style={{
+                    fontSize: 11,
+                    fontFamily: "PlusJakartaSans_600SemiBold",
+                    color: tint,
+                  }}
                 >
                   {label}
                 </Text>
@@ -185,7 +187,7 @@ export function FloatingTabBar({
           >
             <SymbolView
               name={{ web: action.web } as never}
-              tintColor={colors.primary}
+              tintColor={colors.tabActive}
               size={26}
             />
           </Pressable>

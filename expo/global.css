@@ -20,17 +20,18 @@
     --destructive-foreground: 255 255 255;
     --border: 231 231 232;
     --input: 229 229 234;
-    /* Brand tokens (moodboard): Vanilla Custard ground, white cards, Midnight Espresso `ink` for text and lines. */
+    /* Brand tokens (moodboard): Vanilla Custard ground, warm oat surfaces (no pure white), Midnight Espresso `ink`
+       for text and lines. */
     --low-background: 255 249 235;
-    --low-card: 255 255 255;
+    --low-card: 244 234 214;
     --low-muted: 150 131 118;
     --low-body: 99 80 68;
     --low-ink: 32 15 7;
-    --low-field: 255 255 255;
-    --low-media: 243 232 212;
+    --low-field: 244 234 214;
+    --low-media: 233 221 198;
     --ink: 32 15 7;
-    /* Vivid Orange darkened until small text clears 4.5:1 on custard and white. */
-    --brand-deep: 184 71 15;
+    /* Vivid Orange darkened until small text clears 4.5:1 on custard and on the oat surfaces. */
+    --brand-deep: 176 66 12;
   }
 
   .dark:root {

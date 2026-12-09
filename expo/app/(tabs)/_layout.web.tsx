@@ -9,7 +9,7 @@ export default function TabsLayout() {
   const colors = useThemeColors();
   return (
     <Tabs
-      screenOptions={{ headerShown: false, tabBarActiveTintColor: colors.primary }}
+      screenOptions={{ headerShown: false, tabBarActiveTintColor: colors.tabActive }}
       tabBar={(props) => <FloatingTabBar {...props} />}
     >
       {tabs.map((tab) => (

@@ -10,7 +10,7 @@ import { Pill } from "./Pill";
 
 // The design shows four photo positions on every card; each demo community has one photo so far.
 const PHOTO_SLOTS = 4;
-// The status label that gets the orange treatment.
+// The status label that gets the dark, high-contrast treatment.
 const NEW_BADGE = "New!";
 
 function RoundAction({ icon, size, label }: { icon: "send" | "saved"; size: number; label: string }) {

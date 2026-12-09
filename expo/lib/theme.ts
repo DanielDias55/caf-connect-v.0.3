@@ -29,10 +29,15 @@ export const palette = {
     input: "#e5e5ea",
     // Line icons: espresso ink, the readable orange, and the fixed ink for icons on a custard button over a photo.
     iconTint: "#200f07",
-    iconBrand: "#b8470f",
+    iconBrand: "#b0420c",
     iconOnPhoto: "#200f07",
-    // Espresso-tinted lift under white cards.
-    cardShadow: "rgba(32, 15, 7, 0.09)",
+    // Espresso-tinted lift under the oat cards.
+    cardShadow: "rgba(32, 15, 7, 0.08)",
+    // Bottom bar: oat surface, espresso for the selected page, softened espresso (5.4:1) for the rest.
+    tabBar: "#f4ead6",
+    tabActive: "#200f07",
+    tabInactive: "#6a5c4f",
+    tabIndicator: "#dfd4c1",
   },
   dark: {
     background: "#000000",
@@ -53,6 +58,10 @@ export const palette = {
     iconBrand: "#ff9a62",
     iconOnPhoto: "#200f07",
     cardShadow: "rgba(0, 0, 0, 0.5)",
+    tabBar: "#291a11",
+    tabActive: "#fff9eb",
+    tabInactive: "#b4ab9f",
+    tabIndicator: "#43352b",
   },
 } as const;
 
