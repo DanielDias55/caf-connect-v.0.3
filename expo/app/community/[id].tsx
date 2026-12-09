@@ -1,0 +1,152 @@
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useState } from "react";
+import { FlatList, Pressable, ScrollView, Text, View } from "react-native";
+import Animated, { SlideInDown, SlideOutDown } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { CardIcon, type CardIconName } from "@/components/app/communities/CardIcon";
+import { CardMedia } from "@/components/app/communities/CardMedia";
+import { JoinButton, SaveButton, ShareButton } from "@/components/app/communities/CommunityActions";
+import { Fact } from "@/components/app/communities/Fact";
+import { Pill } from "@/components/app/communities/Pill";
+import { Avatar } from "@/components/app/community-detail/Avatar";
+import { ActivityPost, Heading, LoopCard, MembersCard, PlanCard, Quiet } from "@/components/app/community-detail/Sections";
+import { useToast } from "@/components/ui/Toast";
+import { communities, currentMemberId, members, plans, posts } from "@/data/demo";
+import { cardBadges, locationLabel } from "@/lib/communityCards";
+import { firstName, hasMemberOnlyPosts, joinStatus, latestPost, splitPlans } from "@/lib/communityDetail";
+import { useCommunityMembership } from "@/lib/communityMembership";
+import { readable } from "@/lib/layout";
+import { useThemeColors } from "@/lib/theme";
+import { type } from "@/lib/typography";
+import { cn } from "@/lib/utils";
+
+const MARGIN = 18;
+
+/** A round control over the photo; fixed paper and charcoal, because the photo stays bright in dark appearance. */
+function RoundButton({ icon, label, onPress, testID }: { icon: CardIconName; label: string; onPress: () => void; testID: string }) {
+  return <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={label} onPress={onPress}
+    className="h-[44px] w-[44px] items-center justify-center rounded-full border-[1px] border-charcoal/10 bg-paper active:opacity-70">
+    <CardIcon name={icon} size={22} onPhoto />
+  </Pressable>;
+}
+
+export default function CommunityDetailScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const colors = useThemeColors();
+  const toast = useToast();
+  const participation = useCommunityMembership();
+  const [period, setPeriod] = useState<"upcoming" | "past">("upcoming");
+  // Where the Join, Save and Share buttons end, and whether they have scrolled out of view.
+  const [introEnd, setIntroEnd] = useState(Number.POSITIVE_INFINITY);
+  const [passed, setPassed] = useState(false);
+  const community = communities.find((c) => c.id === id);
+  const back = () => (router.canGoBack() ? router.back() : router.replace("/communities"));
+
+  const topBar = <View pointerEvents="box-none" className="absolute left-0 right-0 top-0 flex-row justify-between" style={{ paddingTop: insets.top + 8, paddingHorizontal: MARGIN }}>
+    <RoundButton testID="detail-back" icon="back" label="Back to communities" onPress={back} />
+    {community ? <RoundButton testID="detail-report" icon="flag" label={`Report ${community.name}`}
+      onPress={() => toast.show({ message: "Report sent. Thank you for telling us.", action: { label: "Undo", onPress: () => {} } })} /> : null}
+  </View>;
+
+  if (!community) {
+    return <View className="flex-1 items-center justify-center bg-low-background px-6">
+      <Text className={cn(type.cardTitle, "text-center text-ink")}>This community isn’t available</Text>
+      <Pressable accessibilityRole="button" onPress={back} className="mt-5 min-h-[48px] items-center justify-center rounded-[14px] bg-ink px-5 active:opacity-80">
+        <Text className={cn(type.action, "text-low-card")}>Back to communities</Text>
+      </Pressable>
+    </View>;
+  }
+
+  const status = joinStatus(community, currentMemberId, participation);
+  const member = status === "member";
+  const location = locationLabel(community.neighbourhood, member);
+  const badges = cardBadges(community.badges, community.atmosphere, member);
+  const organiser = members.find((m) => m.id === community.organiserId);
+  const { upcoming, past } = splitPlans(plans, community.id, Date.now());
+  const shownPlans = period === "upcoming" ? upcoming : past;
+  const post = latestPost(posts, community.id, member);
+  // Members have nothing left to request, so the bar is for people who can still join.
+  const bar = !member && passed;
+
+  return <View className="flex-1 bg-low-background">
+    <ScrollView contentInsetAdjustmentBehavior="never" showsVerticalScrollIndicator={false} scrollEventThrottle={16}
+      onScroll={({ nativeEvent }) => setPassed(nativeEvent.contentOffset.y > introEnd - insets.top - 60)}
+      contentContainerStyle={{ ...readable, paddingBottom: insets.bottom + 24 + (member ? 0 : 76) }}>
+      <View className="bg-low-media" style={{ aspectRatio: 1 }}>
+        <CardMedia community={community} />
+      </View>
+
+      <View onLayout={({ nativeEvent }) => setIntroEnd(nativeEvent.layout.y + nativeEvent.layout.height)} style={{ paddingHorizontal: MARGIN }} className="pt-4">
+        <View className="flex-row flex-wrap gap-2">
+          {badges.map((badge) => <Pill key={badge} label={badge} tone={badge === "New!" || badge === "Member" ? "accent" : "tag"} />)}
+          {status === "requested" ? <Pill label="Request pending" tone="accent" /> : null}
+        </View>
+        <View className="mt-3 flex-row items-start gap-3">
+          <Text accessibilityRole="header" className={cn(type.pageTitle, "flex-1 text-ink")}>{community.name}</Text>
+          {organiser ? <View accessible accessibilityLabel={`Organised by ${firstName(organiser.name)}`} className="items-center gap-1">
+            <Avatar name={organiser.name} />
+            <Text className={type.badge} style={{ color: colors.lowBody }}>{firstName(organiser.name)}</Text>
+          </View> : null}
+        </View>
+        <View className="mt-3 flex-row flex-wrap gap-2">
+          <Fact icon="members" label={`${community.memberCount} members`} />
+          <Fact icon="location" label={location} describe={member ? `Location: ${location}` : "Location hidden until accepted"} />
+          {community.audience ? <Fact icon="person" label={community.audience} /> : null}
+        </View>
+        <Text className={cn(type.body, "mt-4")} style={{ color: colors.lowBody }}>{community.about}</Text>
+        <View className="mt-3 flex-row flex-wrap gap-2">
+          {community.tags.map((tag) => <Pill key={tag} label={tag} />)}
+        </View>
+        <View className="mt-5 flex-row"><JoinButton testID="join-main" community={community} /></View>
+        <View className="mt-2 flex-row gap-2">
+          <SaveButton testID="save-main" community={community} />
+          <ShareButton testID="share-main" community={community} />
+        </View>
+      </View>
+
+      <View style={{ paddingHorizontal: MARGIN }} className="mt-8">
+        <Heading title="Plans" link="View all" />
+        <View accessibilityRole="tablist" className="mt-2 flex-row gap-2">
+          {(["upcoming", "past"] as const).map((option) => {
+            const selected = option === period;
+            return <Pressable key={option} testID={`plans-${option}`} accessibilityRole="tab" aria-selected={selected} accessibilityState={{ selected }}
+              onPress={() => setPeriod(option)} className="min-h-[44px] items-center justify-center rounded-full border-[1px] px-4 active:opacity-80"
+              style={{ backgroundColor: selected ? colors.lowSelected : colors.lowChip, borderColor: selected ? colors.lowSelectedOutline : colors.lowChip }}>
+              <Text className={type.chip} style={{ color: selected ? colors.lowSelectedText : colors.lowBody }}>{option === "upcoming" ? "Upcoming" : "Past"}</Text>
+            </Pressable>;
+          })}
+        </View>
+      </View>
+      {shownPlans.length === 0
+        ? <View style={{ paddingHorizontal: MARGIN }} className="mt-3"><Quiet testID="plans-empty" text={period === "upcoming" ? "No upcoming plans yet. New ones will appear here." : "No past plans yet."} /></View>
+        : <FlatList horizontal className="mt-3" data={shownPlans} keyExtractor={(plan) => plan.id} showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{ paddingHorizontal: MARGIN, gap: 12 }} renderItem={({ item }) => <PlanCard plan={item} past={period === "past"} />} />}
+
+      <View style={{ paddingHorizontal: MARGIN }}>
+        <View className="mt-4"><LoopCard community={community} /></View>
+
+        <View className="mt-8"><Heading title="Members" link="View all" /></View>
+        <View className="mt-3"><MembersCard community={community} status={status} /></View>
+
+        <View className="mt-8"><Heading title="Activity" link="View all" /></View>
+        <View className="mt-3">
+          {post ? <ActivityPost post={post} /> : <Quiet testID="activity-empty"
+            text={hasMemberOnlyPosts(posts, community.id, member) ? "Posts here are shared with members only." : "No activity yet. Announcements will appear here."} />}
+        </View>
+      </View>
+    </ScrollView>
+
+    {topBar}
+
+    {bar ? <Animated.View testID="join-bar" entering={SlideInDown} exiting={SlideOutDown} className="absolute bottom-0 left-0 right-0 border-t-[1px]"
+      style={{ backgroundColor: colors.tabBar, borderColor: colors.lowOutline, paddingTop: 12, paddingBottom: insets.bottom + 12, paddingHorizontal: MARGIN }}>
+      <View className="flex-row gap-2" style={readable}>
+        <JoinButton testID="join-bar-button" community={community} />
+        <SaveButton testID="save-bar-button" community={community} compact />
+      </View>
+    </Animated.View> : null}
+  </View>;
+}

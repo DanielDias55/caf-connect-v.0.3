@@ -1,0 +1,69 @@
+/** Pure rules for the community detail page: joining by request, saved communities, plans, posts and names. */
+import { isMember, type Joinable } from "./communityCards";
+
+export type JoinStatus = "none" | "requested" | "member";
+
+/** What the person has done on this device: requests sent, communities saved, new-plan notices switched on. */
+export interface Participation {
+  requested: readonly string[];
+  saved: readonly string[];
+  notified: readonly string[];
+}
+export const noParticipation: Participation = { requested: [], saved: [], notified: [] };
+
+export const toggleId = (list: readonly string[], id: string): string[] =>
+  list.includes(id) ? list.filter((other) => other !== id) : [...list, id];
+
+type JoinableCommunity = Joinable & { id: string };
+
+/** Membership comes only from the community accepting; a request never turns into membership by itself. */
+export function joinStatus(community: JoinableCommunity, memberId: string, state: Participation): JoinStatus {
+  if (isMember(community, memberId)) return "member";
+  return state.requested.includes(community.id) ? "requested" : "none";
+}
+
+/** Sends a request to join, or withdraws the one already sent. Members have nothing to request. */
+export function toggleRequest(community: JoinableCommunity, memberId: string, state: Participation): Participation {
+  if (isMember(community, memberId)) return state;
+  return { ...state, requested: toggleId(state.requested, community.id) };
+}
+
+export const joinLabel: Record<JoinStatus, string> = {
+  none: "Request to join",
+  requested: "Requested",
+  member: "You’re a member",
+};
+
+export interface DetailPlan { communityId?: string; startsAt: string }
+/** A community's plans: upcoming with the soonest first, past with the most recent first. */
+export function splitPlans<T extends DetailPlan>(plans: readonly T[], communityId: string, now: number): { upcoming: T[]; past: T[] } {
+  const own = plans.filter((plan) => plan.communityId === communityId);
+  const at = (plan: T) => Date.parse(plan.startsAt);
+  return {
+    upcoming: own.filter((plan) => at(plan) > now).sort((a, b) => at(a) - at(b)),
+    past: own.filter((plan) => at(plan) <= now).sort((a, b) => at(b) - at(a)),
+  };
+}
+
+export interface DetailPost { communityId: string; postedAt: string; public: boolean }
+/** The newest post the person may see: people who are not members see public announcements only. */
+export function latestPost<T extends DetailPost>(posts: readonly T[], communityId: string, member: boolean): T | undefined {
+  return posts
+    .filter((post) => post.communityId === communityId && (member || post.public))
+    .sort((a, b) => Date.parse(b.postedAt) - Date.parse(a.postedAt))[0];
+}
+/** Whether the community has posts this person cannot see yet. */
+export function hasMemberOnlyPosts(posts: readonly DetailPost[], communityId: string, member: boolean): boolean {
+  return !member && posts.some((post) => post.communityId === communityId && !post.public);
+}
+
+/** "Today", "Yesterday" or "N days ago", by calendar day. */
+export function relativeDay(iso: string, now: Date): string {
+  const day = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+  const days = Math.round((day(now) - day(new Date(iso))) / 86_400_000);
+  return days <= 0 ? "Today" : days === 1 ? "Yesterday" : `${days} days ago`;
+}
+
+export const firstName = (name: string): string => name.trim().split(/\s+/)[0] ?? "";
+export const initials = (name: string): string =>
+  name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase() ?? "").join("");

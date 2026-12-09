@@ -1,0 +1,52 @@
+import { expect, test } from "bun:test";
+import { hasMemberOnlyPosts, joinStatus, latestPost, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest } from "./communityDetail";
+
+const open = { id: "a", memberIds: ["other"] };
+const mine = { id: "b", memberIds: ["me"] };
+
+test("joining is a request the community must accept: it never makes someone a member", () => {
+  const sent = toggleRequest(open, "me", noParticipation);
+  expect(joinStatus(open, "me", noParticipation)).toBe("none");
+  expect(joinStatus(open, "me", sent)).toBe("requested");
+  expect(joinStatus(open, "me", sent)).not.toBe("member");
+});
+test("a sent request can be withdrawn, and members have nothing to request", () => {
+  const sent = toggleRequest(open, "me", noParticipation);
+  expect(joinStatus(open, "me", toggleRequest(open, "me", sent))).toBe("none");
+  expect(toggleRequest(mine, "me", noParticipation).requested).toEqual([]);
+  expect(joinStatus(mine, "me", noParticipation)).toBe("member");
+});
+test("saving switches on and off per community", () => {
+  expect(toggleId([], "a")).toEqual(["a"]);
+  expect(toggleId(["a", "b"], "a")).toEqual(["b"]);
+});
+test("people who are not members see public announcements only", () => {
+  const posts = [
+    { id: "public-old", communityId: "a", postedAt: "2026-12-05T10:00:00Z", public: true },
+    { id: "members-new", communityId: "a", postedAt: "2026-12-08T10:00:00Z", public: false },
+    { id: "elsewhere", communityId: "z", postedAt: "2026-12-09T10:00:00Z", public: true },
+  ];
+  expect(latestPost(posts, "a", false)?.id).toBe("public-old");
+  expect(latestPost(posts, "a", true)?.id).toBe("members-new");
+  expect(hasMemberOnlyPosts(posts, "a", false)).toBe(true);
+  expect(hasMemberOnlyPosts(posts, "a", true)).toBe(false);
+  expect(latestPost(posts, "none", true)).toBeUndefined();
+});
+test("plans split into upcoming (soonest first) and past (most recent first)", () => {
+  const plans = [
+    { id: "later", communityId: "a", startsAt: "2026-12-20T10:00:00Z" },
+    { id: "old", communityId: "a", startsAt: "2026-11-01T10:00:00Z" },
+    { id: "soon", communityId: "a", startsAt: "2026-12-10T10:00:00Z" },
+    { id: "recent", communityId: "a", startsAt: "2026-12-01T10:00:00Z" },
+    { id: "other", communityId: "b", startsAt: "2026-12-11T10:00:00Z" },
+  ];
+  const { upcoming, past } = splitPlans(plans, "a", Date.parse("2026-12-09T10:00:00Z"));
+  expect(upcoming.map((p) => p.id)).toEqual(["soon", "later"]);
+  expect(past.map((p) => p.id)).toEqual(["recent", "old"]);
+});
+test("post dates read as Today, Yesterday or days ago", () => {
+  const now = new Date(2026, 11, 9, 10);
+  expect(relativeDay(new Date(2026, 11, 9, 8).toISOString(), now)).toBe("Today");
+  expect(relativeDay(new Date(2026, 11, 8, 23).toISOString(), now)).toBe("Yesterday");
+  expect(relativeDay(new Date(2026, 11, 5, 12).toISOString(), now)).toBe("4 days ago");
+});

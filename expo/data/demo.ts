@@ -47,6 +47,8 @@ export interface Community extends FilterableCommunity {
   videoThumbnail?: number;
   /** Demo membership, separate from who attends a plan. */
   memberIds?: string[];
+  /** Who the organiser says the community is for, such as "For students". */
+  audience?: string;
 }
 
 /** A community suggested to the current member, with the reason shown on its card. */
@@ -68,6 +70,25 @@ export interface Plan {
   spots: number;
   attendeeIds: string[];
   interests: Interest[];
+  /** The organiser repeats this plan on a regular rhythm. */
+  recurring?: boolean;
+  /** A bundled demo photo (a `require`d image). */
+  photo?: number;
+}
+
+/** Something shared in a community: an organiser's announcement, or a post for its members. */
+export interface CommunityPost {
+  id: string;
+  communityId: string;
+  authorId: string;
+  kind: "announcement" | "memberPost";
+  /** Public posts are shown to everyone; the rest only to members. */
+  public: boolean;
+  text: string;
+  tag?: string;
+  photo?: number;
+  /** ISO date-time. */
+  postedAt: string;
 }
 
 export const city = "Aarhus";
@@ -88,6 +109,8 @@ export const currentMemberId = "m1";
 export const communities: Community[] = [
   {
     id: "c1",
+    audience: "For students",
+    memberIds: ["m4", "m2", "m3", "m5", "m6"],
     name: "Erasmus Aarhus",
     kind: "established",
     about: "Weekly meet-ups for exchange students arriving this semester, run by returning students.",
@@ -115,6 +138,8 @@ export const communities: Community[] = [
   },
   {
     id: "c2",
+    audience: "For language learners",
+    memberIds: ["m2", "m3", "m6", "m5"],
     name: "Tandem Tuesdays",
     kind: "informal",
     about: "Swap Danish for your own language over a coffee. Any level, no sign-up.",
@@ -142,7 +167,8 @@ export const communities: Community[] = [
   },
   {
     id: "c3",
-    memberIds: [currentMemberId],
+    audience: "For students",
+    memberIds: [currentMemberId, "m4", "m6", "m2", "m7"],
     name: "Student Hiking club",
     kind: "informal",
     about: "Weekend hikes and outdoors trips through the hills of Mols Bjerge. It’s super fun, so you’re very welcome to join :))",
@@ -170,6 +196,8 @@ export const communities: Community[] = [
   },
   {
     id: "c4",
+    audience: "For beginners",
+    memberIds: ["m7", "m3", "m5", "m6"],
     name: "Dice & Kanelsnegle",
     kind: "informal",
     about: "Board games and cinnamon rolls on Thursday evenings. Beginners get a teacher.",
@@ -197,6 +225,8 @@ export const communities: Community[] = [
   },
   {
     id: "c5",
+    audience: "For early risers",
+    memberIds: ["m2", "m5", "m4"],
     name: "Risskov Morning Dip",
     kind: "established",
     about: "We cycle out together for an early swim at Den Permanente, all year round.",
@@ -224,6 +254,8 @@ export const communities: Community[] = [
   },
   {
     id: "c6",
+    audience: "For film lovers",
+    memberIds: ["m6", "m3", "m7"],
     name: "Indie Movie Club",
     kind: "informal",
     about: "Hey everyone, we’ve created an indie movie club here in downtown Aarhus for everyone that enjoys the indie scene and want to hang out with us!!",
@@ -251,6 +283,8 @@ export const communities: Community[] = [
   },
   {
     id: "c7",
+    audience: "For gamers",
+    memberIds: ["m7", "m5", "m3"],
     name: "Videogames Night",
     kind: "informal",
     about: "Couch co-op, Mario Kart tournaments and retro consoles every other Friday. Bring a controller if you have one.",
@@ -278,6 +312,8 @@ export const communities: Community[] = [
   },
   {
     id: "c8",
+    audience: "For everyone",
+    memberIds: ["m4", "m7", "m2"],
     name: "Repair Café Trøjborg",
     kind: "established",
     about: "Bring something broken and mend it together with volunteer fixers. Tools, coffee and patience provided.",
@@ -305,6 +341,8 @@ export const communities: Community[] = [
   },
   {
     id: "c9",
+    audience: "For readers",
+    memberIds: ["m6", "m3", "m4"],
     name: "Quiet Pages Book Club",
     kind: "informal",
     about: "One novel a month, read in English and talked through over tea at Dokk1. Listening without speaking is fine.",
@@ -352,6 +390,7 @@ function inDays(days: number, hour: number, minute = 0): string {
 export const plans: Plan[] = [
   {
     id: "p7",
+    photo: require("@/assets/communities/photos/c6-extra.jpg"),
     title: "Indie film & café chat",
     about: "A relaxed screening followed by coffee and a conversation about the film.",
     startsAt: inDays(4, 18, 30),
@@ -365,6 +404,8 @@ export const plans: Plan[] = [
   },
   {
     id: "p1",
+    photo: require("@/assets/communities/photos/c2-extra.jpg"),
+    recurring: true,
     title: "Coffee and Danish basics",
     about: "An hour of everyday phrases with two locals. Bring a question you could not ask this week.",
     startsAt: inDays(1, 18, 30),
@@ -390,6 +431,8 @@ export const plans: Plan[] = [
   },
   {
     id: "p3",
+    photo: require("@/assets/communities/photos/c4-extra.jpg"),
+    recurring: true,
     title: "Catan night for beginners",
     about: "Three tables, one teacher each. Cinnamon rolls from the bakery next door.",
     startsAt: inDays(3, 19, 30),
@@ -403,6 +446,8 @@ export const plans: Plan[] = [
   },
   {
     id: "p4",
+    photo: require("@/assets/communities/photos/c3-extra.jpg"),
+    recurring: true,
     title: "Forest walk to Moesgaard, 9 km",
     about: "Along the coast through Marselisborg forest. Easy pace, bring water and a rain jacket.",
     startsAt: inDays(5, 9, 0),
@@ -428,6 +473,7 @@ export const plans: Plan[] = [
   },
   {
     id: "p6",
+    photo: require("@/assets/communities/photos/c1-extra.jpg"),
     title: "Cook a dish from home",
     about: "Everyone brings one dish and its story. Shared kitchen, shared table.",
     startsAt: inDays(8, 19, 0),
@@ -438,5 +484,114 @@ export const plans: Plan[] = [
     spots: 8,
     attendeeIds: ["m1", "m6", "m5"],
     interests: ["Cooking"],
+  },
+  {
+    id: "p8",
+    photo: require("@/assets/communities/photos/student-hiking-club.jpg"),
+    title: "Mols Bjerge day hike",
+    about: "A full day on the Mols Bjerge trail. We share cars from the city and bring our own lunch.",
+    startsAt: inDays(12, 8, 0),
+    place: "Mols Bjerge visitor centre",
+    neighbourhood: "Marselisborg",
+    hostId: "m4",
+    communityId: "c3",
+    spots: 12,
+    attendeeIds: ["m6", "m2", "m7", "m4"],
+    interests: ["Hiking"],
+  },
+  {
+    id: "p9",
+    photo: require("@/assets/communities/photos/c3-extra.jpg"),
+    title: "Sunrise walk at Ballehage",
+    about: "An early loop along the beach before lectures.",
+    startsAt: inDays(-9, 6, 30),
+    place: "Ballehage Strand",
+    neighbourhood: "Marselisborg",
+    hostId: "m4",
+    communityId: "c3",
+    spots: 10,
+    attendeeIds: ["m1", "m4", "m6", "m2", "m7"],
+    interests: ["Hiking", "Photography"],
+    recurring: true,
+  },
+  {
+    id: "p10",
+    photo: require("@/assets/communities/photos/erasmus-aarhus.jpg"),
+    title: "Welcome dinner",
+    about: "A long table for everyone who arrived this month.",
+    startsAt: inDays(-6, 18, 0),
+    place: "Stakladen",
+    neighbourhood: "Universitetsparken",
+    hostId: "m4",
+    communityId: "c1",
+    spots: 40,
+    attendeeIds: ["m3", "m5", "m6", "m2"],
+    interests: ["Cooking"],
+  },
+];
+
+/** Demo activity. People who are not members of a community see its public announcements only. */
+export const posts: CommunityPost[] = [
+  {
+    id: "po1",
+    communityId: "c3",
+    authorId: "m4",
+    kind: "announcement",
+    public: true,
+    text: "Today was something else! I’m so proud of you all.",
+    tag: "#summitday",
+    photo: require("@/assets/communities/photos/c3-extra.jpg"),
+    postedAt: inDays(-1, 19),
+  },
+  {
+    id: "po2",
+    communityId: "c1",
+    authorId: "m4",
+    kind: "announcement",
+    public: true,
+    text: "Welcome week starts Monday. Come and say hi at the info desk in Stakladen.",
+    tag: "#welcomeweek",
+    photo: require("@/assets/communities/photos/c1-extra.jpg"),
+    postedAt: inDays(-2, 12),
+  },
+  {
+    id: "po3",
+    communityId: "c2",
+    authorId: "m2",
+    kind: "announcement",
+    public: true,
+    text: "From next week we meet at La Cabra on Graven. Same time, better coffee.",
+    tag: "#newplace",
+    photo: require("@/assets/communities/photos/c2-extra.jpg"),
+    postedAt: inDays(-3, 9),
+  },
+  {
+    id: "po4",
+    communityId: "c2",
+    authorId: "m3",
+    kind: "memberPost",
+    public: false,
+    text: "Does anyone want to practise Japanese before Tuesday?",
+    postedAt: inDays(-1, 16),
+  },
+  {
+    id: "po5",
+    communityId: "c4",
+    authorId: "m7",
+    kind: "announcement",
+    public: true,
+    text: "The Catan tables filled up fast, so we’ve added a fourth for Thursday.",
+    tag: "#gamenight",
+    photo: require("@/assets/communities/photos/c4-extra.jpg"),
+    postedAt: inDays(-1, 10),
+  },
+  {
+    id: "po6",
+    communityId: "c6",
+    authorId: "m6",
+    kind: "memberPost",
+    public: false,
+    text: "Vote for next month’s film in the chat.",
+    postedAt: inDays(-2, 20),
   },
 ];

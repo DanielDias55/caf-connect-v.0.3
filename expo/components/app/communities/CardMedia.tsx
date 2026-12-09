@@ -11,7 +11,7 @@ import { topicIcon } from "./topicIcons";
 import { useMouseSwipe } from "./useMouseSwipe";
 
 /** Native paged photos, with a clearly labelled non-playing demo video thumbnail. */
-export function CardMedia({ community }: { community: Community }) {
+export function CardMedia({ community, onPress }: { community: Community; onPress?: () => void }) {
   const colors = useThemeColors();
   const scroll = useRef<ScrollViewInstance>(null);
   const [width, setWidth] = useState(0);
@@ -23,7 +23,7 @@ export function CardMedia({ community }: { community: Community }) {
   ];
   // Fingers page the photos natively; in Quick view a mouse drag pages them one at a time.
   const frame = useRef<ViewInstance>(null);
-  useMouseSwipe(frame, (step) => {
+  const dragged = useMouseSwipe(frame, (step) => {
     const next = Math.min(media.length - 1, Math.max(0, index + step));
     scroll.current?.scrollTo({ x: next * width, animated: true });
   });
@@ -38,14 +38,15 @@ export function CardMedia({ community }: { community: Community }) {
       testID={`media-${community.id}`} onScroll={({ nativeEvent }) => {
         if (width > 0) setIndex(Math.min(media.length - 1, Math.max(0, Math.round(nativeEvent.contentOffset.x / width))));
       }} scrollEventThrottle={16}>
-      {width > 0 ? media.map((item, i) => <View key={i} style={{ width, height: "100%" }}>
+      {width > 0 ? media.map((item, i) => <Pressable key={i} disabled={onPress === undefined} accessibilityRole={onPress ? "button" : undefined}
+        accessibilityLabel={onPress ? `Open ${community.name}` : undefined} onPress={() => { if (!dragged.current) onPress?.(); }} style={{ width, height: "100%" }}>
         <Image source={item.source} style={StyleSheet.absoluteFill} contentFit="cover"
           accessibilityLabel={`${community.name}, ${item.video ? "demo video thumbnail" : `photo ${i + 1}`}`} />
         {item.video ? <View className="absolute bottom-[64px] left-4 right-4 items-center gap-2">
           <View className="h-[52px] w-[52px] items-center justify-center rounded-full bg-paper"><CardIcon name="play" size={28} onPhoto /></View>
           <Text className="rounded-full bg-charcoal px-3 py-1 font-jakarta-medium text-[13px] leading-[18px] text-paper">Video preview · Demo thumbnail</Text>
         </View> : null}
-      </View>) : null}
+      </Pressable>) : null}
     </ScrollView>}
     {media.length > 1 ? <View className="absolute bottom-1 left-0 right-0 items-center" pointerEvents="box-none">
       <View className="flex-row rounded-full bg-charcoal/40">
