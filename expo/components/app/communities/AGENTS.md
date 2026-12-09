@@ -8,3 +8,5 @@
 - The card's location box comes from `locationLabel` in `expo/lib/communityCards.ts`. Why: a location is shown only to members.
 - Mouse dragging of card photos lives in `useMouseSwipe.web.ts`; the native file is empty. Why: phones page natively, and only Quick view needs the mouse.
 - Share and Save are drawn in the card footer, and nothing but status labels and pagination sits over the photo. Why: controls over the photo interfere with swiping.
+- Communities secondary text and outlines also bind to `useThemeColors()` style values. Why: explicit theme bindings avoid competing colour utilities and keep both surfaces on the same palette.
+- A topic's icon comes from `topicIcon` in `expo/components/app/communities/topicIcons.ts`, for the quick buttons and the topics panel alike; new icons are drawn as line art, traced and added to `icons.ts`. Why: one topic must not show two different icons.
