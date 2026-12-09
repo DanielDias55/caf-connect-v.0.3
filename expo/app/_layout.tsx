@@ -13,6 +13,7 @@ import { useLayoutEffect } from "react";
 import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { PreviewStatusBar } from "../components/app/PreviewStatusBar";
 import { LovablePreviewErrorReporter } from "../components/lovable-preview-error-reporter";
 import { isEmbeddedWeb, LovablePreviewSafeArea } from "../components/lovable-preview-safe-area";
 import { LovablePreviewTextSelection } from "../components/lovable-preview-text-selection";
@@ -95,6 +96,7 @@ export default function RootLayout() {
                 <ReduceMotionSync />
                 <OSBridge />
                 <StatusBar style="auto" />
+                <PreviewStatusBar>
                 <ExpandHost>
                   <Stack
                     screenOptions={{
@@ -118,6 +120,7 @@ export default function RootLayout() {
                   </Stack>
                 </ExpandHost>
                 <ToastHost />
+                </PreviewStatusBar>
               </ThemeProvider>
             </LovableSimulatorGuard>
           </LovablePreviewSafeArea>

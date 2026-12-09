@@ -34,6 +34,12 @@ export const palette = {
     iconOnPhoto: "#1c1c1e",
     // Soft lift under the white cards.
     cardShadow: "rgba(0, 0, 0, 0.07)",
+    // Fixed colours for anything over a photo's top edge: light status text and the fade behind it.
+    photoText: "#f3f4f5",
+    photoScrim: "rgba(28, 28, 30, 0.5)",
+    photoScrimClear: "rgba(28, 28, 30, 0)",
+    // Page surface kept behind the status bar so scrolling content stays clear of the time and battery.
+    statusSurface: "rgba(248, 249, 250, 0.86)",
     lowBackground: "#f8f9fa",
     lowCard: "#ffffff",
     lowMuted: "#484a50",
@@ -74,6 +80,11 @@ export const palette = {
     iconBrand: "#f0935a",
     iconOnPhoto: "#1c1c1e",
     cardShadow: "rgba(0, 0, 0, 0.5)",
+    // Fixed colours for anything over a photo's top edge: light status text and the fade behind it.
+    photoText: "#f3f4f5",
+    photoScrim: "rgba(28, 28, 30, 0.5)",
+    photoScrimClear: "rgba(28, 28, 30, 0)",
+    statusSurface: "rgba(18, 18, 19, 0.86)",
     lowBackground: "#121213",
     lowCard: "#1c1c1e",
     lowMuted: "#c8c8cc",

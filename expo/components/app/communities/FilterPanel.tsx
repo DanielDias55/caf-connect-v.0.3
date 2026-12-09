@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { scheduleOnRN } from "react-native-worklets";
 
 import { project, tempo } from "@/lib/motion";
+import { useStatusBarTone } from "@/lib/statusBarTone";
 import { useAppColorScheme, useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -45,6 +46,7 @@ export function FilterPanel({
 }) {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  useStatusBarTone("onScrim");
   const colors = useThemeColors();
   const scheme = useAppColorScheme();
   const { height: screen } = useWindowDimensions();

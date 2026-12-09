@@ -1,7 +1,8 @@
+import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { FlatList, Pressable, ScrollView, Text, View } from "react-native";
-import Animated, { SlideInDown, SlideOutDown } from "react-native-reanimated";
+import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { CardIcon, type CardIconName } from "@/components/app/communities/CardIcon";
@@ -18,11 +19,14 @@ import { cardBadges, locationLabel } from "@/lib/communityCards";
 import { firstName, hasMemberOnlyPosts, joinStatus, latestPost, offersNotices, splitPlans, welcomesFirstTimers } from "@/lib/communityDetail";
 import { useCommunityMembership } from "@/lib/communityMembership";
 import { readable } from "@/lib/layout";
+import { useStatusBarTone } from "@/lib/statusBarTone";
 import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
 import { cn } from "@/lib/utils";
 
 const MARGIN = 18;
+// Height of the row that holds Back, below the status bar.
+const BAR = 60;
 
 /** A round control over the photo; fixed paper and charcoal, because the photo stays bright in dark appearance. */
 function RoundButton({ icon, label, onPress, testID }: { icon: CardIconName; label: string; onPress: () => void; testID: string }) {
@@ -43,13 +47,22 @@ export default function CommunityDetailScreen() {
   // Where the Join, Save and Share buttons end, and whether they have scrolled out of view.
   const [introEnd, setIntroEnd] = useState(Number.POSITIVE_INFINITY);
   const [passed, setPassed] = useState(false);
+  // Whether the photo has scrolled up behind Back, so Back needs a surface of its own.
+  const [photoEnd, setPhotoEnd] = useState(Number.POSITIVE_INFINITY);
+  const [pastPhoto, setPastPhoto] = useState(false);
   const community = communities.find((c) => c.id === id);
   const back = () => (router.canGoBack() ? router.back() : router.replace("/communities"));
 
-  const topBar = <View pointerEvents="box-none" className="absolute left-0 right-0 top-0 flex-row justify-between" style={{ paddingTop: insets.top + 8, paddingHorizontal: MARGIN }}>
-    <RoundButton testID="detail-back" icon="back" label="Back to communities" onPress={back} />
-    {community ? <RoundButton testID="detail-report" icon="flag" label={`Report ${community.name}`}
-      onPress={() => toast.show({ message: "Report sent. Thank you for telling us.", action: { label: "Undo", onPress: () => {} } })} /> : null}
+  // Light status text while the photo is under it; the usual tone once the page surface takes over.
+  useStatusBarTone(community && !pastPhoto ? "onPhoto" : "auto");
+
+  // Back follows the reader down the page; Report stays on the photo and scrolls away with it.
+  const topBar = <View pointerEvents="box-none" className="absolute left-0 right-0 top-0">
+    {pastPhoto ? <Animated.View testID="detail-bar" entering={FadeIn.duration(150)} exiting={FadeOut.duration(150)} pointerEvents="none"
+      style={{ position: "absolute", left: 0, right: 0, top: 0, borderBottomWidth: 1, height: insets.top + BAR, backgroundColor: colors.lowBackground, borderColor: colors.lowOutline }} /> : null}
+    <View pointerEvents="box-none" className="flex-row" style={{ paddingTop: insets.top + 8, paddingHorizontal: MARGIN }}>
+      <RoundButton testID="detail-back" icon="back" label="Back to communities" onPress={back} />
+    </View>
   </View>;
 
   if (!community) {
@@ -74,10 +87,19 @@ export default function CommunityDetailScreen() {
 
   return <View className="flex-1 bg-low-background">
     <ScrollView contentInsetAdjustmentBehavior="never" showsVerticalScrollIndicator={false} scrollEventThrottle={16}
-      onScroll={({ nativeEvent }) => setPassed(nativeEvent.contentOffset.y > introEnd - insets.top - 60)}
+      onScroll={({ nativeEvent }) => {
+        setPassed(nativeEvent.contentOffset.y > introEnd - insets.top - BAR);
+        setPastPhoto(nativeEvent.contentOffset.y > photoEnd - insets.top - BAR);
+      }}
       contentContainerStyle={{ ...readable, paddingBottom: insets.bottom + 24 + (member ? 0 : 76) }}>
-      <View className="bg-low-media" style={{ aspectRatio: 1 }}>
+      <View className="bg-low-media" style={{ aspectRatio: 1 }} onLayout={({ nativeEvent }) => setPhotoEnd(nativeEvent.layout.height)}>
         <CardMedia community={community} />
+        {/* A fade so the status bar and the two round buttons stay clear on a bright photo. */}
+        <LinearGradient pointerEvents="none" colors={[colors.photoScrim, colors.photoScrimClear]} style={{ position: "absolute", left: 0, right: 0, top: 0, height: insets.top + BAR }} />
+        <View className="absolute" style={{ top: insets.top + 8, right: MARGIN }}>
+          <RoundButton testID="detail-report" icon="flag" label={`Report ${community.name}`}
+            onPress={() => toast.show({ message: "Report sent. Thank you for telling us.", action: { label: "Undo", onPress: () => {} } })} />
+        </View>
       </View>
 
       <View onLayout={({ nativeEvent }) => setIntroEnd(nativeEvent.layout.y + nativeEvent.layout.height)} style={{ paddingHorizontal: MARGIN }} className="pt-4">
