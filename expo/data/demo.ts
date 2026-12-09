@@ -313,18 +313,6 @@ export const communityPicks: CommunityPick[] = [
   { communityId: "c6", reason: "Matches your interest in Movies" },
 ];
 
-/** The quick filters under "What are you looking for?". */
-export const communityCategories = ["Social", "Music", "Volunteering", "Culture"] as const;
-export type CommunityCategory = (typeof communityCategories)[number];
-
-/** The interest each quick filter switches on and off in the filters. */
-export const categoryArea: Record<CommunityCategory, InterestArea> = {
-  Social: "Social",
-  Music: "Music",
-  Volunteering: "Volunteering",
-  Culture: "Arts & Culture",
-};
-
 /** A date-time `days` from today at the given hour, so demo plans are always upcoming. */
 function inDays(days: number, hour: number, minute = 0): string {
   const d = new Date();

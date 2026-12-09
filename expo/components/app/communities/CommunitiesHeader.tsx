@@ -3,20 +3,19 @@ import { useRef, useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, type TextInputInstance, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 
-import { categoryArea, communities, communityCategories } from "@/data/demo";
-import { countPreferences, removableFilters, toggleArea } from "@/lib/communityFilters";
+import { communities } from "@/data/demo";
+import { countPreferences, interestAreas, removableFilters, toggleArea } from "@/lib/communityFilters";
 import { communitySearch, useCommunitySearch } from "@/lib/communitySearch";
 import { suggestCommunities } from "@/lib/communitySuggestions";
 import { useThemeColors } from "@/lib/theme";
+import { withChosen } from "@/lib/topicRanking";
+import { topicUsage, useTopicUsage } from "@/lib/topicUsage";
 import { cn } from "@/lib/utils";
 
 import { FigmaIcon } from "./FigmaIcon";
 import { Glyph } from "./FilterControls";
 import { SearchSuggestions } from "./SearchSuggestions";
 import { topicIcon } from "./topicIcons";
-
-// Interests that have a category button; those are not repeated in the removable filters row.
-const quickAreas = communityCategories.map((category) => categoryArea[category]);
 
 // The magnifier from the design's `vector.svg`, path unchanged.
 export const SEARCH_PATH =
@@ -64,7 +63,11 @@ export function CommunitiesHeader({ results }: { results?: number }) {
   const { query, filters } = useCommunitySearch();
   // The filter button counts only its own panel; topics are chosen under "Explore all".
   const activeCount = countPreferences(filters);
-  const removable = removableFilters(filters, quickAreas);
+  // The quick topics follow what the member chooses most, and always hold every chosen topic.
+  const { row } = useTopicUsage();
+  const quick = withChosen(row, filters.areas);
+  // A chosen topic shows only as its quick button, never as a small button under the search box.
+  const removable = removableFilters(filters, interestAreas);
   const input = useRef<TextInputInstance>(null);
   const [focused, setFocused] = useState(false);
   // Where the search box ends inside the header; the suggestions hang from there.
@@ -177,15 +180,18 @@ export function CommunitiesHeader({ results }: { results?: number }) {
         style={bleed}
         contentContainerStyle={{ ...bleedContent, gap: 8 }}
       >
-        {communityCategories.map((category) => {
-          const selected = filters.areas.includes(categoryArea[category]);
+        {quick.map((area) => {
+          const selected = filters.areas.includes(area);
           return (
             <Pressable
-              key={category}
+              key={area}
               accessibilityRole="button"
               accessibilityState={{ selected }}
-              accessibilityLabel={selected ? `Remove ${category} filter` : `Show ${category} communities`}
-              onPress={() => communitySearch.setFilters(toggleArea(filters, categoryArea[category]))}
+              accessibilityLabel={selected ? `Remove ${area} filter` : `Show ${area} communities`}
+              onPress={() => {
+                if (!selected) topicUsage.pick(area);
+                communitySearch.setFilters(toggleArea(filters, area));
+              }}
               style={{
                 backgroundColor: selected ? colors.lowSelected : colors.lowCard,
                 borderColor: selected ? colors.lowSelectedOutline : colors.lowOutline,
@@ -195,9 +201,9 @@ export function CommunitiesHeader({ results }: { results?: number }) {
                 selected ? "pr-3" : "pr-4",
               )}
             >
-              <FigmaIcon name={topicIcon[categoryArea[category]]} width={20} tone={selected ? "selected" : "brand"} />
+              <FigmaIcon name={topicIcon[area]} width={20} tone={selected ? "selected" : "brand"} />
               <Text className="font-jakarta-medium text-[14px] leading-[20px]" style={{ color: selected ? colors.lowSelectedText : colors.iconTint }}>
-                {category}
+                {area}
               </Text>
               {selected ? <Glyph name="close" size={16} color={colors.lowSelectedText} /> : null}
             </Pressable>

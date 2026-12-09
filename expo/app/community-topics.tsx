@@ -8,6 +8,7 @@ import { communities } from "@/data/demo";
 import { clearTopics, type CommunityFilters, filterCommunities, interestAreas, toggleArea } from "@/lib/communityFilters";
 import { communitySearch, useCommunitySearch } from "@/lib/communitySearch";
 import { useThemeColors } from "@/lib/theme";
+import { topicUsage } from "@/lib/topicUsage";
 
 /**
  * "Explore all" on the Communities page: every topic, and nothing else. The other filters are in the panel behind
@@ -27,7 +28,10 @@ export default function CommunityTopicsScreen() {
       fraction={0.66}
       onClear={() => setDraft(clearTopics)}
       confirmLabel={resultsLabel(count)}
-      onConfirm={() => communitySearch.setFilters(draft)}
+      onConfirm={() => {
+        topicUsage.apply(filters.areas, draft.areas);
+        communitySearch.setFilters(draft);
+      }}
     >
       <Text className="mb-4 font-jakarta text-[14px] leading-[20px]" style={{ color: colors.lowMuted }}>
         Choose one or more topics you are interested in.

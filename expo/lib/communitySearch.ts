@@ -26,6 +26,7 @@ function subscribe(listener: () => void) {
 const get = () => state;
 
 export const communitySearch = {
+  get,
   setQuery: (query: string) => set({ ...state, query }),
   setFilters: (filters: CommunityFilters) => set({ ...state, filters }),
   clear: () => set({ query: "", filters: defaultFilters }),

@@ -1,3 +1,5 @@
+import { useFocusEffect } from "expo-router";
+import { useCallback } from "react";
 import { FlatList, KeyboardAvoidingView, Platform, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -9,6 +11,7 @@ import { countActiveFilters, filterCommunities, relaxations } from "@/lib/commun
 import { communitySearch, useCommunitySearch } from "@/lib/communitySearch";
 import { readable } from "@/lib/layout";
 import { useThemeColors } from "@/lib/theme";
+import { topicUsage } from "@/lib/topicUsage";
 
 interface Row {
   community: Community;
@@ -73,6 +76,8 @@ export default function CommunitiesScreen() {
   const insets = useSafeAreaInsets();
   const clearance = useTabBarClearance();
   const { query, filters } = useCommunitySearch();
+  // Each time the page comes into view the quick topics are put back in order of use; never while they are being tapped.
+  useFocusEffect(useCallback(() => topicUsage.refresh(communitySearch.get().filters.areas), []));
   // Without a search or a filter the page shows the member's picks; with one it searches every community.
   const searching = query.trim() !== "" || countActiveFilters(filters) > 0;
   const rows: Row[] = searching
