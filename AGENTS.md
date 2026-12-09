@@ -6,7 +6,7 @@
 - App-specific components live in `expo/components/app/`; `components/ui` and `components/native` are scaffold parts. Why: keeps imported designs separate from the kit.
 - All demo content lives in `expo/data/demo.ts` and pages read only from it. Why: one place to swap for real data later.
 - Page design tokens are added beside the scaffold tokens (`low-*`, `ink` and `brand` colours, fixed `paper` and `charcoal`, `font-jakarta*` families) in `expo/global.css`, `expo/tailwind.config.ts` and `expo/lib/theme.ts`; scaffold tokens stay unchanged. Why: pages without an approved design must keep looking as they did.
-- Pages built from Figma use `ink` with opacity for the design's black-with-opacity text and lines, never `black`, except on top of a photo. Why: `ink` flips in dark appearance, a photo does not.
+- Figma page headings use `ink`; secondary reading text uses `low-muted`/`low-body` instead of faded ink, and surface boundaries use `low-outline`. Why: explicit roles preserve readable contrast in both appearances.
 - The accent (`brand`) is for small marks only (links, category icons, the match reason); accent text uses `brand-deep`, and no text sits on the accent: emphasis labels are `paper` on `charcoal`. Why: plain accent text and any text on the accent read poorly.
 - Anything drawn over a photo uses the fixed `paper` and `charcoal` colours and the `onPhoto` icon tone. Why: photos stay bright in dark appearance.
 - Each Figma page's parts live in `expo/components/app/<page>/`, and its demo photos are bundled from `expo/assets/<page>/` with `require`. Why: Lovable asset URLs are relative and do not load on a phone.
@@ -14,3 +14,6 @@
 - Controls without an approved feature spec are drawn as plain views, not pressables. Why: the user approves functionality page by page.
 - Cards, fields and the bottom bar share one surface tone (`low-card` and `tabBar`), and every text colour is checked for 4.5:1 against its surface. Why: the user asked for contrast checks, and the surface tone changes with the chosen palette.
 - The bottom bar takes its colours from the `tab*` entries in `expo/lib/theme.ts`, not from `primary`. Why: the bar is branded while pages without an approved design keep the scaffold colours.
+
+- Navigation surface, outline and shadow values come from the theme, including Quick view; fixed `paper` is a soft off-white for photo overlays. Why: reading comfort must not be lost to hardcoded white or translucent backgrounds.
+- Communities secondary text and outlines also bind to `useThemeColors()` style values. Why: explicit theme bindings avoid competing colour utilities and keep both surfaces on the same palette.

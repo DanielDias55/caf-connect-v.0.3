@@ -44,7 +44,7 @@ export function CommunitiesHeader() {
           <Text accessibilityRole="header" className="font-jakarta-medium text-[20px] leading-[25px] text-ink">
             Communities
           </Text>
-          <Text className="font-jakarta text-[12px] leading-[15px] text-ink/65">Discover local communities near you</Text>
+          <Text className="font-jakarta text-[14px] leading-[20px]" style={{ color: colors.lowMuted }}>Discover local communities near you</Text>
         </View>
         <View className="flex-row items-start gap-3">
           <FigmaIcon name="location" width={28} height={26} />
@@ -53,12 +53,12 @@ export function CommunitiesHeader() {
         </View>
       </View>
 
-      <View className="mt-5 min-h-[44px] flex-row rounded-[14px] border-hairline border-ink/10 bg-low-field">
+      <View className="mt-5 min-h-[44px] flex-row rounded-[14px] border-[1px] bg-low-field" style={{ borderColor: colors.lowOutline }}>
         <View className="flex-1 flex-row items-center gap-3 pl-4">
           <Svg width={14} height={14} viewBox="0 0 14 14" fill="none">
             <Path d={SEARCH_PATH} fill={colors.iconTint} />
           </Svg>
-          <Text className="flex-1 font-jakarta text-[12px] leading-[15px] text-ink/65" numberOfLines={1}>
+          <Text className="flex-1 font-jakarta text-[14px] leading-[20px]" style={{ color: colors.lowMuted }}>
             Search communities...
           </Text>
         </View>
@@ -77,7 +77,7 @@ export function CommunitiesHeader() {
       >
         {communitySearchSuggestions.map((suggestion) => (
           <View key={suggestion} className="min-h-[28px] items-center justify-center rounded-full bg-ink/[0.06] px-3">
-            <Text className="font-jakarta text-[10px] leading-[13px] text-ink/70">{suggestion}</Text>
+            <Text className="font-jakarta text-[12px] leading-[16px]" style={{ color: colors.lowBody }}>{suggestion}</Text>
           </View>
         ))}
       </ScrollView>
@@ -95,10 +95,11 @@ export function CommunitiesHeader() {
         {communityCategories.map((category) => (
           <View
             key={category}
-            className="min-h-[40px] flex-row items-center gap-2 rounded-full border-hairline border-ink/10 bg-low-card pl-3 pr-4"
+            style={{ borderColor: colors.lowOutline }}
+            className="min-h-[40px] flex-row items-center gap-2 rounded-full border-[1px] bg-low-card pl-3 pr-4"
           >
             <FigmaIcon name={categoryIcon[category]} width={20} tone="brand" />
-            <Text className="font-jakarta-medium text-[12px] leading-[15px] text-ink">{category}</Text>
+            <Text className="font-jakarta-medium text-[14px] leading-[20px] text-ink">{category}</Text>
           </View>
         ))}
       </ScrollView>

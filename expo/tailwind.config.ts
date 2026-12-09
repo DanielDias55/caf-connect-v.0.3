@@ -33,11 +33,12 @@ export default {
           ink: semantic("low-ink"),
           field: semantic("low-field"),
           media: semantic("low-media"),
+          outline: semantic("low-outline"),
         },
         ink: semantic("ink"),
         // Accent and the two fixed colours. `paper` and `charcoal` never flip: they sit on photos.
         brand: { DEFAULT: "#E26D28", deep: semantic("brand-deep") },
-        paper: "#FFFFFF",
+        paper: "#F3F4F5",
         charcoal: "#1C1C1E",
       },
       // Spacing steps (Space and rhythm): gap-item, px-margin, mt-group, pt-pause, …; mirrored as `space` in lib/theme.ts.

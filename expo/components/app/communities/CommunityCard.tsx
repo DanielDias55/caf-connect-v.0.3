@@ -17,7 +17,7 @@ function RoundAction({ icon, size, label }: { icon: "send" | "saved"; size: numb
   return (
     <View
       accessibilityLabel={label}
-      className="h-[40px] w-[40px] items-center justify-center rounded-full bg-paper/95"
+      className="h-[40px] w-[40px] items-center justify-center rounded-full bg-paper"
     >
       <FigmaIcon name={icon} width={size} tone="onPhoto" />
     </View>
@@ -29,7 +29,7 @@ export function CommunityCard({ community, reason }: { community: Community; rea
   const colors = useThemeColors();
   return (
     <View className="rounded-[20px] bg-low-card" style={{ boxShadow: `0 10px 28px ${colors.cardShadow}` }}>
-      <View className="overflow-hidden rounded-[20px] border-hairline border-ink/[0.08]">
+      <View className="overflow-hidden rounded-[20px] border-[1px]" style={{ borderColor: colors.lowOutline }}>
         {/* Photo area: 366 x 414 in the design, kept at that shape on every screen width. */}
         <View className="bg-low-media" style={{ aspectRatio: 366 / 414 }}>
           {community.photo !== undefined ? (
@@ -70,13 +70,13 @@ export function CommunityCard({ community, reason }: { community: Community; rea
           <Text accessibilityRole="header" className="mt-3 font-jakarta-semibold text-[20px] leading-[28px] text-ink">
             {community.name}
           </Text>
-          <Text className="mt-1 font-jakarta text-[12px] leading-[15px] text-ink/65">
+          <Text className="mt-1 font-jakarta text-[14px] leading-[20px]" style={{ color: colors.lowMuted }}>
             <Text className="font-jakarta-semibold text-ink">{community.memberCount}</Text> members
           </Text>
-          <Text className="mt-3 font-jakarta text-[12px] leading-[18px] text-ink/80">{community.about}</Text>
+          <Text className="mt-3 font-jakarta text-[14px] leading-[22px]" style={{ color: colors.lowBody }}>{community.about}</Text>
           <View className="mt-3 flex-row items-center gap-2 rounded-[12px] bg-brand/10 px-3 py-2">
             <FigmaIcon name="discovery" width={20} tone="brand" />
-            <Text className="flex-1 font-jakarta-medium text-[11px] leading-[14px] text-ink/85">{reason}</Text>
+            <Text className="flex-1 font-jakarta-medium text-[13px] leading-[18px]" style={{ color: colors.lowBody }}>{reason}</Text>
           </View>
         </View>
       </View>

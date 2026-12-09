@@ -4,7 +4,7 @@ import { SymbolView } from "expo-symbols";
 import { Platform, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useAppColorScheme, useThemeColors } from "@/lib/theme";
+import { useThemeColors } from "@/lib/theme";
 
 import type { TabAction } from "./tab-action-shared";
 
@@ -30,19 +30,16 @@ export function FloatingTabBar({
   action,
 }: BottomTabBarProps & { action?: TabAction }) {
   const colors = useThemeColors();
-  const dark = useAppColorScheme() === "dark";
   const insets = useSafeAreaInsets();
   const glass = {
-    backgroundColor: dark ? "rgba(28,28,30,0.88)" : "rgba(255,255,255,0.92)",
-    borderWidth: 0.5,
-    borderColor: dark ? "rgba(245,245,242,0.10)" : "rgba(28,28,30,0.08)",
+    backgroundColor: colors.tabBar,
+    borderWidth: 1,
+    borderColor: colors.tabOutline,
     ...(Platform.OS === "web"
       ? ({
           backdropFilter: "blur(24px) saturate(180%)",
           WebkitBackdropFilter: "blur(24px) saturate(180%)",
-          boxShadow: dark
-            ? "0 8px 28px rgba(0,0,0,0.45)"
-            : "0 8px 28px rgba(0,0,0,0.08)",
+          boxShadow: colors.tabShadow,
         } as object)
       : null),
   };
@@ -83,6 +80,8 @@ export function FloatingTabBar({
               padding: 4,
               gap: 2,
               flexShrink: 1,
+              width: 350,
+              maxWidth: "100%",
               borderRadius: BAR_HEIGHT / 2,
             },
           ]}
@@ -114,9 +113,10 @@ export function FloatingTabBar({
                 accessibilityLabel={options.tabBarAccessibilityLabel ?? label}
                 onPress={onPress}
                 style={{
-                  minWidth: 76,
+                  minWidth: 0,
+                  flex: 1,
                   minHeight: 44,
-                  paddingHorizontal: 14,
+                  paddingHorizontal: 8,
                   borderRadius: (BAR_HEIGHT - 8) / 2,
                   alignItems: "center",
                   justifyContent: "center",
@@ -156,9 +156,9 @@ export function FloatingTabBar({
                   ) : null}
                 </View>
                 <Text
-                  numberOfLines={1}
                   style={{
-                    fontSize: 11,
+                    fontSize: 12,
+                    lineHeight: 16,
                     fontFamily: "PlusJakartaSans_600SemiBold",
                     color: tint,
                   }}
