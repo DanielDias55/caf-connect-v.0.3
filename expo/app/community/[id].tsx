@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { CardIcon, type CardIconName } from "@/components/app/communities/CardIcon";
 import { CardMedia } from "@/components/app/communities/CardMedia";
 import { JoinButton, SaveButton, ShareButton } from "@/components/app/communities/CommunityActions";
+import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
 import { Fact } from "@/components/app/communities/Fact";
 import { Pill } from "@/components/app/communities/Pill";
 import { Avatar } from "@/components/app/community-detail/Avatar";
@@ -14,7 +15,7 @@ import { ActivityPost, Heading, LoopCard, MembersCard, PlanCard, Quiet } from "@
 import { useToast } from "@/components/ui/Toast";
 import { communities, currentMemberId, members, plans, posts } from "@/data/demo";
 import { cardBadges, locationLabel } from "@/lib/communityCards";
-import { firstName, hasMemberOnlyPosts, joinStatus, latestPost, splitPlans } from "@/lib/communityDetail";
+import { firstName, hasMemberOnlyPosts, joinStatus, latestPost, offersNotices, splitPlans, welcomesFirstTimers } from "@/lib/communityDetail";
 import { useCommunityMembership } from "@/lib/communityMembership";
 import { readable } from "@/lib/layout";
 import { useThemeColors } from "@/lib/theme";
@@ -97,6 +98,10 @@ export default function CommunityDetailScreen() {
           {community.audience ? <Fact icon="person" label={community.audience} /> : null}
         </View>
         <Text className={cn(type.body, "mt-4")} style={{ color: colors.lowBody }}>{community.about}</Text>
+        {welcomesFirstTimers(community.atmosphere) ? <View testID="first-timer" className="mt-3 flex-row items-center gap-2 rounded-[12px] bg-brand/10 px-3 py-2">
+          <FigmaIcon name="discovery" width={20} tone="brand" />
+          <Text className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>First time? Coming on your own is welcome here.</Text>
+        </View> : null}
         <View className="mt-3 flex-row flex-wrap gap-2">
           {community.tags.map((tag) => <Pill key={tag} label={tag} />)}
         </View>
@@ -126,7 +131,7 @@ export default function CommunityDetailScreen() {
           contentContainerStyle={{ paddingHorizontal: MARGIN, gap: 12 }} renderItem={({ item }) => <PlanCard plan={item} past={period === "past"} />} />}
 
       <View style={{ paddingHorizontal: MARGIN }}>
-        <View className="mt-4"><LoopCard community={community} /></View>
+        {offersNotices(status, participation.saved.includes(community.id)) ? <View className="mt-4"><LoopCard community={community} /></View> : null}
 
         <View className="mt-8"><Heading title="Members" link="View all" /></View>
         <View className="mt-3"><MembersCard community={community} status={status} /></View>

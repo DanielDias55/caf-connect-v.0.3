@@ -67,3 +67,9 @@ export function relativeDay(iso: string, now: Date): string {
 export const firstName = (name: string): string => name.trim().split(/\s+/)[0] ?? "";
 export const initials = (name: string): string =>
   name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase() ?? "").join("");
+
+/** The reassurance for newcomers is shown only when the organiser marked the community first-timer friendly. */
+export const welcomesFirstTimers = (atmosphere: readonly string[]): boolean => atmosphere.includes("First-timer friendly");
+
+/** New-plan notices are offered to members and to people who saved the community, not to passers-by. */
+export const offersNotices = (status: JoinStatus, saved: boolean): boolean => status === "member" || saved;

@@ -5,3 +5,4 @@
 - Plan cards, the "View all" labels and the post menu are plain views. Why: those pages are not designed yet.
 - Back and Report are the only controls over the photo, fixed in the top corners, and Report is an icon without text. Why: approved exception to the card rule, clear of the swipe area.
 - The bottom Join/Save bar shows only for people who are not members, once the main buttons scroll out of view. Why: Join and Save must stay reachable while reading.
+- The first-timer line and the new-plan switch are shown by `welcomesFirstTimers` and `offersNotices` in `expo/lib/communityDetail.ts`. Why: the line reflects the organiser's attribute, and notices are only for members and people who saved the community.
