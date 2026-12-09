@@ -8,3 +8,5 @@
 - Completed: "Explore all" opens a topics-only panel (larger title, an icon per topic, nine new icons); the filter button's panel no longer holds topics and its number counts only its own filters. Checked in Quick view (light and dark) and on an iPhone simulator, not on Android.
 - Completed: the quick topic buttons follow the topics chosen most (remembered on the device), and chosen topics stay in that row instead of under the search box. Checked in Quick view (light and dark), not on phone simulators.
 - Not approved (leave as plain views): the "All communities" link. Suggested, awaiting answer: filters for days/time of day and who a community is for.
+
+- Completed: approved community card refinements, compact icon facts, upcoming plan section, membership and first-timer labels, extra photos and a labelled mock video thumbnail. Checked in Quick view (light/dark and tablet) and media paging on iPhone. Android and larger system text not checked; detail, Save and Share actions remain deferred.

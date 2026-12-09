@@ -3,7 +3,7 @@
  * replacing this module with real data later must not require changes to the pages' shapes.
  */
 
-import type { FilterableCommunity, InterestArea } from "@/lib/communityFilters";
+import type { FilterableCommunity } from "@/lib/communityFilters";
 
 export type Interest =
   | "Coffee"
@@ -41,6 +41,11 @@ export interface Community extends FilterableCommunity {
   tags: string[];
   /** A bundled demo photo (a `require`d image), when the community has one. */
   photo?: number;
+  /** Extra bundled demo photographs and a non-playing video preview. */
+  extraPhotos?: number[];
+  videoThumbnail?: number;
+  /** Demo membership, separate from who attends a plan. */
+  memberIds?: string[];
 }
 
 /** A community suggested to the current member, with the reason shown on its card. */
@@ -104,6 +109,8 @@ export const communities: Community[] = [
     stepFree: true,
     lowSensory: false,
     photo: require("@/assets/communities/photos/erasmus-aarhus.jpg"),
+    extraPhotos: [require("@/assets/communities/photos/c1-extra.jpg")],
+    videoThumbnail: require("@/assets/communities/photos/c1-extra.jpg"),
   },
   {
     id: "c2",
@@ -129,9 +136,12 @@ export const communities: Community[] = [
     stepFree: true,
     lowSensory: true,
     photo: require("@/assets/communities/photos/tandem-tuesdays.jpg"),
+    extraPhotos: [require("@/assets/communities/photos/c2-extra.jpg")],
+    videoThumbnail: require("@/assets/communities/photos/c2-extra.jpg"),
   },
   {
     id: "c3",
+    memberIds: [currentMemberId],
     name: "Student Hiking club",
     kind: "informal",
     about: "Weekend hikes and outdoors trips through the hills of Mols Bjerge. It’s super fun, so you’re very welcome to join :))",
@@ -154,6 +164,8 @@ export const communities: Community[] = [
     stepFree: false,
     lowSensory: true,
     photo: require("@/assets/communities/photos/student-hiking-club.jpg"),
+    extraPhotos: [require("@/assets/communities/photos/c3-extra.jpg")],
+    videoThumbnail: require("@/assets/communities/photos/c3-extra.jpg"),
   },
   {
     id: "c4",
@@ -179,6 +191,8 @@ export const communities: Community[] = [
     stepFree: true,
     lowSensory: false,
     photo: require("@/assets/communities/photos/dice-kanelsnegle.jpg"),
+    extraPhotos: [require("@/assets/communities/photos/c4-extra.jpg")],
+    videoThumbnail: require("@/assets/communities/photos/c4-extra.jpg"),
   },
   {
     id: "c5",
@@ -204,6 +218,8 @@ export const communities: Community[] = [
     stepFree: false,
     lowSensory: true,
     photo: require("@/assets/communities/photos/risskov-morning-dip.jpg"),
+    extraPhotos: [require("@/assets/communities/photos/c5-extra.jpg")],
+    videoThumbnail: require("@/assets/communities/photos/c5-extra.jpg"),
   },
   {
     id: "c6",
@@ -229,6 +245,8 @@ export const communities: Community[] = [
     stepFree: true,
     lowSensory: false,
     photo: require("@/assets/communities/photos/indie-movie-club.jpg"),
+    extraPhotos: [require("@/assets/communities/photos/c6-extra.jpg")],
+    videoThumbnail: require("@/assets/communities/photos/c6-extra.jpg"),
   },
   {
     id: "c7",
@@ -254,6 +272,8 @@ export const communities: Community[] = [
     stepFree: false,
     lowSensory: false,
     photo: require("@/assets/communities/photos/videogames-night.jpg"),
+    extraPhotos: [require("@/assets/communities/photos/c7-extra.jpg")],
+    videoThumbnail: require("@/assets/communities/photos/c7-extra.jpg"),
   },
   {
     id: "c8",
@@ -279,6 +299,8 @@ export const communities: Community[] = [
     stepFree: true,
     lowSensory: false,
     photo: require("@/assets/communities/photos/repair-cafe-trojborg.jpg"),
+    extraPhotos: [require("@/assets/communities/photos/c8-extra.jpg")],
+    videoThumbnail: require("@/assets/communities/photos/c8-extra.jpg"),
   },
   {
     id: "c9",
@@ -304,6 +326,8 @@ export const communities: Community[] = [
     stepFree: true,
     lowSensory: true,
     photo: require("@/assets/communities/photos/quiet-pages-book-club.jpg"),
+    extraPhotos: [require("@/assets/communities/photos/c9-extra.jpg")],
+    videoThumbnail: require("@/assets/communities/photos/c9-extra.jpg"),
   },
 ];
 
@@ -322,6 +346,19 @@ function inDays(days: number, hour: number, minute = 0): string {
 }
 
 export const plans: Plan[] = [
+  {
+    id: "p7",
+    title: "Indie film & café chat",
+    about: "A relaxed screening followed by coffee and a conversation about the film.",
+    startsAt: inDays(4, 18, 30),
+    place: "Øst for Paradis",
+    neighbourhood: "Midtbyen",
+    hostId: "m6",
+    communityId: "c6",
+    spots: 12,
+    attendeeIds: ["m3", "m6"],
+    interests: ["Movies", "Coffee"],
+  },
   {
     id: "p1",
     title: "Coffee and Danish basics",
