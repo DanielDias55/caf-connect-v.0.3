@@ -17,7 +17,7 @@ function FooterAction({ icon, size, label }: { icon: "share" | "saved"; size: nu
   </View>;
 }
 
-function Fact({ icon, label, describe }: { icon: "members" | "location" | "cost"; label: string; describe?: string }) {
+function Fact({ icon, label, describe }: { icon: "members" | "location"; label: string; describe?: string }) {
   const colors = useThemeColors();
   return <View accessible accessibilityLabel={describe ?? label} className="min-h-[32px] flex-row items-center gap-2 rounded-[10px] px-2 py-1" style={{ backgroundColor: colors.lowChip }}>
     {icon === "location" ? <FigmaIcon name="location" width={16} /> : <CardIcon name={icon} size={16} />}
@@ -50,7 +50,6 @@ export function CommunityCard({ community, reason }: { community: Community; rea
         <View className="mt-2 flex-row flex-wrap gap-2">
           <Fact icon="members" label={`${community.memberCount} members`} />
           <Fact icon="location" label={location} describe={member ? `Location: ${location}` : "Location hidden until accepted"} />
-          <Fact icon="cost" label={community.free ? "Free" : "Paid"} />
         </View>
         {next ? <View testID={`upcoming-${community.id}`} className="mt-3 flex-row items-center gap-3 rounded-[12px] border-[1px] p-3" style={{ borderColor: colors.lowOutline }}>
           <View className="h-[48px] w-[48px] overflow-hidden rounded-[10px] bg-low-media">
