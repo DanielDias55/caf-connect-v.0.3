@@ -11,3 +11,5 @@
 - Share and Save are drawn in the card footer, and nothing but status labels and pagination sits over the photo. Why: controls over the photo interfere with swiping.
 - Communities secondary text and outlines also bind to `useThemeColors()` style values. Why: explicit theme bindings avoid competing colour utilities and keep both surfaces on the same palette.
 - A topic's icon comes from `topicIcon` in `expo/components/app/communities/topicIcons.ts`, for the quick buttons and the topics panel alike; new icons are drawn as line art, traced and added to `icons.ts`. Why: one topic must not show two different icons.
+- A chosen filter button takes its fill, outline and text from the `lowSelected*` entries in `expo/lib/theme.ts`, and the removable filters row lists `removableFilters()` with every topic left out. Why: the user rejected black selected buttons and a second button repeating a chosen topic.
+- The no-results card offers `relaxations()` (single changes that return results, with counts) before the clear-everything button. Why: the user asked for a useful no-results state.
