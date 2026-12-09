@@ -10,3 +10,5 @@
 - Not approved (leave as plain views): the "All communities" link. Suggested, awaiting answer: filters for days/time of day and who a community is for.
 
 - Completed: approved community card refinements, compact icon facts, upcoming plan section, membership and first-timer labels, extra photos and a labelled mock video thumbnail. Checked in Quick view (light/dark and tablet) and media paging on iPhone. Android and larger system text not checked; detail, Save and Share actions remain deferred.
+
+- Completed: Discover / My communities switch (joined communities only under My communities), location box hidden until accepted, photos draggable with a mouse in Quick view. Checked in Quick view (light and dark), not on phone simulators. Open question for the user: search by neighbourhood and the distance filter still work on communities whose location is hidden.

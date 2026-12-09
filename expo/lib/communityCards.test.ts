@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { cardBadges, upcomingPlan } from "./communityCards";
+import { cardBadges, locationLabel, splitByMembership, upcomingPlan } from "./communityCards";
 
 test("the card shows the earliest future plan for its community, not past or unrelated plans", () => {
   const plans = [
@@ -15,4 +15,14 @@ test("membership replaces Open to join and first-timer reassurance uses organise
   expect(cardBadges(["Open to join", "Recurring plans"], ["First-timer friendly"], true)).toEqual(["Member", "First-timer friendly"]);
   expect(cardBadges(["New!", "Private community"], ["Beginner-friendly"], false)).toEqual(["New!", "Private community"]);
   expect(cardBadges(["Open to join", "Recurring plans", "New!"], [], false)).toHaveLength(2);
+});
+test("joined communities are listed under My communities only, never in Discover", () => {
+  const list = [{ id: "a", memberIds: ["me"] }, { id: "b", memberIds: ["other"] }, { id: "c" }];
+  const { joined, discover } = splitByMembership(list, "me");
+  expect(joined.map((c) => c.id)).toEqual(["a"]);
+  expect(discover.map((c) => c.id)).toEqual(["b", "c"]);
+});
+test("the location is hidden until the member is accepted into the community", () => {
+  expect(locationLabel("Midtbyen", false)).toBe("Hidden until accepted");
+  expect(locationLabel("Midtbyen", true)).toBe("Midtbyen");
 });

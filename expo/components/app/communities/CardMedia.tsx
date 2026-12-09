@@ -1,12 +1,13 @@
 import { Image } from "expo-image";
 import { useRef, useState } from "react";
-import { Pressable, ScrollView, type ScrollViewInstance, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, type ScrollViewInstance, StyleSheet, Text, View, type ViewInstance } from "react-native";
 import type { Community } from "@/data/demo";
 import { useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import { CardIcon } from "./CardIcon";
 import { FigmaIcon } from "./FigmaIcon";
 import { topicIcon } from "./topicIcons";
+import { useMouseSwipe } from "./useMouseSwipe";
 
 /** Native paged photos, with a clearly labelled non-playing demo video thumbnail. */
 export function CardMedia({ community }: { community: Community }) {
@@ -19,7 +20,13 @@ export function CardMedia({ community }: { community: Community }) {
     ...(community.extraPhotos ?? []).map((source) => ({ source, video: false })),
     ...(community.videoThumbnail === undefined ? [] : [{ source: community.videoThumbnail, video: true }]),
   ];
-  return <View style={StyleSheet.absoluteFill} onLayout={({ nativeEvent }) => {
+  // Fingers page the photos natively; in Quick view a mouse drag pages them one at a time.
+  const frame = useRef<ViewInstance>(null);
+  useMouseSwipe(frame, (step) => {
+    const next = Math.min(media.length - 1, Math.max(0, index + step));
+    scroll.current?.scrollTo({ x: next * width, animated: true });
+  });
+  return <View ref={frame} style={StyleSheet.absoluteFill} onLayout={({ nativeEvent }) => {
     const next = nativeEvent.layout.width;
     if (next !== width) { setWidth(next); scroll.current?.scrollTo({ x: index * next, animated: false }); }
   }}>

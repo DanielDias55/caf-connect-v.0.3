@@ -3,6 +3,7 @@
  * replacing this module with real data later must not require changes to the pages' shapes.
  */
 
+import { splitByMembership } from "@/lib/communityCards";
 import type { FilterableCommunity } from "@/lib/communityFilters";
 
 export type Interest =
@@ -332,8 +333,11 @@ export const communities: Community[] = [
 ];
 
 /** "Communities for you" for the current member, in the order shown. */
+/** Communities the current member belongs to, and the ones they can still join; Discover reads only the second. */
+export const { joined: myCommunities, discover: discoverCommunities } = splitByMembership(communities, currentMemberId);
+
 export const communityPicks: CommunityPick[] = [
-  { communityId: "c3", reason: "Matches your interest in Outdoors" },
+  { communityId: "c2", reason: "Matches your interest in Coffee" },
   { communityId: "c6", reason: "Matches your interest in Movies" },
 ];
 

@@ -2,7 +2,7 @@ import { Image } from "expo-image";
 import { Text, View } from "react-native";
 
 import { type Community, currentMemberId, plans } from "@/data/demo";
-import { cardBadges, upcomingPlan } from "@/lib/communityCards";
+import { cardBadges, isMember, locationLabel, upcomingPlan } from "@/lib/communityCards";
 import { useThemeColors } from "@/lib/theme";
 import { CardIcon } from "./CardIcon";
 import { CardMedia } from "./CardMedia";
@@ -15,9 +15,9 @@ function RoundAction({ icon, size, label }: { icon: "send" | "saved"; size: numb
   </View>;
 }
 
-function Fact({ icon, label }: { icon: "members" | "location" | "cost"; label: string }) {
+function Fact({ icon, label, describe }: { icon: "members" | "location" | "cost" | "lock"; label: string; describe?: string }) {
   const colors = useThemeColors();
-  return <View className="min-h-[32px] flex-row items-center gap-2 rounded-[10px] px-2 py-1" style={{ backgroundColor: colors.lowChip }}>
+  return <View accessible accessibilityLabel={describe ?? label} className="min-h-[32px] flex-row items-center gap-2 rounded-[10px] px-2 py-1" style={{ backgroundColor: colors.lowChip }}>
     {icon === "location" ? <FigmaIcon name="location" width={16} /> : <CardIcon name={icon} size={16} />}
     <Text className="font-jakarta-medium text-[14px] leading-[20px]" style={{ color: colors.lowBody }}>{label}</Text>
   </View>;
@@ -26,7 +26,8 @@ function Fact({ icon, label }: { icon: "members" | "location" | "cost"; label: s
 /** A concise invitation to explore, with separate facts and one upcoming plan; opening, saving and sharing wait. */
 export function CommunityCard({ community, reason }: { community: Community; reason?: string }) {
   const colors = useThemeColors();
-  const member = community.memberIds?.includes(currentMemberId) ?? false;
+  const member = isMember(community, currentMemberId);
+  const location = locationLabel(community.neighbourhood, member);
   const badges = cardBadges(community.badges, community.atmosphere, member);
   const next = upcomingPlan(plans, community.id, Date.now());
   const date = next ? new Date(next.startsAt).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) : "";
@@ -50,7 +51,7 @@ export function CommunityCard({ community, reason }: { community: Community; rea
         <Text accessibilityRole="header" numberOfLines={2} className="mt-3 font-jakarta-semibold text-[20px] leading-[28px] text-ink">{community.name}</Text>
         <View className="mt-2 flex-row flex-wrap gap-2">
           <Fact icon="members" label={`${community.memberCount} members`} />
-          <Fact icon="location" label={`${community.distanceKm.toFixed(1)} km`} />
+          <Fact icon={member ? "location" : "lock"} label={location} describe={member ? `Location: ${location}` : "Location hidden until accepted"} />
           <Fact icon="cost" label={community.free ? "Free" : "Paid"} />
         </View>
         {next ? <View testID={`upcoming-${community.id}`} className="mt-3 flex-row items-center gap-3 rounded-[12px] border-[1px] p-3" style={{ borderColor: colors.lowOutline }}>

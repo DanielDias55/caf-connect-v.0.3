@@ -4,7 +4,7 @@ import { Text } from "react-native";
 import { ChoicePill, ChoiceRow } from "@/components/app/communities/FilterControls";
 import { FilterPanel, resultsLabel } from "@/components/app/communities/FilterPanel";
 import { topicIcon } from "@/components/app/communities/topicIcons";
-import { communities } from "@/data/demo";
+import { discoverCommunities } from "@/data/demo";
 import { clearTopics, type CommunityFilters, filterCommunities, interestAreas, toggleArea } from "@/lib/communityFilters";
 import { communitySearch, useCommunitySearch } from "@/lib/communitySearch";
 import { useThemeColors } from "@/lib/theme";
@@ -18,7 +18,7 @@ export default function CommunityTopicsScreen() {
   const colors = useThemeColors();
   const { query, filters } = useCommunitySearch();
   const [draft, setDraft] = useState<CommunityFilters>(filters);
-  const count = filterCommunities(communities, query, draft).length;
+  const count = filterCommunities(discoverCommunities, query, draft).length;
 
   return (
     <FilterPanel

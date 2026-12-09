@@ -4,7 +4,7 @@ import { Text, View } from "react-native";
 import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
 import { ChoicePill, ChoiceRow, FilterSection, MarkRow, SubLabel } from "@/components/app/communities/FilterControls";
 import { FilterPanel, resultsLabel } from "@/components/app/communities/FilterPanel";
-import { city, communities } from "@/data/demo";
+import { city, discoverCommunities } from "@/data/demo";
 import {
   accessibilityOptions,
   atmospheres,
@@ -30,7 +30,7 @@ export default function CommunityFiltersScreen() {
   const colors = useThemeColors();
   const { query, filters } = useCommunitySearch();
   const [draft, setDraft] = useState<CommunityFilters>(filters);
-  const count = filterCommunities(communities, query, draft).length;
+  const count = filterCommunities(discoverCommunities, query, draft).length;
 
   return (
     <FilterPanel

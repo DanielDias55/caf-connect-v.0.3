@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, type TextInputInstance, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 
-import { communities } from "@/data/demo";
+import { discoverCommunities } from "@/data/demo";
 import { countPreferences, interestAreas, removableFilters, toggleArea } from "@/lib/communityFilters";
 import { communitySearch, useCommunitySearch } from "@/lib/communitySearch";
 import { suggestCommunities } from "@/lib/communitySuggestions";
@@ -16,6 +16,7 @@ import { FigmaIcon } from "./FigmaIcon";
 import { Glyph } from "./FilterControls";
 import { SearchSuggestions } from "./SearchSuggestions";
 import { topicIcon } from "./topicIcons";
+import { type CommunitiesView, ViewToggle } from "./ViewToggle";
 
 // The magnifier from the design's `vector.svg`, path unchanged.
 export const SEARCH_PATH =
@@ -56,8 +57,19 @@ function resultsTitle(count: number): string {
 /**
  * Everything above the community cards: title, search, active filters, quick filters and the list
  * heading. `results` is the number of matches while a search or filter is active, and undefined otherwise.
+ * Search, topics and filters belong to Discover; My communities shows only the switch and its heading.
  */
-export function CommunitiesHeader({ results }: { results?: number }) {
+export function CommunitiesHeader({
+  results,
+  view,
+  onView,
+  joined,
+}: {
+  results?: number;
+  view: CommunitiesView;
+  onView: (view: CommunitiesView) => void;
+  joined: number;
+}) {
   const colors = useThemeColors();
   const router = useRouter();
   const { query, filters } = useCommunitySearch();
@@ -72,7 +84,8 @@ export function CommunitiesHeader({ results }: { results?: number }) {
   const [focused, setFocused] = useState(false);
   // Where the search box ends inside the header; the suggestions hang from there.
   const [searchBottom, setSearchBottom] = useState(0);
-  const suggestions = focused ? suggestCommunities(communities, query) : [];
+  const mine = view === "mine";
+  const suggestions = focused && !mine ? suggestCommunities(discoverCommunities, query) : [];
   const open = suggestions.length > 0;
   const bleed = { marginHorizontal: -COMMUNITIES_MARGIN };
   const bleedContent = { paddingHorizontal: COMMUNITIES_MARGIN };
@@ -83,7 +96,7 @@ export function CommunitiesHeader({ results }: { results?: number }) {
           <Text accessibilityRole="header" className="font-jakarta-medium text-[20px] leading-[25px] text-ink">
             Communities
           </Text>
-          <Text className="font-jakarta text-[14px] leading-[20px]" style={{ color: colors.lowMuted }}>Discover local communities near you</Text>
+          <Text className="font-jakarta text-[14px] leading-[20px]" style={{ color: colors.lowMuted }}>{mine ? "Communities you belong to" : "Discover local communities near you"}</Text>
         </View>
         <View className="flex-row items-start gap-3">
           <FigmaIcon name="location" width={28} height={26} />
@@ -92,6 +105,13 @@ export function CommunitiesHeader({ results }: { results?: number }) {
         </View>
       </View>
 
+      <ViewToggle view={view} onChange={onView} joined={joined} />
+      {mine ? (
+        <View className="-mb-2 mt-5">
+          <SectionHeading title={joined === 1 ? "You belong to 1 community" : `You belong to ${joined} communities`} />
+        </View>
+      ) : (
+      <>
       <View
         onLayout={({ nativeEvent: { layout } }) => setSearchBottom(layout.y + layout.height)}
         className="mt-5 min-h-[44px] flex-row rounded-[14px] border-[1px] bg-low-field"
@@ -221,6 +241,8 @@ export function CommunitiesHeader({ results }: { results?: number }) {
           <SectionHeading title={resultsTitle(results)} />
         )}
       </View>
+      </>
+      )}
 
       {open ? (
         <SearchSuggestions

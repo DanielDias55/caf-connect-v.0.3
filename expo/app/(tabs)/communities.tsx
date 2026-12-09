@@ -1,12 +1,13 @@
 import { useFocusEffect } from "expo-router";
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 import { FlatList, KeyboardAvoidingView, Platform, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { CommunitiesHeader, COMMUNITIES_MARGIN } from "@/components/app/communities/CommunitiesHeader";
 import { CommunityCard } from "@/components/app/communities/CommunityCard";
+import type { CommunitiesView } from "@/components/app/communities/ViewToggle";
 import { useTabBarClearance } from "@/components/floating-tab-bar";
-import { communities, communityPicks, type Community } from "@/data/demo";
+import { communityPicks, discoverCommunities, myCommunities, type Community } from "@/data/demo";
 import { countActiveFilters, filterCommunities, relaxations } from "@/lib/communityFilters";
 import { communitySearch, useCommunitySearch } from "@/lib/communitySearch";
 import { readable } from "@/lib/layout";
@@ -21,7 +22,7 @@ interface Row {
 const reasonFor = (id: string) => communityPicks.find((pick) => pick.communityId === id)?.reason;
 
 const picks: Row[] = communityPicks.flatMap((pick) => {
-  const community = communities.find((c) => c.id === pick.communityId);
+  const community = discoverCommunities.find((c) => c.id === pick.communityId);
   return community ? [{ community, reason: pick.reason }] : [];
 });
 
@@ -30,7 +31,7 @@ function NoResults() {
   const { query, filters } = useCommunitySearch();
   const text = query.trim();
   // Single changes that bring communities back, with how many each one shows.
-  const ways = relaxations(communities, query, filters);
+  const ways = relaxations(discoverCommunities, query, filters);
   return (
     <View className="items-center rounded-[20px] border-[1px] bg-low-card px-5 py-8" style={{ borderColor: colors.lowOutline }}>
       <Text className="text-center font-jakarta-semibold text-[16px] leading-[22px] text-ink">
@@ -72,16 +73,42 @@ function NoResults() {
   );
 }
 
+const joinedRows: Row[] = myCommunities.map((community) => ({ community }));
+
+function NoneJoined({ onDiscover }: { onDiscover: () => void }) {
+  const colors = useThemeColors();
+  return (
+    <View className="items-center rounded-[20px] border-[1px] bg-low-card px-5 py-8" style={{ borderColor: colors.lowOutline }}>
+      <Text className="text-center font-jakarta-semibold text-[16px] leading-[22px] text-ink">No communities yet</Text>
+      <Text className="mt-1 text-center font-jakarta text-[14px] leading-[20px]" style={{ color: colors.lowMuted }}>
+        Communities you join will be kept here.
+      </Text>
+      <Pressable
+        accessibilityRole="button"
+        onPress={onDiscover}
+        className="mt-5 min-h-[44px] items-center justify-center rounded-[14px] bg-ink px-5 active:opacity-80"
+      >
+        <Text className="font-jakarta-semibold text-[14px] leading-[20px] text-low-card">Discover communities</Text>
+      </Pressable>
+    </View>
+  );
+}
+
 export default function CommunitiesScreen() {
   const insets = useSafeAreaInsets();
   const clearance = useTabBarClearance();
   const { query, filters } = useCommunitySearch();
+  const [view, setView] = useState<CommunitiesView>("discover");
+  const mine = view === "mine";
   // Each time the page comes into view the quick topics are put back in order of use; never while they are being tapped.
   useFocusEffect(useCallback(() => topicUsage.refresh(communitySearch.get().filters.areas), []));
   // Without a search or a filter the page shows the member's picks; with one it searches every community.
   const searching = query.trim() !== "" || countActiveFilters(filters) > 0;
-  const rows: Row[] = searching
-    ? filterCommunities(communities, query, filters).map((community) => ({ community, reason: reasonFor(community.id) }))
+  // Discover never lists a community the member already belongs to; those are under My communities.
+  const rows: Row[] = mine
+    ? joinedRows
+    : searching
+    ? filterCommunities(discoverCommunities, query, filters).map((community) => ({ community, reason: reasonFor(community.id) }))
     : picks;
   // iOS native tabs inset the scroll view themselves.
   const top = Platform.OS === "ios" ? 0 : insets.top;
@@ -95,10 +122,10 @@ export default function CommunitiesScreen() {
       keyboardDismissMode="on-drag"
       data={rows}
       keyExtractor={(item) => item.community.id}
-      ListHeaderComponent={<CommunitiesHeader results={searching ? rows.length : undefined} />}
+      ListHeaderComponent={<CommunitiesHeader results={searching && !mine ? rows.length : undefined} view={view} onView={setView} joined={myCommunities.length} />}
       // The suggestions under the search box hang out of the header, over the first cards.
       ListHeaderComponentStyle={{ zIndex: 1 }}
-      ListEmptyComponent={<NoResults />}
+      ListEmptyComponent={mine ? <NoneJoined onDiscover={() => setView("discover")} /> : <NoResults />}
       renderItem={({ item }) => <CommunityCard community={item.community} reason={item.reason} />}
       contentContainerStyle={{
         ...readable,
