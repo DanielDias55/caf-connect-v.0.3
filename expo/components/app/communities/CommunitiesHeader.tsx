@@ -190,7 +190,7 @@ export function CommunitiesHeader({ results }: { results?: number }) {
                 selected ? "pr-3" : "pr-4",
               )}
             >
-              <FigmaIcon name={categoryIcon[category]} width={20} tone="brand" />
+              <FigmaIcon name={categoryIcon[category]} width={20} tone={selected ? "selected" : "brand"} />
               <Text className="font-jakarta-medium text-[14px] leading-[20px]" style={{ color: selected ? colors.lowSelectedText : colors.iconTint }}>
                 {category}
               </Text>
