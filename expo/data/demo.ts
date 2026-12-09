@@ -3,6 +3,8 @@
  * replacing this module with real data later must not require changes to the pages' shapes.
  */
 
+import type { FilterableCommunity } from "@/lib/communityFilters";
+
 export type Interest =
   | "Coffee"
   | "Language exchange"
@@ -25,13 +27,10 @@ export interface Member {
   interests: Interest[];
 }
 
-export interface Community {
+/** A community, including what it states about itself for search and filters (see `FilterableCommunity`). */
+export interface Community extends FilterableCommunity {
   id: string;
-  name: string;
   kind: "established" | "informal";
-  about: string;
-  neighbourhood: string;
-  memberCount: number;
   interests: Interest[];
   organiserId: string;
   /** Status labels shown over the community's photos, such as "Open to join". */
@@ -90,6 +89,17 @@ export const communities: Community[] = [
     organiserId: "m4",
     badges: ["Recurring plans", "Open to join"],
     tags: ["Students", "Social", "#erasmus"],
+    areas: ["Social", "Learning", "Music"],
+    distanceKm: 2.4,
+    free: true,
+    beginnerFriendly: true,
+    openToJoin: true,
+    exchangeFriendly: true,
+    rhythm: "weekly",
+    languages: ["English"],
+    stepFree: true,
+    lowSensory: false,
+    photo: require("@/assets/communities/photos/erasmus-aarhus.jpg"),
   },
   {
     id: "c2",
@@ -102,6 +112,17 @@ export const communities: Community[] = [
     organiserId: "m2",
     badges: ["Recurring plans", "Open to join"],
     tags: ["Languages", "Coffee", "#alllevels"],
+    areas: ["Learning", "Social", "Food & drink"],
+    distanceKm: 0.9,
+    free: true,
+    beginnerFriendly: true,
+    openToJoin: true,
+    exchangeFriendly: true,
+    rhythm: "weekly",
+    languages: ["English", "Danish"],
+    stepFree: true,
+    lowSensory: true,
+    photo: require("@/assets/communities/photos/tandem-tuesdays.jpg"),
   },
   {
     id: "c3",
@@ -114,6 +135,16 @@ export const communities: Community[] = [
     organiserId: "m4",
     badges: ["Recurring plans", "Open to join"],
     tags: ["Outdoor", "Social", "#introverts"],
+    areas: ["Outdoors", "Social", "Sports"],
+    distanceKm: 4.6,
+    free: true,
+    beginnerFriendly: true,
+    openToJoin: true,
+    exchangeFriendly: true,
+    rhythm: "biweekly",
+    languages: ["English"],
+    stepFree: false,
+    lowSensory: true,
     photo: require("@/assets/communities/photos/student-hiking-club.jpg"),
   },
   {
@@ -127,6 +158,17 @@ export const communities: Community[] = [
     organiserId: "m7",
     badges: ["Recurring plans", "Open to join"],
     tags: ["Games", "Social", "#beginners"],
+    areas: ["Games", "Social", "Food & drink"],
+    distanceKm: 1.2,
+    free: false,
+    beginnerFriendly: true,
+    openToJoin: true,
+    exchangeFriendly: true,
+    rhythm: "weekly",
+    languages: ["English", "Danish"],
+    stepFree: true,
+    lowSensory: false,
+    photo: require("@/assets/communities/photos/dice-kanelsnegle.jpg"),
   },
   {
     id: "c5",
@@ -139,6 +181,17 @@ export const communities: Community[] = [
     organiserId: "m2",
     badges: ["Recurring plans", "Open to join"],
     tags: ["Outdoor", "Wellbeing", "#earlybirds"],
+    areas: ["Outdoors", "Wellness", "Sports"],
+    distanceKm: 5.8,
+    free: false,
+    beginnerFriendly: false,
+    openToJoin: true,
+    exchangeFriendly: false,
+    rhythm: "weekly",
+    languages: ["Danish", "English"],
+    stepFree: false,
+    lowSensory: true,
+    photo: require("@/assets/communities/photos/risskov-morning-dip.jpg"),
   },
   {
     id: "c6",
@@ -151,6 +204,16 @@ export const communities: Community[] = [
     organiserId: "m6",
     badges: ["New!", "Private community"],
     tags: ["Social", "Creative", "#Indiemovierevolution"],
+    areas: ["Arts & culture", "Social"],
+    distanceKm: 0.7,
+    free: true,
+    beginnerFriendly: true,
+    openToJoin: false,
+    exchangeFriendly: true,
+    rhythm: "monthly",
+    languages: ["English"],
+    stepFree: true,
+    lowSensory: false,
     photo: require("@/assets/communities/photos/indie-movie-club.jpg"),
   },
 ];

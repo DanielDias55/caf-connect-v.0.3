@@ -25,7 +25,7 @@ function RoundAction({ icon, size, label }: { icon: "send" | "saved"; size: numb
 }
 
 /** A community as shown under "Communities for you": photo area, labels, name, size, description and match reason. */
-export function CommunityCard({ community, reason }: { community: Community; reason: string }) {
+export function CommunityCard({ community, reason }: { community: Community; reason?: string }) {
   const colors = useThemeColors();
   return (
     <View className="rounded-[20px] bg-low-card" style={{ boxShadow: `0 6px 20px ${colors.cardShadow}` }}>
@@ -74,10 +74,12 @@ export function CommunityCard({ community, reason }: { community: Community; rea
             <Text className="font-jakarta-semibold text-ink">{community.memberCount}</Text> members
           </Text>
           <Text className="mt-3 font-jakarta text-[14px] leading-[22px]" style={{ color: colors.lowBody }}>{community.about}</Text>
-          <View className="mt-3 flex-row items-center gap-2 rounded-[12px] bg-brand/10 px-3 py-2">
-            <FigmaIcon name="discovery" width={20} tone="brand" />
-            <Text className="flex-1 font-jakarta-medium text-[13px] leading-[18px]" style={{ color: colors.lowBody }}>{reason}</Text>
-          </View>
+          {reason !== undefined ? (
+            <View className="mt-3 flex-row items-center gap-2 rounded-[12px] bg-brand/10 px-3 py-2">
+              <FigmaIcon name="discovery" width={20} tone="brand" />
+              <Text className="flex-1 font-jakarta-medium text-[13px] leading-[18px]" style={{ color: colors.lowBody }}>{reason}</Text>
+            </View>
+          ) : null}
         </View>
       </View>
     </View>

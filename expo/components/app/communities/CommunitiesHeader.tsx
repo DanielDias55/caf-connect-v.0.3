@@ -1,10 +1,14 @@
-import { ScrollView, Text, View } from "react-native";
+import { useRouter } from "expo-router";
+import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 
 import { communityCategories, communitySearchSuggestions, type CommunityCategory } from "@/data/demo";
+import { activeFilters } from "@/lib/communityFilters";
+import { communitySearch, useCommunitySearch } from "@/lib/communitySearch";
 import { useThemeColors } from "@/lib/theme";
 
 import { FigmaIcon } from "./FigmaIcon";
+import { Glyph } from "./FilterControls";
 import type { CommunityIconName } from "./icons";
 
 const categoryIcon: Record<CommunityCategory, CommunityIconName> = {
@@ -21,20 +25,33 @@ const SEARCH_PATH =
 /** Side margin of the Communities page; the chip rows scroll out to the screen edge through it. */
 export const COMMUNITIES_MARGIN = 18;
 
-function SectionHeading({ title, link }: { title: string; link: string }) {
+function SectionHeading({ title, link }: { title: string; link?: string }) {
   return (
     <View className="flex-row items-center justify-between gap-3">
       <Text accessibilityRole="header" className="flex-1 font-jakarta-medium text-[14px] leading-[18px] text-ink">
         {title}
       </Text>
-      <Text className="font-jakarta-medium text-[12px] leading-[15px] text-brand-deep underline">{link}</Text>
+      {link !== undefined ? (
+        <Text className="font-jakarta-medium text-[12px] leading-[15px] text-brand-deep underline">{link}</Text>
+      ) : null}
     </View>
   );
 }
 
-/** Everything above the community cards: title, search, example searches, quick filters and the list heading. */
-export function CommunitiesHeader() {
+function resultsTitle(count: number): string {
+  if (count === 0) return "No communities found";
+  return count === 1 ? "1 community found" : `${count} communities found`;
+}
+
+/**
+ * Everything above the community cards: title, search, active filters, example searches, quick filters and the list
+ * heading. `results` is the number of matches while a search or filter is active, and undefined otherwise.
+ */
+export function CommunitiesHeader({ results }: { results?: number }) {
   const colors = useThemeColors();
+  const router = useRouter();
+  const { query, filters } = useCommunitySearch();
+  const active = activeFilters(filters);
   const bleed = { marginHorizontal: -COMMUNITIES_MARGIN };
   const bleedContent = { paddingHorizontal: COMMUNITIES_MARGIN };
   return (
@@ -58,15 +75,68 @@ export function CommunitiesHeader() {
           <Svg width={14} height={14} viewBox="0 0 14 14" fill="none">
             <Path d={SEARCH_PATH} fill={colors.iconTint} />
           </Svg>
-          <Text className="flex-1 font-jakarta text-[14px] leading-[20px]" style={{ color: colors.lowMuted }}>
-            Search communities...
-          </Text>
+          <TextInput
+            accessibilityLabel="Search communities"
+            value={query}
+            onChangeText={communitySearch.setQuery}
+            placeholder="Search communities..."
+            placeholderTextColor={colors.lowMuted}
+            returnKeyType="search"
+            autoCorrect={false}
+            autoCapitalize="none"
+            className="min-h-[44px] flex-1 py-0 font-jakarta text-[14px] text-ink"
+          />
+          {query !== "" ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Clear search"
+              onPress={() => communitySearch.setQuery("")}
+              className="h-[44px] w-[44px] items-center justify-center active:opacity-60"
+            >
+              <Glyph name="close" size={18} color={colors.iconTint} />
+            </Pressable>
+          ) : null}
         </View>
         <View className="my-2 w-[1px]" style={{ backgroundColor: colors.lowOutline }} />
-        <View className="w-[44px] items-center justify-center">
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={active.length > 0 ? `Filters, ${active.length} active` : "Filters"}
+          onPress={() => router.push("/community-filters")}
+          className="min-h-[44px] w-[48px] items-center justify-center active:opacity-60"
+        >
           <FigmaIcon name="sort" width={20} />
-        </View>
+          {active.length > 0 ? (
+            <View className="absolute right-[4px] top-[4px] h-[18px] min-w-[18px] items-center justify-center rounded-full bg-ink px-1">
+              <Text className="font-jakarta-semibold text-[11px] leading-[14px] text-low-card">{active.length}</Text>
+            </View>
+          ) : null}
+        </Pressable>
       </View>
+
+      {active.length > 0 ? (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          className="mt-3"
+          style={bleed}
+          contentContainerStyle={{ ...bleedContent, gap: 8 }}
+        >
+          {active.map((filter) => (
+            <Pressable
+              key={filter.id}
+              accessibilityRole="button"
+              accessibilityLabel={`Remove filter: ${filter.label}`}
+              onPress={() => communitySearch.setFilters(filter.without)}
+              hitSlop={{ top: 6, bottom: 6 }}
+              className="min-h-[32px] flex-row items-center gap-1 rounded-full bg-ink pl-3 pr-2 active:opacity-80"
+            >
+              <Text className="font-jakarta-medium text-[12px] leading-[16px] text-low-card">{filter.label}</Text>
+              <Glyph name="close" size={14} color={colors.lowCard} />
+            </Pressable>
+          ))}
+        </ScrollView>
+      ) : null}
 
       <ScrollView
         horizontal
@@ -108,7 +178,11 @@ export function CommunitiesHeader() {
 
       {/* The list adds 20 below the header; -8 brings the first card to 12 under its heading. */}
       <View className="-mb-2 mt-5">
-        <SectionHeading title="Communities for you" link="All communities" />
+        {results === undefined ? (
+          <SectionHeading title="Communities for you" link="All communities" />
+        ) : (
+          <SectionHeading title={resultsTitle(results)} />
+        )}
       </View>
     </View>
   );

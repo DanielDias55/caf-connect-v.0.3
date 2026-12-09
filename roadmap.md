@@ -1,4 +1,4 @@
 # Current work
 
-- Completed: off-white page with white cards, solid grey outlines and chips, darker secondary text, matching bottom navigation, contrast audit, Quick view checks in both appearances.
-- Pending verification: the look on a real iPhone or Android phone has not been confirmed; an earlier Android session showed heavier outlines than Quick view.
+- Completed: Communities search and filters (live search, tailored filter sheet, count on the filter icon, removable chips, "no results" message, live result count, demo photos for all six communities). Checked in Quick view and on an iPhone and an Android phone simulator; typing with the phone keyboard was not exercised there.
+- Not approved (leave as plain views): tapping the Social/Music/Volunteering/Culture chips or the example searches.

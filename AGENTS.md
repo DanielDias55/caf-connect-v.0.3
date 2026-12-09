@@ -17,3 +17,5 @@
 
 - Navigation surface, outline and shadow values come from the theme, including Quick view; fixed `paper` is a soft off-white for photo overlays. Why: reading comfort must not be lost to hardcoded white or translucent backgrounds.
 - Communities secondary text and outlines also bind to `useThemeColors()` style values. Why: explicit theme bindings avoid competing colour utilities and keep both surfaces on the same palette.
+- Search and filter rules for a page are pure functions in `expo/lib/` (Communities: `communityFilters.ts`, tested with `bun test`), and the applied search state is a small in-memory store beside it (`communitySearch.ts`). Why: the page and its filter sheet are separate routes and must agree, and the rules must be testable without React Native.
+- A page's filter sheet is its own route in `expo/app/` presented as a `formSheet` from the root Stack (a full-height `modal` on Android, where the form sheet hides pinned buttons), with its title row as the scroll view's sticky first row, holding a draft that is written to the store only on its confirm button. Why: closing the sheet must discard unapplied choices.

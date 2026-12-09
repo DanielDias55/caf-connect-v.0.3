@@ -1,0 +1,106 @@
+import type { ReactNode } from "react";
+import { Pressable, Text, View } from "react-native";
+import Svg, { Path } from "react-native-svg";
+
+import { useThemeColors } from "@/lib/theme";
+import { cn } from "@/lib/utils";
+
+/** A small line glyph for the filter controls: the close cross and the tick. */
+export function Glyph({ name, size, color }: { name: "close" | "check"; size: number; color: string }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 20 20" fill="none">
+      <Path
+        d={name === "close" ? "M5 5l10 10M15 5L5 15" : "M4.5 10.5l3.5 3.5 7.5-8"}
+        stroke={color}
+        strokeWidth={1.8}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}
+
+/** One titled group of choices in the filter sheet, with a divider above it. */
+export function FilterSection({ title, first, children }: { title: string; first?: boolean; children: ReactNode }) {
+  const colors = useThemeColors();
+  return (
+    <View>
+      {first ? null : <View className="mb-4 mt-5 h-[1px]" style={{ backgroundColor: colors.lowOutline }} />}
+      <Text accessibilityRole="header" className="mb-3 font-jakarta-medium text-[14px] leading-[20px] text-ink">
+        {title}
+      </Text>
+      {children}
+    </View>
+  );
+}
+
+export function ChoiceRow({ children }: { children: ReactNode }) {
+  return <View className="flex-row flex-wrap gap-2">{children}</View>;
+}
+
+/** A pill that is either chosen (dark fill) or not (card with an outline). `kind` only changes how it is announced. */
+export function ChoicePill({
+  label,
+  selected,
+  onPress,
+  kind,
+}: {
+  label: string;
+  selected: boolean;
+  onPress: () => void;
+  kind: "radio" | "checkbox";
+}) {
+  const colors = useThemeColors();
+  return (
+    <Pressable
+      accessibilityRole={kind}
+      accessibilityLabel={label}
+      accessibilityState={kind === "radio" ? { selected } : { checked: selected }}
+      onPress={onPress}
+      className={cn(
+        "min-h-[44px] items-center justify-center rounded-full border-[1px] px-4 active:opacity-80",
+        selected ? "bg-ink" : "bg-low-card",
+      )}
+      style={{ borderColor: selected ? colors.iconTint : colors.lowOutline }}
+    >
+      <Text className={cn("font-jakarta-medium text-[14px] leading-[20px]", selected ? "text-low-card" : "text-ink")}>{label}</Text>
+    </Pressable>
+  );
+}
+
+/** A full-width row with a round (one of several) or square (on or off) mark in front of its label. */
+export function MarkRow({
+  label,
+  selected,
+  onPress,
+  kind,
+}: {
+  label: string;
+  selected: boolean;
+  onPress: () => void;
+  kind: "radio" | "checkbox";
+}) {
+  const colors = useThemeColors();
+  return (
+    <Pressable
+      accessibilityRole={kind}
+      accessibilityLabel={label}
+      accessibilityState={kind === "radio" ? { selected } : { checked: selected }}
+      onPress={onPress}
+      className="min-h-[44px] flex-row items-center gap-3 active:opacity-70"
+    >
+      <View
+        className={cn(
+          "h-[22px] w-[22px] items-center justify-center border-[1.5px]",
+          kind === "radio" ? "rounded-full" : "rounded-[6px]",
+          selected && kind === "checkbox" ? "bg-ink" : "bg-low-card",
+        )}
+        style={{ borderColor: selected ? colors.iconTint : colors.lowMuted }}
+      >
+        {selected && kind === "radio" ? <View className="h-[10px] w-[10px] rounded-full bg-ink" /> : null}
+        {selected && kind === "checkbox" ? <Glyph name="check" size={16} color={colors.lowCard} /> : null}
+      </View>
+      <Text className="flex-1 font-jakarta text-[14px] leading-[20px] text-ink">{label}</Text>
+    </Pressable>
+  );
+}
