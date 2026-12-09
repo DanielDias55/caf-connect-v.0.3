@@ -9,13 +9,15 @@ import { CardMedia } from "./CardMedia";
 import { FigmaIcon } from "./FigmaIcon";
 import { Pill } from "./Pill";
 
-function RoundAction({ icon, size, label }: { icon: "send" | "saved"; size: number; label: string }) {
-  return <View accessibilityLabel={`${label}, coming later`} className="h-[40px] w-[40px] items-center justify-center rounded-full bg-paper">
-    <FigmaIcon name={icon} width={size} tone="onPhoto" />
+function FooterAction({ icon, size, label }: { icon: "send" | "saved"; size: number; label: string }) {
+  const colors = useThemeColors();
+  return <View accessible accessibilityLabel={`${label}, coming later`} className="min-h-[44px] flex-1 flex-row items-center justify-center gap-2 rounded-[12px]" style={{ backgroundColor: colors.lowChip }}>
+    <FigmaIcon name={icon} width={size} />
+    <Text className="font-jakarta-medium text-[14px] leading-[20px]" style={{ color: colors.lowBody }}>{label}</Text>
   </View>;
 }
 
-function Fact({ icon, label, describe }: { icon: "members" | "location" | "cost" | "lock"; label: string; describe?: string }) {
+function Fact({ icon, label, describe }: { icon: "members" | "location" | "cost"; label: string; describe?: string }) {
   const colors = useThemeColors();
   return <View accessible accessibilityLabel={describe ?? label} className="min-h-[32px] flex-row items-center gap-2 rounded-[10px] px-2 py-1" style={{ backgroundColor: colors.lowChip }}>
     {icon === "location" ? <FigmaIcon name="location" width={16} /> : <CardIcon name={icon} size={16} />}
@@ -36,12 +38,8 @@ export function CommunityCard({ community, reason }: { community: Community; rea
     <View className="overflow-hidden rounded-[20px] border-[1px]" style={{ borderColor: colors.lowOutline }}>
       <View className="bg-low-media" style={{ aspectRatio: 366 / 414 }}>
         <CardMedia community={community} />
-        <View className="absolute left-3 right-[112px] top-3 flex-row flex-wrap gap-1" pointerEvents="none">
+        <View className="absolute left-3 right-3 top-3 flex-row flex-wrap gap-1" pointerEvents="none">
           {badges.map((badge) => <Pill key={badge} label={badge} tone={badge === "New!" || badge === "Member" ? "accent" : "badge"} />)}
-        </View>
-        <View className="absolute right-3 top-3 flex-row gap-2">
-          <RoundAction icon="send" size={22} label="Share" />
-          <RoundAction icon="saved" size={20} label="Save" />
         </View>
       </View>
       <View className="p-4">
@@ -51,7 +49,7 @@ export function CommunityCard({ community, reason }: { community: Community; rea
         <Text accessibilityRole="header" numberOfLines={2} className="mt-3 font-jakarta-semibold text-[20px] leading-[28px] text-ink">{community.name}</Text>
         <View className="mt-2 flex-row flex-wrap gap-2">
           <Fact icon="members" label={`${community.memberCount} members`} />
-          <Fact icon={member ? "location" : "lock"} label={location} describe={member ? `Location: ${location}` : "Location hidden until accepted"} />
+          <Fact icon="location" label={location} describe={member ? `Location: ${location}` : "Location hidden until accepted"} />
           <Fact icon="cost" label={community.free ? "Free" : "Paid"} />
         </View>
         {next ? <View testID={`upcoming-${community.id}`} className="mt-3 flex-row items-center gap-3 rounded-[12px] border-[1px] p-3" style={{ borderColor: colors.lowOutline }}>
@@ -69,6 +67,10 @@ export function CommunityCard({ community, reason }: { community: Community; rea
           <FigmaIcon name="discovery" width={20} tone="brand" />
           <Text className="flex-1 font-jakarta-medium text-[13px] leading-[18px]" style={{ color: colors.lowBody }}>{reason}</Text>
         </View> : null}
+        <View testID={`actions-${community.id}`} className="mt-4 flex-row gap-2 border-t-[1px] pt-3" style={{ borderColor: colors.lowOutline }}>
+          <FooterAction icon="send" size={20} label="Share" />
+          <FooterAction icon="saved" size={18} label="Save" />
+        </View>
       </View>
     </View>
   </View>;

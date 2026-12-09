@@ -7,3 +7,4 @@
 - Discover reads `discoverCommunities` and My communities reads `myCommunities` (both split in `expo/data/demo.ts` by `splitByMembership`); the page, suggestions and both panels' counts never read the full list. Why: a joined community must not appear anywhere in Discover.
 - The card's location box comes from `locationLabel` in `expo/lib/communityCards.ts`. Why: a location is shown only to members.
 - Mouse dragging of card photos lives in `useMouseSwipe.web.ts`; the native file is empty. Why: phones page natively, and only Quick view needs the mouse.
+- Share and Save are drawn in the card footer, and nothing but status labels and pagination sits over the photo. Why: controls over the photo interfere with swiping.
