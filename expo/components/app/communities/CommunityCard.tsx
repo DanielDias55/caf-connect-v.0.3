@@ -17,7 +17,7 @@ function RoundAction({ icon, size, label }: { icon: "send" | "saved"; size: numb
   return (
     <View
       accessibilityLabel={label}
-      className="h-[40px] w-[40px] items-center justify-center rounded-full bg-custard/95"
+      className="h-[40px] w-[40px] items-center justify-center rounded-full bg-paper/95"
     >
       <FigmaIcon name={icon} width={size} tone="onPhoto" />
     </View>
@@ -29,7 +29,7 @@ export function CommunityCard({ community, reason }: { community: Community; rea
   const colors = useThemeColors();
   return (
     <View className="rounded-[20px] bg-low-card" style={{ boxShadow: `0 10px 28px ${colors.cardShadow}` }}>
-      <View className="overflow-hidden rounded-[20px] border-hairline border-ink/10">
+      <View className="overflow-hidden rounded-[20px] border-hairline border-ink/[0.08]">
         {/* Photo area: 366 x 414 in the design, kept at that shape on every screen width. */}
         <View className="bg-low-media" style={{ aspectRatio: 366 / 414 }}>
           {community.photo !== undefined ? (
@@ -50,11 +50,11 @@ export function CommunityCard({ community, reason }: { community: Community; rea
             <RoundAction icon="saved" size={20} label="Save" />
           </View>
           <View className="absolute bottom-3 left-0 right-0 items-center">
-            <View className="flex-row items-center gap-[6px] rounded-full bg-espresso/40 px-2 py-[6px]">
+            <View className="flex-row items-center gap-[6px] rounded-full bg-charcoal/40 px-2 py-[6px]">
               {Array.from({ length: PHOTO_SLOTS }, (_, i) => (
                 <View
                   key={i}
-                  className={cn("h-[6px] rounded-full", i === 0 ? "w-4 bg-custard" : "w-[6px] bg-custard/55")}
+                  className={cn("h-[6px] rounded-full", i === 0 ? "w-4 bg-paper" : "w-[6px] bg-paper/55")}
                 />
               ))}
             </View>

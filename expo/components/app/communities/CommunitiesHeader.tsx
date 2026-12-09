@@ -53,12 +53,12 @@ export function CommunitiesHeader() {
         </View>
       </View>
 
-      <View className="mt-5 min-h-[44px] flex-row rounded-[14px] border-hairline border-ink/15 bg-low-field">
+      <View className="mt-5 min-h-[44px] flex-row rounded-[14px] border-hairline border-ink/10 bg-low-field">
         <View className="flex-1 flex-row items-center gap-3 pl-4">
           <Svg width={14} height={14} viewBox="0 0 14 14" fill="none">
             <Path d={SEARCH_PATH} fill={colors.iconTint} />
           </Svg>
-          <Text className="flex-1 font-jakarta text-[12px] leading-[15px] text-ink/60" numberOfLines={1}>
+          <Text className="flex-1 font-jakarta text-[12px] leading-[15px] text-ink/65" numberOfLines={1}>
             Search communities...
           </Text>
         </View>
@@ -95,7 +95,7 @@ export function CommunitiesHeader() {
         {communityCategories.map((category) => (
           <View
             key={category}
-            className="min-h-[40px] flex-row items-center gap-2 rounded-full border-hairline border-ink/15 bg-low-card pl-3 pr-4"
+            className="min-h-[40px] flex-row items-center gap-2 rounded-full border-hairline border-ink/10 bg-low-card pl-3 pr-4"
           >
             <FigmaIcon name={categoryIcon[category]} width={20} tone="brand" />
             <Text className="font-jakarta-medium text-[12px] leading-[15px] text-ink">{category}</Text>

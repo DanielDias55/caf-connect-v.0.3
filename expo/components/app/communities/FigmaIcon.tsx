@@ -6,7 +6,7 @@ import { communityIcons, type CommunityIconName, type TracedIcon } from "./icons
 
 type IconTone = "ink" | "brand" | "onPhoto";
 
-/** One of the Figma line icons at its design size. `tone` picks espresso ink, the brand orange or the fixed ink used over photos. */
+/** One of the Figma line icons at its design size. `tone` picks charcoal ink, the terracotta accent or the fixed ink used over photos. */
 export function FigmaIcon({
   name,
   width,

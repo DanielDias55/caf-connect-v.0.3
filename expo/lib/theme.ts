@@ -27,17 +27,18 @@ export const palette = {
     destructiveForeground: "#ffffff",
     border: "#e7e7e8",
     input: "#e5e5ea",
-    // Line icons: espresso ink, the readable orange, and the fixed ink for icons on a custard button over a photo.
-    iconTint: "#200f07",
-    iconBrand: "#b0420c",
-    iconOnPhoto: "#200f07",
-    // Espresso-tinted lift under the oat cards.
-    cardShadow: "rgba(32, 15, 7, 0.08)",
-    // Bottom bar: oat surface, espresso for the selected page, softened espresso (5.4:1) for the rest.
-    tabBar: "#f4ead6",
-    tabActive: "#200f07",
-    tabInactive: "#6a5c4f",
-    tabIndicator: "#dfd4c1",
+    // Line icons: charcoal ink, the terracotta accent (3.2:1 on white), and the fixed ink for icons on a paper
+    // button over a photo.
+    iconTint: "#1c1c1e",
+    iconBrand: "#e26d28",
+    iconOnPhoto: "#1c1c1e",
+    // Faint lift under the white cards.
+    cardShadow: "rgba(0, 0, 0, 0.05)",
+    // Bottom bar: white surface, charcoal for the selected page, grey (5.3:1) for the rest.
+    tabBar: "#ffffff",
+    tabActive: "#1c1c1e",
+    tabInactive: "#6b6b70",
+    tabIndicator: "#efeeeb",
   },
   dark: {
     background: "#000000",
@@ -54,14 +55,14 @@ export const palette = {
     destructiveForeground: "#000000",
     border: "#38383a",
     input: "#2c2c2e",
-    iconTint: "#fff9eb",
-    iconBrand: "#ff9a62",
-    iconOnPhoto: "#200f07",
+    iconTint: "#f5f5f2",
+    iconBrand: "#f0935a",
+    iconOnPhoto: "#1c1c1e",
     cardShadow: "rgba(0, 0, 0, 0.5)",
-    tabBar: "#291a11",
-    tabActive: "#fff9eb",
-    tabInactive: "#b4ab9f",
-    tabIndicator: "#43352b",
+    tabBar: "#1c1c1e",
+    tabActive: "#f5f5f2",
+    tabInactive: "#a1a1a6",
+    tabIndicator: "#2c2c2e",
   },
 } as const;
 

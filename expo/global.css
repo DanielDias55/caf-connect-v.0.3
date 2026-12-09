@@ -20,18 +20,18 @@
     --destructive-foreground: 255 255 255;
     --border: 231 231 232;
     --input: 229 229 234;
-    /* Brand tokens (moodboard): Vanilla Custard ground, warm oat surfaces (no pure white), Midnight Espresso `ink`
-       for text and lines. */
-    --low-background: 255 249 235;
-    --low-card: 244 234 214;
-    --low-muted: 150 131 118;
-    --low-body: 99 80 68;
-    --low-ink: 32 15 7;
-    --low-field: 244 234 214;
-    --low-media: 233 221 198;
-    --ink: 32 15 7;
-    /* Vivid Orange darkened until small text clears 4.5:1 on custard and on the oat surfaces. */
-    --brand-deep: 176 66 12;
+    /* Page tokens (Clean Warm Neutral): barely warm off-white ground, white cards and fields, charcoal `ink` for
+       text and lines. */
+    --low-background: 250 249 246;
+    --low-card: 255 255 255;
+    --low-muted: 113 113 122;
+    --low-body: 82 82 91;
+    --low-ink: 28 28 30;
+    --low-field: 255 255 255;
+    --low-media: 239 238 235;
+    --ink: 28 28 30;
+    /* The terracotta accent darkened until small text clears 4.5:1 on the ground and on white. */
+    --brand-deep: 180 80 15;
   }
 
   .dark:root {
@@ -49,16 +49,16 @@
     --destructive-foreground: 0 0 0;
     --border: 56 56 58;
     --input: 44 44 46;
-    /* Dark counterparts of the brand tokens; the moodboard only defines the light values. */
-    --low-background: 24 13 7;
-    --low-card: 41 26 17;
-    --low-muted: 140 122 110;
-    --low-body: 190 174 160;
-    --low-ink: 255 249 235;
-    --low-field: 41 26 17;
-    --low-media: 56 38 26;
-    --ink: 255 249 235;
-    --brand-deep: 255 154 98;
+    /* Dark counterparts of the page tokens: neutral near-black ground, charcoal cards. */
+    --low-background: 18 18 19;
+    --low-card: 28 28 30;
+    --low-muted: 152 152 157;
+    --low-body: 200 200 204;
+    --low-ink: 245 245 242;
+    --low-field: 28 28 30;
+    --low-media: 44 44 46;
+    --ink: 245 245 242;
+    --brand-deep: 240 147 90;
   }
 }
 

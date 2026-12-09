@@ -35,10 +35,10 @@ export default {
           media: semantic("low-media"),
         },
         ink: semantic("ink"),
-        // Brand colours from the moodboard. `custard` and `espresso` never flip: they sit on photos and on orange.
-        brand: { DEFAULT: "#F77331", deep: semantic("brand-deep") },
-        custard: "#FFF9EB",
-        espresso: "#200F07",
+        // Accent and the two fixed colours. `paper` and `charcoal` never flip: they sit on photos.
+        brand: { DEFAULT: "#E26D28", deep: semantic("brand-deep") },
+        paper: "#FFFFFF",
+        charcoal: "#1C1C1E",
       },
       // Spacing steps (Space and rhythm): gap-item, px-margin, mt-group, pt-pause, …; mirrored as `space` in lib/theme.ts.
       spacing: { inline: "4px", stack: "8px", item: "12px", inset: "16px", margin: "20px", group: "32px", pause: "48px", hero: "96px" },

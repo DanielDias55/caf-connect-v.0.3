@@ -3,18 +3,18 @@ import { Text, View } from "react-native";
 import { cn } from "@/lib/utils";
 
 const surface = {
-  // Quiet espresso tint: the tags under a card's photo.
+  // Quiet charcoal tint: the tags under a card's photo.
   tag: "bg-ink/[0.06]",
-  // Custard label over a photo; fixed colours, because the photo under it stays bright in dark appearance too.
-  badge: "bg-custard/95",
-  // What is new: the page's strongest label, custard on espresso (17.7:1).
-  accent: "bg-espresso",
+  // Paper label over a photo; fixed colours, because the photo under it stays bright in dark appearance too.
+  badge: "bg-paper/95",
+  // What is new: the page's strongest label, paper on charcoal (17:1).
+  accent: "bg-charcoal",
 };
 
 const ink = {
   tag: "font-jakarta text-ink/80",
-  badge: "font-jakarta-medium text-espresso",
-  accent: "font-jakarta-semibold text-custard",
+  badge: "font-jakarta-medium text-charcoal",
+  accent: "font-jakarta-semibold text-paper",
 };
 
 /** The small rounded label used on community cards: status badges over the photo and tags under it. */
