@@ -1,15 +1,18 @@
 import { useRouter } from "expo-router";
-import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { useRef, useState } from "react";
+import { Pressable, ScrollView, Text, TextInput, type TextInputInstance, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 
-import { communityCategories, communitySearchSuggestions, type CommunityCategory } from "@/data/demo";
+import { communities, communityCategories, communitySearchSuggestions, type CommunityCategory } from "@/data/demo";
 import { activeFilters } from "@/lib/communityFilters";
 import { communitySearch, useCommunitySearch } from "@/lib/communitySearch";
+import { suggestCommunities } from "@/lib/communitySuggestions";
 import { useThemeColors } from "@/lib/theme";
 
 import { FigmaIcon } from "./FigmaIcon";
 import { Glyph } from "./FilterControls";
 import type { CommunityIconName } from "./icons";
+import { SearchSuggestions } from "./SearchSuggestions";
 
 const categoryIcon: Record<CommunityCategory, CommunityIconName> = {
   Social: "cup",
@@ -19,7 +22,7 @@ const categoryIcon: Record<CommunityCategory, CommunityIconName> = {
 };
 
 // The magnifier from the design's `vector.svg`, path unchanged.
-const SEARCH_PATH =
+export const SEARCH_PATH =
   "M0.724383 7.8383L1.22072 7.72187L0.724383 7.8383ZM0.724383 4.12884L1.22072 4.24526V4.24526L0.724383 4.12884ZM11.2426 4.12884L11.739 4.01242V4.01242L11.2426 4.12884ZM11.2426 7.83829L11.739 7.95472L11.2426 7.83829ZM7.83823 11.2427L7.7218 10.7463L7.83823 11.2427ZM4.12878 11.2427L4.01235 11.739L4.12878 11.2427ZM4.12878 0.724444L4.01235 0.228103L4.12878 0.724444ZM7.83823 0.724444L7.95466 0.228103L7.83823 0.724444ZM12.3849 13.1059C12.5839 13.305 12.9067 13.305 13.1058 13.1059C13.3049 12.9068 13.3049 12.584 13.1058 12.3849L12.7453 12.7454L12.3849 13.1059ZM0.724383 7.8383L1.22072 7.72187C0.95253 6.57852 0.95253 5.38862 1.22072 4.24526L0.724383 4.12884L0.228043 4.01241C-0.0760772 5.30892 -0.0760772 6.65821 0.228043 7.95472L0.724383 7.8383ZM11.2426 4.12884L10.7463 4.24527C11.0145 5.38862 11.0145 6.57852 10.7463 7.72187L11.2426 7.83829L11.739 7.95472C12.0431 6.65821 12.0431 5.30892 11.739 4.01242L11.2426 4.12884ZM7.83823 11.2427L7.7218 10.7463C6.57846 11.0145 5.38856 11.0145 4.24521 10.7463L4.12878 11.2427L4.01235 11.739C5.30886 12.0431 6.65815 12.0431 7.95466 11.739L7.83823 11.2427ZM4.12878 0.724444L4.2452 1.22078C5.38855 0.952591 6.57846 0.952591 7.72181 1.22078L7.83823 0.724444L7.95466 0.228103C6.65815 -0.0760161 5.30886 -0.0760158 4.01235 0.228103L4.12878 0.724444ZM4.12878 11.2427L4.24521 10.7463C2.7445 10.3943 1.57274 9.22257 1.22072 7.72187L0.724383 7.8383L0.228043 7.95472C0.668496 9.83244 2.13464 11.2986 4.01235 11.739L4.12878 11.2427ZM7.83823 11.2427L7.95466 11.739C9.83238 11.2986 11.2985 9.83244 11.739 7.95472L11.2426 7.83829L10.7463 7.72187C10.3943 9.22257 9.22251 10.3943 7.7218 10.7463L7.83823 11.2427ZM7.83823 0.724444L7.72181 1.22078C9.22251 1.5728 10.3943 2.74456 10.7463 4.24527L11.2426 4.12884L11.739 4.01242C11.2985 2.1347 9.83238 0.668556 7.95466 0.228103L7.83823 0.724444ZM4.12878 0.724444L4.01235 0.228103C2.13463 0.668556 0.668496 2.13469 0.228043 4.01241L0.724383 4.12884L1.22072 4.24526C1.57274 2.74456 2.7445 1.5728 4.2452 1.22078L4.12878 0.724444ZM10.2541 10.2542L9.89365 10.6147L12.3849 13.1059L12.7453 12.7454L13.1058 12.3849L10.6146 9.89371L10.2541 10.2542Z";
 
 /** Side margin of the Communities page; the chip rows scroll out to the screen edge through it. */
@@ -52,6 +55,12 @@ export function CommunitiesHeader({ results }: { results?: number }) {
   const router = useRouter();
   const { query, filters } = useCommunitySearch();
   const active = activeFilters(filters);
+  const input = useRef<TextInputInstance>(null);
+  const [focused, setFocused] = useState(false);
+  // Where the search box ends inside the header; the suggestions hang from there.
+  const [searchBottom, setSearchBottom] = useState(0);
+  const suggestions = focused ? suggestCommunities(communities, query) : [];
+  const open = suggestions.length > 0;
   const bleed = { marginHorizontal: -COMMUNITIES_MARGIN };
   const bleedContent = { paddingHorizontal: COMMUNITIES_MARGIN };
   return (
@@ -70,12 +79,19 @@ export function CommunitiesHeader({ results }: { results?: number }) {
         </View>
       </View>
 
-      <View className="mt-5 min-h-[44px] flex-row rounded-[14px] border-[1px] bg-low-field" style={{ borderColor: colors.lowOutline }}>
+      <View
+        onLayout={({ nativeEvent: { layout } }) => setSearchBottom(layout.y + layout.height)}
+        className="mt-5 min-h-[44px] flex-row rounded-[14px] border-[1px] bg-low-field"
+        style={[{ borderColor: colors.lowOutline }, open ? { borderBottomLeftRadius: 0, borderBottomRightRadius: 0 } : undefined]}
+      >
         <View className="flex-1 flex-row items-center gap-3 pl-4">
           <Svg width={14} height={14} viewBox="0 0 14 14" fill="none">
             <Path d={SEARCH_PATH} fill={colors.iconTint} />
           </Svg>
           <TextInput
+            ref={input}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
             accessibilityLabel="Search communities"
             value={query}
             onChangeText={communitySearch.setQuery}
@@ -184,6 +200,18 @@ export function CommunitiesHeader({ results }: { results?: number }) {
           <SectionHeading title={resultsTitle(results)} />
         )}
       </View>
+
+      {open ? (
+        <SearchSuggestions
+          top={searchBottom}
+          suggestions={suggestions}
+          onPick={(suggestion) => {
+            communitySearch.setQuery(suggestion.label);
+            input.current?.blur();
+            setFocused(false);
+          }}
+        />
+      ) : null}
     </View>
   );
 }

@@ -63,6 +63,8 @@ export default function CommunitiesScreen() {
       data={rows}
       keyExtractor={(item) => item.community.id}
       ListHeaderComponent={<CommunitiesHeader results={searching ? rows.length : undefined} />}
+      // The suggestions under the search box hang out of the header, over the first cards.
+      ListHeaderComponentStyle={{ zIndex: 1 }}
       ListEmptyComponent={<NoResults />}
       renderItem={({ item }) => <CommunityCard community={item.community} reason={item.reason} />}
       contentContainerStyle={{

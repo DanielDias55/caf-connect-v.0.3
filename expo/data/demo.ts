@@ -16,7 +16,8 @@ export type Interest =
   | "Cooking"
   | "Sea swimming"
   | "Volunteering"
-  | "Movies";
+  | "Movies"
+  | "Video games";
 
 export interface Member {
   id: string;
@@ -215,6 +216,29 @@ export const communities: Community[] = [
     stepFree: true,
     lowSensory: false,
     photo: require("@/assets/communities/photos/indie-movie-club.jpg"),
+  },
+  {
+    id: "c7",
+    name: "Videogames Night",
+    kind: "informal",
+    about: "Couch co-op, Mario Kart tournaments and retro consoles every other Friday. Bring a controller if you have one.",
+    neighbourhood: "Trøjborg",
+    memberCount: 27,
+    interests: ["Video games", "Board games"],
+    organiserId: "m7",
+    badges: ["Recurring plans", "Open to join"],
+    tags: ["Videogames", "Social", "#couchcoop"],
+    areas: ["Games", "Social"],
+    distanceKm: 1.9,
+    free: true,
+    beginnerFriendly: true,
+    openToJoin: true,
+    exchangeFriendly: true,
+    rhythm: "biweekly",
+    languages: ["English"],
+    stepFree: false,
+    lowSensory: false,
+    photo: require("@/assets/communities/photos/videogames-night.jpg"),
   },
 ];
 
