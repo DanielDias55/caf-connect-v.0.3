@@ -81,12 +81,15 @@ export default function CommunityDetailScreen() {
       </View>
 
       <View onLayout={({ nativeEvent }) => setIntroEnd(nativeEvent.layout.y + nativeEvent.layout.height)} style={{ paddingHorizontal: MARGIN }} className="pt-4">
-        <View className="flex-row flex-wrap gap-2">
-          {badges.map((badge) => <Pill key={badge} label={badge} tone={badge === "New!" || badge === "Member" ? "accent" : "tag"} />)}
-          {status === "requested" ? <Pill label="Request pending" tone="accent" /> : null}
-        </View>
-        <View className="mt-3 flex-row items-start gap-3">
-          <Text accessibilityRole="header" className={cn(type.pageTitle, "flex-1 text-ink")}>{community.name}</Text>
+        {/* The organiser sits beside the labels and the name together, centred on the pair. */}
+        <View className="flex-row items-center gap-3">
+          <View className="flex-1 gap-3">
+            <View className="flex-row flex-wrap gap-2">
+              {badges.map((badge) => <Pill key={badge} label={badge} tone={badge === "New!" || badge === "Member" ? "accent" : "tag"} />)}
+              {status === "requested" ? <Pill label="Request pending" tone="accent" /> : null}
+            </View>
+            <Text accessibilityRole="header" className={cn(type.pageTitle, "text-ink")}>{community.name}</Text>
+          </View>
           {organiser ? <View accessible accessibilityLabel={`Organised by ${firstName(organiser.name)}`} className="items-center gap-1">
             <Avatar name={organiser.name} />
             <Text className={type.badge} style={{ color: colors.lowBody }}>{firstName(organiser.name)}</Text>
