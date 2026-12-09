@@ -52,7 +52,7 @@ export function PlanCard({ plan, past }: { plan: Plan; past: boolean }) {
       <View className="items-end gap-1">
         <Text className={type.badge} style={{ color: colors.lowMuted }}>{going} {past ? "attended" : "attending"}</Text>
         <View className="flex-row items-center">
-          {shown.map((m, i) => <View key={m.id} className={i === 0 ? "" : "-ml-2"}><Avatar name={m.name} size={24} /></View>)}
+          {shown.map((m, i) => <View key={m.id} className={i === 0 ? "" : "-ml-2"}><Avatar name={m.name} photo={m.photo} size={24} /></View>)}
           {going > shown.length ? <Text className={cn(type.badge, "ml-1")} style={{ color: colors.lowMuted }}>+{going - shown.length}</Text> : null}
         </View>
       </View>
@@ -98,7 +98,7 @@ export function MembersCard({ community, status }: { community: Community; statu
     <FlatList horizontal data={people} keyExtractor={(m) => m.id} showsHorizontalScrollIndicator={false}
       contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}
       renderItem={({ item }) => <View className="w-[56px] items-center gap-1">
-        <Avatar name={item.name} size={48} />
+        <Avatar name={item.name} photo={item.photo} size={48} />
         <Text numberOfLines={1} className={type.badge} style={{ color: colors.lowBody }}>{firstName(item.name)}</Text>
       </View>} />
     <Text className={cn(type.supportingStrong, "mt-3 text-center text-ink")}>{community.memberCount} members</Text>
@@ -117,7 +117,7 @@ export function ActivityPost({ post }: { post: CommunityPost }) {
   const author = person(post.authorId);
   return <View testID={`post-${post.id}`}>
     <View className="flex-row items-center gap-3">
-      <Avatar name={author?.name ?? "Member"} />
+      <Avatar name={author?.name ?? "Member"} photo={author?.photo} />
       <View className="flex-1">
         <Text className={cn(type.supportingStrong, "text-ink")}>{author ? firstName(author.name) : "Member"}</Text>
         <Text className={type.meta} style={{ color: colors.lowMuted }}>{post.kind === "announcement" ? "New announcement" : "Member post"}</Text>

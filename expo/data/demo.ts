@@ -27,6 +27,8 @@ export interface Member {
   from: string;
   kind: "newcomer" | "local";
   interests: Interest[];
+  /** A bundled profile picture (a `require`d image); initials are shown without one. */
+  photo?: number;
 }
 
 /** A community, including what it states about itself for search and filters (see `FilterableCommunity`). */
@@ -99,7 +101,7 @@ export const members: Member[] = [
   { id: "m3", name: "Aiko Tanaka", from: "Osaka, Japan", kind: "newcomer", interests: ["Cooking", "Board games", "Language exchange"] },
   { id: "m4", name: "Freja Nielsen", from: "Aarhus", kind: "local", interests: ["Volunteering", "Coffee", "Hiking"] },
   { id: "m5", name: "Mateo Ruiz", from: "Valencia, Spain", kind: "newcomer", interests: ["Football", "Live music", "Sea swimming"] },
-  { id: "m6", name: "Sofia Lindqvist", from: "Gothenburg, Sweden", kind: "newcomer", interests: ["Photography", "Coffee", "Cooking"] },
+  { id: "m6", name: "Sofia Lindqvist", from: "Gothenburg, Sweden", kind: "newcomer", interests: ["Photography", "Coffee", "Cooking"], photo: require("@/assets/communities/people/sofia.jpg") },
   { id: "m7", name: "Rasmus Holm", from: "Aalborg", kind: "local", interests: ["Board games", "Football", "Coffee"] },
 ];
 

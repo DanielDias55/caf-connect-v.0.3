@@ -91,7 +91,7 @@ export default function CommunityDetailScreen() {
             <Text accessibilityRole="header" className={cn(type.pageTitle, "text-ink")}>{community.name}</Text>
           </View>
           {organiser ? <View accessible accessibilityLabel={`Organised by ${firstName(organiser.name)}`} className="items-center gap-1">
-            <Avatar name={organiser.name} />
+            <Avatar name={organiser.name} photo={organiser.photo} />
             <Text className={type.badge} style={{ color: colors.lowBody }}>{firstName(organiser.name)}</Text>
           </View> : null}
         </View>
