@@ -28,7 +28,7 @@ function RoundAction({ icon, size, label }: { icon: "send" | "saved"; size: numb
 export function CommunityCard({ community, reason }: { community: Community; reason: string }) {
   const colors = useThemeColors();
   return (
-    <View className="rounded-[20px] bg-low-card" style={{ boxShadow: `0 10px 28px ${colors.cardShadow}` }}>
+    <View className="rounded-[20px] bg-low-card" style={{ boxShadow: `0 6px 20px ${colors.cardShadow}` }}>
       <View className="overflow-hidden rounded-[20px] border-[1px]" style={{ borderColor: colors.lowOutline }}>
         {/* Photo area: 366 x 414 in the design, kept at that shape on every screen width. */}
         <View className="bg-low-media" style={{ aspectRatio: 366 / 414 }}>

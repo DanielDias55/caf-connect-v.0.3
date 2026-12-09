@@ -20,15 +20,15 @@
     --destructive-foreground: 255 255 255;
     --border: 231 231 232;
     --input: 229 229 234;
-    /* Reading-comfort page tokens: soft neutral ground and surfaces, with clear secondary ink and outlines. */
-    --low-background: 233 234 236;
-    --low-card: 243 244 245;
-    --low-muted: 80 82 88;
-    --low-body: 80 82 88;
+    /* Page tokens: subtle off-white ground, white cards, with dark secondary ink and solid grey outlines. */
+    --low-background: 248 249 250;
+    --low-card: 255 255 255;
+    --low-muted: 72 74 80;
+    --low-body: 72 74 80;
     --low-ink: 28 28 30;
-    --low-field: 243 244 245;
-    --low-media: 217 220 224;
-    --low-outline: 185 189 195;
+    --low-field: 255 255 255;
+    --low-media: 233 235 238;
+    --low-outline: 213 216 221;
     --ink: 28 28 30;
     /* The terracotta accent darkened until small text clears 4.5:1 on the ground and on white. */
     --brand-deep: 168 72 16;

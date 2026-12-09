@@ -62,7 +62,7 @@ export function CommunitiesHeader() {
             Search communities...
           </Text>
         </View>
-        <View className="my-2 w-[1px] bg-ink/10" />
+        <View className="my-2 w-[1px]" style={{ backgroundColor: colors.lowOutline }} />
         <View className="w-[44px] items-center justify-center">
           <FigmaIcon name="sort" width={20} />
         </View>
@@ -76,7 +76,7 @@ export function CommunitiesHeader() {
         contentContainerStyle={{ ...bleedContent, gap: 8 }}
       >
         {communitySearchSuggestions.map((suggestion) => (
-          <View key={suggestion} className="min-h-[28px] items-center justify-center rounded-full bg-ink/[0.06] px-3">
+          <View key={suggestion} className="min-h-[28px] items-center justify-center rounded-full px-3" style={{ backgroundColor: colors.lowChip }}>
             <Text className="font-jakarta text-[12px] leading-[16px]" style={{ color: colors.lowBody }}>{suggestion}</Text>
           </View>
         ))}
@@ -104,7 +104,7 @@ export function CommunitiesHeader() {
         ))}
       </ScrollView>
 
-      <View className="mt-5 h-[1px] bg-ink/10" />
+      <View className="mt-5 h-[1px]" style={{ backgroundColor: colors.lowOutline }} />
 
       {/* The list adds 20 below the header; -8 brings the first card to 12 under its heading. */}
       <View className="-mb-2 mt-5">

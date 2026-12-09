@@ -32,20 +32,22 @@ export const palette = {
     iconTint: "#1c1c1e",
     iconBrand: "#e26d28",
     iconOnPhoto: "#1c1c1e",
-    // Faint lift under the soft neutral cards.
-    cardShadow: "rgba(0, 0, 0, 0.04)",
-    lowBackground: "#e9eaec",
-    lowCard: "#f3f4f5",
-    lowMuted: "#505258",
-    lowBody: "#505258",
-    lowOutline: "#b9bdc3",
-    tabOutline: "#b9bdc3",
+    // Soft lift under the white cards.
+    cardShadow: "rgba(0, 0, 0, 0.07)",
+    lowBackground: "#f8f9fa",
+    lowCard: "#ffffff",
+    lowMuted: "#484a50",
+    lowBody: "#484a50",
+    lowOutline: "#d5d8dd",
+    // Solid grey behind suggestion chips and tags (no see-through tints).
+    lowChip: "#eef0f3",
+    tabOutline: "#d5d8dd",
     tabShadow: "0 8px 28px rgba(0,0,0,0.08)",
-    // Bottom bar: soft neutral surface, clear selected backing, and strong secondary text.
-    tabBar: "#f3f4f5",
+    // Bottom bar: white surface like the cards, clear selected backing, and strong secondary text.
+    tabBar: "#ffffff",
     tabActive: "#1c1c1e",
-    tabInactive: "#505258",
-    tabIndicator: "#d9dce0",
+    tabInactive: "#484a50",
+    tabIndicator: "#e9ebee",
   },
   dark: {
     background: "#000000",
@@ -71,6 +73,7 @@ export const palette = {
     lowMuted: "#c8c8cc",
     lowBody: "#c8c8cc",
     lowOutline: "#4c4c51",
+    lowChip: "#2c2c2e",
     tabOutline: "#4c4c51",
     tabShadow: "0 8px 28px rgba(0,0,0,0.45)",
     tabBar: "#1c1c1e",
