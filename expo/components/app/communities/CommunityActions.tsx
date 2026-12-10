@@ -3,7 +3,6 @@ import { Pressable, Share, Text, View } from "react-native";
 
 import { useToast } from "@/components/ui/Toast";
 import { type Community, currentMemberId } from "@/data/demo";
-import { banner } from "@/lib/banner";
 import { invitesNotices, joinLabel, joinStatus } from "@/lib/communityDetail";
 import { communityMembership, useCommunityMembership } from "@/lib/communityMembership";
 import { tick } from "@/lib/haptics";
@@ -33,7 +32,7 @@ export function ShareButton({ community, testID }: { community: Community; testI
   </Pressable>;
 }
 
-/** Saves a community for later, or removes it again; `compact` shows the icon alone. A new save opens the notices pop-up. */
+/** Saves a community for later, or removes it again; `compact` shows the icon alone. A new save opens the notices pop-up; removing one opens the pop-up that asks first. */
 export function SaveButton({ community, compact = false, testID }: { community: Community; compact?: boolean; testID?: string }) {
   const colors = useThemeColors();
   const router = useRouter();
@@ -41,8 +40,13 @@ export function SaveButton({ community, compact = false, testID }: { community: 
   return <Pressable testID={testID} accessibilityRole="button" accessibilityState={{ selected: saved }}
     accessibilityLabel={saved ? `Saved ${community.name}, tap to remove` : `Save ${community.name}`}
     onPress={() => {
-      const invite = invitesNotices(community.id, communityMembership.get());
       tick();
+      // Removing a save is asked about first: the pop-up's button removes it, not this one.
+      if (saved) {
+        router.push({ pathname: "/community-undo", params: { id: community.id, kind: "save" } });
+        return;
+      }
+      const invite = invitesNotices(community.id, communityMembership.get());
       communityMembership.toggleSaved(community.id);
       if (invite) router.push({ pathname: "/community-notices", params: { id: community.id } });
     }}
@@ -53,10 +57,9 @@ export function SaveButton({ community, compact = false, testID }: { community: 
   </Pressable>;
 }
 
-/** Joining is always a request the community accepts; the button opens the pop-up that sends it, and takes a sent one back when tapped again. */
+/** Joining is always a request the community accepts; the button opens the pop-up that sends it, or the one that withdraws a sent request. */
 export function JoinButton({ community, testID }: { community: Community; testID?: string }) {
   const colors = useThemeColors();
-  const toast = useToast();
   const router = useRouter();
   const status = joinStatus(community, currentMemberId, useCommunityMembership());
   const tint = { backgroundColor: colors.lowSelected, borderColor: colors.lowSelectedOutline };
@@ -67,23 +70,17 @@ export function JoinButton({ community, testID }: { community: Community; testID
     </View>;
   }
   const requested = status === "requested";
-  const withdraw = () => communityMembership.toggleRequest(community, currentMemberId);
   return <Pressable testID={testID} accessibilityRole="button"
-    accessibilityLabel={requested ? `Requested to join ${community.name}, tap to withdraw` : `Request to join ${community.name}`}
+    accessibilityLabel={requested ? `Withdraw request to join ${community.name}` : `Request to join ${community.name}`}
     onPress={() => {
       tick();
-      if (requested) {
-        withdraw();
-        banner.dismiss();
-        toast.show({ message: "Request withdrawn" });
-      } else {
-        // Nothing is sent here: the pop-up asks first, and only its slider sends the request.
-        router.push({ pathname: "/community-join", params: { id: community.id } });
-      }
+      // Nothing changes here: each pop-up asks first, and only its own control sends or withdraws the request.
+      if (requested) router.push({ pathname: "/community-undo", params: { id: community.id, kind: "request" } });
+      else router.push({ pathname: "/community-join", params: { id: community.id } });
     }}
     className={cn("min-h-[48px] flex-1 flex-row items-center justify-center gap-2 rounded-[14px] border-[1px] px-4 active:opacity-80", requested ? "" : "border-ink bg-ink")}
     style={requested ? tint : undefined}>
-    <CardIcon name={requested ? "check" : "plus"} size={20} tone={requested ? "selected" : "inverse"} />
+    <CardIcon name={requested ? "close" : "plus"} size={20} tone={requested ? "selected" : "inverse"} />
     {requested
       ? <Text className={type.action} style={{ color: colors.lowSelectedText }}>{joinLabel.requested}</Text>
       : <Text className={cn(type.action, "text-low-card")}>{joinLabel.none}</Text>}

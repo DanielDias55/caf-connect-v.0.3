@@ -35,3 +35,5 @@
 - Completed: tapping "Request to join" shows a notification at the top of the screen (CaféConnect speech-bubble logo, "Request sent", a line about pending host approval); it leaves by itself after 5 seconds or on a tap. Checked in Quick view (light and dark), not on phones.
 
 - Completed: "Request to join" opens a confirmation pop-up (host photo, "Join <community>", the host's optional welcome, slide to request, Cancel); the "Request sent" notification follows once it closes. Only Indie Movie Club has a host welcome in the demo. Checked in Quick view (light and dark), not on phone simulators.
+
+- Completed: pop-ups that ask before a request to join is withdrawn or a save is removed (a plain button, no slider); a pending request's button reads "Withdraw request". Removing a save also switches that community's new-plan notices off for people who are not members. Checked in Quick view (light and dark), not on phone simulators.

@@ -30,7 +30,8 @@ export function toggleRequest(community: JoinableCommunity, memberId: string, st
 
 export const joinLabel: Record<JoinStatus, string> = {
   none: "Request to join",
-  requested: "Requested",
+  // While a request is pending the button names what a tap does, the user's choice over a "Requested" status.
+  requested: "Withdraw request",
   member: "You’re a member",
 };
 
@@ -46,6 +47,44 @@ export const joinConfirm = {
   reassurance: (hostFirstName: string | undefined) => `Your request is sent directly to ${hostFirstName?.trim() || "the host"} to review.`,
   slide: "Slide to request",
   done: "Request sent!",
+} as const;
+
+/** Takes back a request that was sent; never sends one, and members have nothing to withdraw. */
+export function withdrawRequest(community: JoinableCommunity, memberId: string, state: Participation): Participation {
+  if (isMember(community, memberId) || !state.requested.includes(community.id)) return state;
+  return { ...state, requested: state.requested.filter((id) => id !== community.id) };
+}
+/** Removes a save. New-plan notices go with it unless the person is a member, who keeps them without a save. */
+export function removeSaved(communityId: string, state: Participation, member: boolean): Participation {
+  if (!state.saved.includes(communityId)) return state;
+  return {
+    ...state,
+    saved: state.saved.filter((id) => id !== communityId),
+    notified: member ? state.notified : state.notified.filter((id) => id !== communityId),
+  };
+}
+
+/** The two things a pop-up asks about before undoing them: a sent request to join, and a saved community. */
+export type UndoKind = "request" | "save";
+export const isUndoKind = (value: unknown): value is UndoKind => value === "request" || value === "save";
+/** Wording of the pop-ups that take a request back or remove a save; `done` is the short message shown afterwards. */
+export const undoConfirm = {
+  request: {
+    title: "Withdraw your request?",
+    body: (community: string, hostFirstName: string | undefined) =>
+      `${hostFirstName?.trim() || "The host"} will no longer see your request to join ${community}. You can ask again any time.`,
+    confirm: "Withdraw request",
+    keep: "Keep my request",
+    done: "Request withdrawn",
+  },
+  save: {
+    title: "Remove from saved?",
+    body: (community: string, losesNotices: boolean) =>
+      `${community} will leave your saved communities. ${losesNotices ? "New-plan notices for it will switch off too." : "You can save it again any time."}`,
+    confirm: "Remove from saved",
+    keep: "Keep it saved",
+    done: "Removed from saved",
+  },
 } as const;
 
 export interface DetailPlan { communityId?: string; startsAt: string }

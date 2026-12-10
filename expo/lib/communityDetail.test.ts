@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { fullyInFrame, VIEW_DWELL_MS, viewCount, viewsLabel, invitesNotices, attendeeStack, planCardWidth, planMatch, planPreview, offersNotices, hasMemberOnlyPosts, joinStatus, latestPost, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest, joinConfirm, joinWelcome } from "./communityDetail";
+import { fullyInFrame, VIEW_DWELL_MS, viewCount, viewsLabel, invitesNotices, attendeeStack, planCardWidth, planMatch, planPreview, offersNotices, hasMemberOnlyPosts, joinStatus, latestPost, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest, joinConfirm, joinLabel, joinWelcome, removeSaved, withdrawRequest, undoConfirm, isUndoKind } from "./communityDetail";
 
 const open = { id: "a", memberIds: ["other"] };
 const mine = { id: "b", memberIds: ["me"] };
@@ -121,4 +121,29 @@ test("the join pop-up names the community and who reviews the request", () => {
   expect(joinConfirm.reassurance("Sofia")).toBe("Your request is sent directly to Sofia to review.");
   expect(joinConfirm.reassurance(undefined)).toBe("Your request is sent directly to the host to review.");
   expect(joinConfirm.slide).toBe("Slide to request");
+});
+
+describe("undoing a request or a save", () => {
+  const open = { id: "a", memberIds: ["host"] };
+  test("withdrawing removes a sent request and never sends one", () => {
+    const sent = { ...noParticipation, requested: ["a", "b"] };
+    expect(withdrawRequest(open, "me", sent).requested).toEqual(["b"]);
+    expect(withdrawRequest(open, "me", noParticipation).requested).toEqual([]);
+  });
+  test("removing a save switches its notices off, except for members", () => {
+    const state = { requested: [], saved: ["a", "b"], notified: ["a", "b"] };
+    expect(removeSaved("a", state, false)).toEqual({ requested: [], saved: ["b"], notified: ["b"] });
+    expect(removeSaved("a", state, true)).toEqual({ requested: [], saved: ["b"], notified: ["a", "b"] });
+    expect(removeSaved("c", state, false)).toBe(state);
+  });
+  test("the pop-ups name what is undone", () => {
+    expect(joinLabel.requested).toBe("Withdraw request");
+    expect(undoConfirm.request.confirm).toBe("Withdraw request");
+    expect(undoConfirm.request.body("Indie Movie Club", "Sofia")).toBe("Sofia will no longer see your request to join Indie Movie Club. You can ask again any time.");
+    expect(undoConfirm.save.confirm).toBe("Remove from saved");
+    expect(undoConfirm.save.body("Indie Movie Club", true)).toBe("Indie Movie Club will leave your saved communities. New-plan notices for it will switch off too.");
+    expect(undoConfirm.save.body("Indie Movie Club", false)).toBe("Indie Movie Club will leave your saved communities. You can save it again any time.");
+    expect(isUndoKind("save")).toBe(true);
+    expect(isUndoKind("leave")).toBe(false);
+  });
 });
