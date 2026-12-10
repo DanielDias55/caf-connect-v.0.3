@@ -96,8 +96,9 @@ export function ActivityPost({ post }: { post: CommunityPost }) {
     <Text className={cn(type.body, "mt-3 text-ink")}>{post.text}</Text>
     {/* Views are the only number a post shows, and everyone sees it; the day sits level with it. */}
     <View className="mt-2 flex-row items-center gap-[6px]">
-      <CardIcon name="eye" size={16} tone="brand" />
-      <Text testID={`post-views-${post.id}`} className={cn(type.meta, "flex-1")} style={{ color: colors.lowMuted }}>{views}</Text>
+      {/* The eye fills about half of its box, so a 20 box draws it as tall as the count's digits. */}
+      <CardIcon name="eye" size={20} tone="brand" />
+      <Text testID={`post-views-${post.id}`} className={cn(type.chip, "flex-1 text-ink")}>{views}</Text>
       <Text className={type.meta} style={{ color: colors.lowMuted }}>{relativeDay(post.postedAt, new Date())}</Text>
     </View>
   </View>;
