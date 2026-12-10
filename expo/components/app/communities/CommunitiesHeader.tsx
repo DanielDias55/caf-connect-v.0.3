@@ -13,6 +13,7 @@ import { type } from "@/lib/typography";
 import { topicUsage, useTopicUsage } from "@/lib/topicUsage";
 import { cn } from "@/lib/utils";
 
+import { CardIcon } from "./CardIcon";
 import { FigmaIcon } from "./FigmaIcon";
 import { Glyph } from "./FilterControls";
 import { SearchSuggestions } from "./SearchSuggestions";
@@ -97,9 +98,12 @@ export function CommunitiesHeader({
           Communities
         </Text>
         <View className="flex-row items-center gap-3 pl-3">
-          <FigmaIcon name="location" width={28} height={26} />
-          <FigmaIcon name="savedCommunities" width={24} />
-          <FigmaIcon name="settings" width={24} />
+          <View accessible accessibilityLabel="Saved communities" testID="header-saved-communities">
+            <FigmaIcon name="savedCommunities" width={24} />
+          </View>
+          <View accessible accessibilityLabel="Create a community" testID="header-create-community">
+            <CardIcon name="plus" size={24} />
+          </View>
         </View>
       </View>
       {/* Under the title row, at full width, so it stays on one line beside nothing. */}
