@@ -9,16 +9,18 @@ export interface PageEnding {
   signature?: string;
   /** A short question leading into the next step. */
   ask?: string;
-  /** The next step, drawn as a link. */
+  /** The next step, drawn as a link inside the sentence. */
   link?: string;
-  /** A second next step offered beside the first, joined with "or". */
+  /** The main next step, drawn as a button on its own row. */
+  button?: string;
+  /** A second, quieter next step on the row under the button, introduced with "or". */
   altLink?: string;
-  /** Plain words that finish the sentence after the last next step. */
+  /** Plain words that finish the sentence after the second next step. */
   tail?: string;
 }
 
 /** Two ways on when nothing fits: start a community, or try a plan first. */
-const NEXT = { link: "Make your own", altLink: "check upcoming plans", tail: "to get a feel for the crowd." } as const;
+const NEXT = { button: "Make your own", altLink: "check upcoming plans", tail: "to get a feel for the crowd." } as const;
 const SUGGEST = { ask: "Don't see your crowd?", ...NEXT } as const;
 
 /** The Communities list: the line names what was actually listed, so it never claims more than the page showed. */

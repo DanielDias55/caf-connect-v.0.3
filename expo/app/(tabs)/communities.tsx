@@ -1,4 +1,4 @@
-import { useFocusEffect } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { FlatList, KeyboardAvoidingView, Platform, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -131,7 +131,7 @@ export default function CommunitiesScreen() {
       ListHeaderComponentStyle={{ zIndex: 1 }}
       ListEmptyComponent={mine ? <NoneJoined onDiscover={() => setView("discover")} /> : <NoResults />}
       // The sign-off follows the last card; an empty list has its own message instead.
-      ListFooterComponent={rows.length > 0 ? <PageEnding icon="discovery" ending={communitiesEnding({ mine, searching })} /> : undefined}
+      ListFooterComponent={rows.length > 0 ? <PageEnding icon="discovery" ending={communitiesEnding({ mine, searching })} onAltLink={() => router.navigate("/plans")} /> : undefined}
       renderItem={({ item }) => <CommunityCard community={item.community} reason={item.reason} />}
       contentContainerStyle={{
         ...readable,

@@ -30,7 +30,8 @@ test("the Communities list only claims what it listed", () => {
 test("the Communities list offers two next steps: make your own, or check upcoming plans", () => {
   for (const view of [{ mine: false, searching: false }, { mine: false, searching: true }, { mine: true, searching: false }]) {
     const ending = communitiesEnding(view);
-    expect(ending.link).toBe("Make your own");
+    expect(ending.button).toBe("Make your own");
+    expect(ending.link).toBeUndefined();
     expect(ending.altLink).toBe("check upcoming plans");
     expect(ending.tail).toBe("to get a feel for the crowd.");
   }
