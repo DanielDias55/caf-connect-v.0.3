@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react";
-import { AccessibilityInfo, Pressable, Text, View } from "react-native";
+import { AccessibilityInfo, Pressable, Text, useWindowDimensions, View } from "react-native";
 import Animated, { Easing, ReduceMotion, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -12,8 +12,11 @@ import { cn } from "@/lib/utils";
 import { AppLogo, LOGO_RATIO } from "./AppLogo";
 
 const LEAVE_MS = 200;
-// The title's line height (`type.action`), which the logo mark matches.
-const TITLE_LINE = 22;
+// Where the title's letters sit inside its 22-point line (`type.action`, 15-point semibold), measured in Quick view:
+// capitals start 6 points down, and descenders end 14.25 points below that. The logo mark takes exactly that span,
+// which puts the bubble's body on the capitals and its tail on the descenders.
+const TITLE_INK_TOP = 6;
+const TITLE_INK_HEIGHT = 14.25;
 // Far enough to carry the banner and the status bar's height off the top edge.
 const TRAVEL = 220;
 
@@ -27,6 +30,8 @@ function BannerView({ item }: { item: ShownBanner }) {
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();
   const reduceMotion = useReduceMotion();
+  // The letters grow with the system text size, so the mark follows.
+  const { fontScale } = useWindowDimensions();
   const shown = useSharedValue(0);
 
   const leave = () => {
@@ -55,8 +60,10 @@ function BannerView({ item }: { item: ShownBanner }) {
       accessibilityLabel={`${item.title}. ${item.body}`} accessibilityHint="Tap to dismiss" onPress={leave}
       className="w-full max-w-[480px] flex-row items-start gap-3 rounded-[18px] border-[1px] p-3 active:opacity-90"
       style={{ backgroundColor: colors.lowCard, borderColor: colors.lowOutline, boxShadow: colors.tabShadow }}>
-      {/* The mark sits in the top left corner, exactly as tall as the title's line so the two are level. */}
-      <AppLogo size={TITLE_LINE * LOGO_RATIO} />
+      {/* The mark matches the title's letters: its top on the capitals' top, its tail down to the descenders. */}
+      <View style={{ marginTop: TITLE_INK_TOP * fontScale }}>
+        <AppLogo size={TITLE_INK_HEIGHT * fontScale * LOGO_RATIO} />
+      </View>
       <View className="flex-1">
         <Text testID="top-banner-title" className={cn(type.action, "text-ink")}>{item.title}</Text>
         <Text testID="top-banner-body" className={cn(type.meta, "text-low-muted")}>{item.body}</Text>
