@@ -57,11 +57,12 @@ export const palette = {
     tabScrim: "rgba(248, 249, 250, 0.3)",
     tabOutline: "#d5d8dd",
     tabShadow: "0 8px 28px rgba(0,0,0,0.08)",
-    // Bottom bar: white surface like the cards, clear selected backing, and strong secondary text.
+    // Bottom bar: white surface like the cards; the current page takes the chosen-filter colours (deep terracotta on a soft
+    // terracotta backing, 5.3:1), the others strong secondary text.
     tabBar: "#ffffff",
-    tabActive: "#1c1c1e",
+    tabActive: "#a84810",
     tabInactive: "#484a50",
-    tabIndicator: "#e9ebee",
+    tabIndicator: "#fdf1eb",
   },
   dark: {
     background: "#000000",
@@ -102,9 +103,9 @@ export const palette = {
     tabOutline: "#4c4c51",
     tabShadow: "0 8px 28px rgba(0,0,0,0.45)",
     tabBar: "#1c1c1e",
-    tabActive: "#f5f5f2",
-    tabInactive: "#a1a1a6",
-    tabIndicator: "#2c2c2e",
+    tabActive: "#f0935a",
+    tabInactive: "#c8c8cc",
+    tabIndicator: "#3a2418",
   },
 } as const;
 
