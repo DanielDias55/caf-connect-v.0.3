@@ -52,6 +52,7 @@ export type CommunityLanguage = "English" | "Danish";
 export type Commitment = "dropIn" | "regular" | "signUp";
 
 /** What a community must state about itself to be searched and filtered. */
+/** What search and filters read. There is no cost: every community is free to join, only plans may cost. */
 export interface FilterableCommunity {
   name: string;
   about: string;
@@ -62,7 +63,6 @@ export interface FilterableCommunity {
   atmosphere: Atmosphere[];
   /** Distance from the current member, in kilometres. */
   distanceKm: number;
-  free: boolean;
   openToJoin: boolean;
   exchangeFriendly: boolean;
   commitment: Commitment;
@@ -80,7 +80,6 @@ export interface CommunityFilters {
   atmosphere: Atmosphere[];
   distance: DistanceChoice;
   languages: CommunityLanguage[];
-  free: boolean;
   openToJoin: boolean;
   exchangeFriendly: boolean;
   commitment: Commitment[];
@@ -95,7 +94,6 @@ export const defaultFilters: CommunityFilters = {
   atmosphere: [],
   distance: "anywhere",
   languages: [],
-  free: false,
   openToJoin: false,
   exchangeFriendly: false,
   commitment: [],
@@ -137,10 +135,9 @@ export const rhythmOptions: Option<MeetingRhythm>[] = [
   { value: "flexible", label: "Flexible" },
 ];
 
-export type ToggleKey = "free" | "openToJoin" | "exchangeFriendly" | "stepFree" | "lowSensory";
+export type ToggleKey = "openToJoin" | "exchangeFriendly" | "stepFree" | "lowSensory";
 
 export const joiningOptions: Option<ToggleKey>[] = [
-  { value: "free", label: "Free to join" },
   { value: "openToJoin", label: "Open to join" },
   { value: "exchangeFriendly", label: "Exchange-friendly" },
 ];
@@ -181,7 +178,7 @@ function anyOf<T>(chosen: readonly T[], has: readonly T[]): boolean {
 
 /**
  * True when the community fits the search text and every filter section. Inside a section any one chosen value is
- * enough. The yes/no requirements (free, open to join, exchange-friendly and both accessibility needs) must each hold:
+ * enough. The yes/no requirements (open to join, exchange-friendly and both accessibility needs) must each hold:
  * someone who needs step-free access and low sensory needs both.
  */
 export function matchesCommunity(community: FilterableCommunity, query: string, filters: CommunityFilters): boolean {
@@ -192,7 +189,6 @@ export function matchesCommunity(community: FilterableCommunity, query: string, 
   if (filters.distance === "within5" && community.distanceKm > NEARBY_KM) return false;
   if (filters.distance === "walking" && community.distanceKm > WALKING_KM) return false;
   if (!anyOf(filters.languages, community.languages)) return false;
-  if (filters.free && !community.free) return false;
   if (filters.openToJoin && !community.openToJoin) return false;
   if (filters.exchangeFriendly && !community.exchangeFriendly) return false;
   if (!anyOf(filters.commitment, [community.commitment])) return false;
