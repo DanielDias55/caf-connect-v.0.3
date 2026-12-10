@@ -31,6 +31,8 @@ export const palette = {
     // button over a photo.
     iconTint: "#1c1c1e",
     iconBrand: "#e26d28",
+    // White for the label and icon of a button filled with the accent; the same in both appearances.
+    onAccent: "#ffffff",
     iconOnPhoto: "#1c1c1e",
     // Soft lift under the white cards.
     cardShadow: "rgba(0, 0, 0, 0.07)",
@@ -81,6 +83,8 @@ export const palette = {
     input: "#2c2c2e",
     iconTint: "#f5f5f2",
     iconBrand: "#f0935a",
+    // White for the label and icon of a button filled with the accent; the same in both appearances.
+    onAccent: "#ffffff",
     iconOnPhoto: "#1c1c1e",
     cardShadow: "rgba(0, 0, 0, 0.5)",
     // Fixed colours for anything over a photo's top edge: light status text and the fade behind it.

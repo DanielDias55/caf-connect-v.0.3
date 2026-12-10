@@ -78,9 +78,9 @@ export function JoinButton({ community, testID }: { community: Community; testID
       if (requested) router.push({ pathname: "/community-undo", params: { id: community.id, kind: "request" } });
       else router.push({ pathname: "/community-join", params: { id: community.id } });
     }}
-    // Asking to join is the page's main step, so it takes the deep accent fill; taking a request back is a quiet outlined button.
-    className={cn("min-h-[48px] flex-1 flex-row items-center justify-center gap-2 rounded-[14px] border-[1px] px-4 active:opacity-80", requested ? "border-low-outline bg-low-card" : "border-brand-deep bg-brand-deep")}>
-    <CardIcon name={requested ? "close" : "plus"} size={20} tone={requested ? "ink" : "inverse"} />
-    <Text className={cn(type.action, requested ? "text-ink" : "text-low-card")}>{requested ? joinLabel.requested : joinLabel.none}</Text>
+    // Asking to join is the page's main step, so it takes the accent fill with a white label (the user's choice, 3.3:1); taking a request back is a quiet outlined button.
+    className={cn("min-h-[48px] flex-1 flex-row items-center justify-center gap-2 rounded-[14px] border-[1px] px-4 active:opacity-80", requested ? "border-low-outline bg-low-card" : "border-brand bg-brand")}>
+    <CardIcon name={requested ? "close" : "plus"} size={20} tone={requested ? "ink" : "onAccent"} />
+    <Text className={cn(type.action, requested ? "text-ink" : "text-white")}>{requested ? joinLabel.requested : joinLabel.none}</Text>
   </Pressable>;
 }
