@@ -3,6 +3,7 @@ import { Pressable, Share, Text, View } from "react-native";
 
 import { useToast } from "@/components/ui/Toast";
 import { type Community, currentMemberId } from "@/data/demo";
+import { banner, requestSent } from "@/lib/banner";
 import { invitesNotices, joinLabel, joinStatus } from "@/lib/communityDetail";
 import { communityMembership, useCommunityMembership } from "@/lib/communityMembership";
 import { tick } from "@/lib/haptics";
@@ -71,7 +72,12 @@ export function JoinButton({ community, testID }: { community: Community; testID
     onPress={() => {
       tick();
       toggle();
-      toast.show(requested ? { message: "Request withdrawn" } : { message: `Request sent to ${community.name}`, action: { label: "Undo", onPress: toggle } });
+      if (requested) {
+        banner.dismiss();
+        toast.show({ message: "Request withdrawn" });
+      } else {
+        banner.show(requestSent);
+      }
     }}
     className={cn("min-h-[48px] flex-1 flex-row items-center justify-center gap-2 rounded-[14px] border-[1px] px-4 active:opacity-80", requested ? "" : "border-ink bg-ink")}
     style={requested ? tint : undefined}>

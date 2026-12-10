@@ -14,6 +14,7 @@ import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { PreviewStatusBar } from "../components/app/PreviewStatusBar";
+import { TopBannerHost } from "../components/app/TopBanner";
 import { LovablePreviewErrorReporter } from "../components/lovable-preview-error-reporter";
 import { isEmbeddedWeb, LovablePreviewSafeArea } from "../components/lovable-preview-safe-area";
 import { LovablePreviewTextSelection } from "../components/lovable-preview-text-selection";
@@ -120,6 +121,7 @@ export default function RootLayout() {
                   </Stack>
                 </ExpandHost>
                 <ToastHost />
+                <TopBannerHost />
                 </PreviewStatusBar>
               </ThemeProvider>
             </LovableSimulatorGuard>
