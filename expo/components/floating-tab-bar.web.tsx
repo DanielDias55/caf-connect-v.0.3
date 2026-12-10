@@ -55,11 +55,11 @@ export function FloatingTabBar({
     return o.href !== null && o.tabBarItemStyle?.display !== "none";
   });
   // Blurred, lightly tinted zone from the screen's bottom edge to just above the capsule; the mask dissolves its top edge.
-  const mask = "linear-gradient(to top, #000 0%, #000 45%, transparent 100%)";
+  const mask = "linear-gradient(to top, #000 0%, #000 25%, transparent 100%)";
   const haze = {
     backgroundColor: colors.tabScrim,
-    backdropFilter: "blur(10px)",
-    WebkitBackdropFilter: "blur(10px)",
+    backdropFilter: "blur(4px)",
+    WebkitBackdropFilter: "blur(4px)",
     maskImage: mask,
     WebkitMaskImage: mask,
   } as object;
