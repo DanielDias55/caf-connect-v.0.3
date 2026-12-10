@@ -1,6 +1,7 @@
 import { Pressable, Text, View } from "react-native";
 
 import { useThemeColors } from "@/lib/theme";
+import { cn } from "@/lib/utils";
 import { type } from "@/lib/typography";
 
 export type CommunitiesView = "discover" | "mine";
@@ -36,11 +37,9 @@ export function ViewToggle({ view, onChange, joined }: { view: CommunitiesView; 
               {option.label}
             </Text>
             {option.count === undefined ? null : (
-              <View className="min-w-[24px] items-center rounded-full px-[6px] py-[1px]" style={{ backgroundColor: colors.lowCard }}>
-                <Text className={type.badge} style={{ color }}>
-                  {option.count}
-                </Text>
-              </View>
+              <Text testID={`view-${option.id}-count`} className={cn(type.badge, "text-brand-deep")}>
+                {option.count}
+              </Text>
             )}
           </Pressable>
         );
