@@ -5,7 +5,7 @@ import { FlatList, Switch, Text, View } from "react-native";
 import { CardIcon } from "@/components/app/communities/CardIcon";
 import { Pill } from "@/components/app/communities/Pill";
 import { type Community, type CommunityPost, type Member, members } from "@/data/demo";
-import { firstName, type JoinStatus, relativeDay } from "@/lib/communityDetail";
+import { firstName, type JoinStatus, noticesTitle, relativeDay } from "@/lib/communityDetail";
 import { communityMembership, useCommunityMembership } from "@/lib/communityMembership";
 import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
@@ -44,7 +44,7 @@ export function LoopCard({ community }: { community: Community }) {
       <CardIcon name="bell" size={22} />
     </View>
     <View className="flex-1 gap-[2px]">
-      <Text className={cn(type.supportingStrong, "text-ink")}>Stay in the loop</Text>
+      <Text className={cn(type.supportingStrong, "text-ink")}>{noticesTitle}</Text>
       <Text className={type.meta} style={{ color: colors.lowMuted }}>Get notified whenever a new plan is posted.</Text>
     </View>
     <Switch testID="loop-switch" accessibilityLabel="Notify me about new plans" value={on}

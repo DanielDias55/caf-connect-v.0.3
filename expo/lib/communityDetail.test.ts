@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { attendeeStack, planCardWidth, planMatch, planPreview, offersNotices, welcomesFirstTimers, hasMemberOnlyPosts, joinStatus, latestPost, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest } from "./communityDetail";
+import { invitesNotices, attendeeStack, planCardWidth, planMatch, planPreview, offersNotices, welcomesFirstTimers, hasMemberOnlyPosts, joinStatus, latestPost, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest } from "./communityDetail";
 
 const open = { id: "a", memberIds: ["other"] };
 const mine = { id: "b", memberIds: ["me"] };
@@ -77,4 +77,10 @@ test("a plan matches the reader through the first topic they share, or not at al
 test("the profile stack shows four people at most, with a plus only when more are coming", () => {
   expect(attendeeStack(["a", "b", "c", "d"])).toEqual({ shown: ["a", "b", "c", "d"], more: false });
   expect(attendeeStack(["a", "b", "c", "d", "e"])).toEqual({ shown: ["a", "b", "c", "d"], more: true });
+});
+test("saving a community invites notices, unless they are already on or the save is being removed", () => {
+  expect(invitesNotices("a", noParticipation)).toBe(true);
+  expect(invitesNotices("a", { ...noParticipation, notified: ["a"] })).toBe(false);
+  expect(invitesNotices("a", { ...noParticipation, saved: ["a"] })).toBe(false);
+  expect(invitesNotices("a", { ...noParticipation, saved: ["b"], notified: ["b"] })).toBe(true);
 });

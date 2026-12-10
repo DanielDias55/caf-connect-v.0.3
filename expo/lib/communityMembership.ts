@@ -23,6 +23,8 @@ export const communityMembership = {
   get,
   toggleRequest: (community: Joinable & { id: string }, memberId: string) => set(toggleRequest(community, memberId, state)),
   toggleSaved: (id: string) => set({ ...state, saved: toggleId(state.saved, id) }),
+  /** Switches new-plan notices on; does nothing when they already are. */
+  notify: (id: string) => set(state.notified.includes(id) ? state : { ...state, notified: [...state.notified, id] }),
   toggleNotified: (id: string) => set({ ...state, notified: toggleId(state.notified, id) }),
 };
 

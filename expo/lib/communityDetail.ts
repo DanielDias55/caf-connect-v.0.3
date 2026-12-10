@@ -90,3 +90,9 @@ export const welcomesFirstTimers = (atmosphere: readonly string[]): boolean => a
 
 /** New-plan notices are offered to members and to people who saved the community, not to passers-by. */
 export const offersNotices = (status: JoinStatus, saved: boolean): boolean => status === "member" || saved;
+
+/** The silly, stretched name of the new-plan notices, the same on the page card and the pop-up after saving. */
+export const noticesTitle = "Stay in the looooop";
+/** Saving a community invites the person to switch notices on, unless they already are; removing a save never asks. */
+export const invitesNotices = (communityId: string, before: Participation): boolean =>
+  !before.saved.includes(communityId) && !before.notified.includes(communityId);

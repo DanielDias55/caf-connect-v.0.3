@@ -1,8 +1,9 @@
+import { useRouter } from "expo-router";
 import { Pressable, Share, Text, View } from "react-native";
 
 import { useToast } from "@/components/ui/Toast";
 import { type Community, currentMemberId } from "@/data/demo";
-import { joinLabel, joinStatus } from "@/lib/communityDetail";
+import { invitesNotices, joinLabel, joinStatus } from "@/lib/communityDetail";
 import { communityMembership, useCommunityMembership } from "@/lib/communityMembership";
 import { tick } from "@/lib/haptics";
 import { useThemeColors } from "@/lib/theme";
@@ -31,13 +32,19 @@ export function ShareButton({ community, testID }: { community: Community; testI
   </Pressable>;
 }
 
-/** Saves a community for later, or removes it again; `compact` shows the icon alone. */
+/** Saves a community for later, or removes it again; `compact` shows the icon alone. A new save opens the notices pop-up. */
 export function SaveButton({ community, compact = false, testID }: { community: Community; compact?: boolean; testID?: string }) {
   const colors = useThemeColors();
+  const router = useRouter();
   const saved = useCommunityMembership().saved.includes(community.id);
   return <Pressable testID={testID} accessibilityRole="button" accessibilityState={{ selected: saved }}
     accessibilityLabel={saved ? `Saved ${community.name}, tap to remove` : `Save ${community.name}`}
-    onPress={() => { tick(); communityMembership.toggleSaved(community.id); }}
+    onPress={() => {
+      const invite = invitesNotices(community.id, communityMembership.get());
+      tick();
+      communityMembership.toggleSaved(community.id);
+      if (invite) router.push({ pathname: "/community-notices", params: { id: community.id } });
+    }}
     className={cn(shape, compact ? "min-h-[48px] w-[48px] px-0" : "flex-1")}
     style={{ backgroundColor: saved ? colors.lowSelected : colors.lowChip, borderColor: saved ? colors.lowSelectedOutline : colors.lowChip }}>
     <FigmaIcon name="saved" width={18} tone={saved ? "selected" : "ink"} />

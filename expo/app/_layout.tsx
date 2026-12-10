@@ -105,7 +105,7 @@ export default function RootLayout() {
                     }}
                   >
                     {/* Each panel draws itself over the blurred page and slides in on its own, so the screens are see-through and unanimated. */}
-                    {["community-filters", "community-topics"].map((name) => (
+                    {["community-filters", "community-topics", "community-notices"].map((name) => (
                       <Stack.Screen
                         key={name}
                         name={name}
