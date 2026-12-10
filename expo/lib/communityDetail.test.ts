@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { fullyInFrame, VIEW_DWELL_MS, viewCount, viewsLabel, invitesNotices, attendeeStack, planCardWidth, planMatch, planPreview, offersNotices, welcomesFirstTimers, hasMemberOnlyPosts, joinStatus, latestPost, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest } from "./communityDetail";
+import { fullyInFrame, VIEW_DWELL_MS, viewCount, viewsLabel, invitesNotices, attendeeStack, planCardWidth, planMatch, planPreview, offersNotices, hasMemberOnlyPosts, joinStatus, latestPost, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest } from "./communityDetail";
 
 const open = { id: "a", memberIds: ["other"] };
 const mine = { id: "b", memberIds: ["me"] };
@@ -49,10 +49,6 @@ test("post dates read as Today, Yesterday or days ago", () => {
   expect(relativeDay(new Date(2026, 11, 9, 8).toISOString(), now)).toBe("Today");
   expect(relativeDay(new Date(2026, 11, 8, 23).toISOString(), now)).toBe("Yesterday");
   expect(relativeDay(new Date(2026, 11, 5, 12).toISOString(), now)).toBe("4 days ago");
-});
-test("the first-timer line follows the organiser's own attribute", () => {
-  expect(welcomesFirstTimers(["Small groups", "First-timer friendly"])).toBe(true);
-  expect(welcomesFirstTimers(["Beginner-friendly"])).toBe(false);
 });
 test("new-plan notices are offered only to members and people who saved the community", () => {
   expect(offersNotices("none", false)).toBe(false);

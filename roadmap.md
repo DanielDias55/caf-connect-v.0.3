@@ -24,3 +24,5 @@
 - Completed: the notices card reads "Stay in the looooop", and saving a community opens a pop-up in big letters with a slide button that switches new-plan notices on. Checked in Quick view (light and dark), not on phone simulators. The card on the community page keeps its compact sideways layout.
 
 - Completed: every community, plan and activity post has its own picture (23 new generated photos), and activity posts show a view count that goes up once the whole post has stayed in frame for half a second. Checked in Quick view (light and dark), not on phone simulators. Views are counted on the device only for now; nothing is stored or shared between people.
+
+- Later (user's idea, not to build until asked): reuse the removed "First time?" message as an inspirational message for people new to the app, in between other parts of the Discover/Explore page.
