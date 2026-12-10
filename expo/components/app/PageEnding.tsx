@@ -45,8 +45,8 @@ export function PageEnding({ icon, ending, onButton, onAltLink, testID = "page-e
           {ending.ask ? <Text className={cn(type.meta, "pb-3 text-center")} style={{ color: colors.lowMuted }}>{ending.ask}</Text> : null}
           <Pressable testID={`${testID}-button`} accessibilityRole="button" accessibilityLabel={ending.button}
             onPress={() => { tick(); onButton?.(); }}
-            className="min-h-[48px] w-full max-w-[300px] flex-row items-center justify-center rounded-[14px] border-[1px] border-ink bg-ink px-6 active:opacity-80">
-            <Text className={cn(type.action, "text-low-card")}>{ending.button}</Text>
+            className="min-h-[48px] w-full max-w-[300px] flex-row items-center justify-center rounded-[14px] border-[1px] border-low-outline bg-low-card px-6 active:opacity-80">
+            <Text className={cn(type.supportingStrong, "text-ink")}>{ending.button}</Text>
           </Pressable>
           {ending.altLink ? (
             // The whole row is the target, not the underlined words alone.
