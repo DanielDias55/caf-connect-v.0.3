@@ -4,7 +4,7 @@ import { FlatList, Switch, Text, View } from "react-native";
 
 import { CardIcon } from "@/components/app/communities/CardIcon";
 import { Pill } from "@/components/app/communities/Pill";
-import { type Community, type CommunityPost, type Member, members, type Plan } from "@/data/demo";
+import { type Community, type CommunityPost, type Member, members } from "@/data/demo";
 import { firstName, type JoinStatus, relativeDay } from "@/lib/communityDetail";
 import { communityMembership, useCommunityMembership } from "@/lib/communityMembership";
 import { useThemeColors } from "@/lib/theme";
@@ -32,43 +32,6 @@ export function Quiet({ text, testID }: { text: string; testID?: string }) {
   const colors = useThemeColors();
   return <Surface testID={testID} className="px-4 py-5">
     <Text className={cn(type.supporting, "text-center")} style={{ color: colors.lowMuted }}>{text}</Text>
-  </Surface>;
-}
-
-/** One plan in the sideways row: what, when, who is coming, its photo and its labels. Not tappable until plan pages exist. */
-export function PlanCard({ plan, past }: { plan: Plan; past: boolean }) {
-  const colors = useThemeColors();
-  const start = new Date(plan.startsAt);
-  const date = start.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
-  const time = start.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-  const going = plan.attendeeIds.length;
-  const shown = plan.attendeeIds.slice(0, 3).flatMap((id) => person(id) ?? []);
-  return <Surface testID={`plan-${plan.id}`} className="w-[280px] overflow-hidden">
-    <View className="flex-row gap-3 p-3">
-      <View className="flex-1 gap-[2px]">
-        <Text numberOfLines={2} className={cn(type.supportingStrong, "text-ink")}>{plan.title}</Text>
-        <Text className={type.meta} style={{ color: colors.lowMuted }}>{date} · {time}</Text>
-      </View>
-      <View className="items-end gap-1">
-        <Text className={type.badge} style={{ color: colors.lowMuted }}>{going} {past ? "attended" : "attending"}</Text>
-        <View className="flex-row items-center">
-          {shown.map((m, i) => <View key={m.id} className={i === 0 ? "" : "-ml-2"}><Avatar name={m.name} photo={m.photo} size={24} /></View>)}
-          {going > shown.length ? <Text className={cn(type.badge, "ml-1")} style={{ color: colors.lowMuted }}>+{going - shown.length}</Text> : null}
-        </View>
-      </View>
-    </View>
-    <View className="bg-low-media" style={{ aspectRatio: 16 / 10 }}>
-      {plan.photo === undefined
-        ? <View className="flex-1 items-center justify-center"><CardIcon name="calendar" size={32} tone="muted" /></View>
-        : <Image source={plan.photo} style={{ width: "100%", height: "100%" }} contentFit="cover" accessibilityLabel={`Photo for ${plan.title}`} />}
-    </View>
-    <View className="flex-row flex-wrap gap-2 p-3">
-      {plan.recurring ? <View className="min-h-[28px] flex-row items-center gap-1 rounded-[10px] px-3" style={{ backgroundColor: colors.lowChip }}>
-        <CardIcon name="repeat" size={14} tone="muted" />
-        <Text className={type.badge} style={{ color: colors.lowBody }}>Recurring</Text>
-      </View> : null}
-      {plan.interests.map((interest) => <Pill key={interest} label={interest} />)}
-    </View>
   </Surface>;
 }
 

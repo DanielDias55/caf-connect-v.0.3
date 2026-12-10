@@ -1,7 +1,7 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
-import { FlatList, Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -12,11 +12,12 @@ import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
 import { Fact } from "@/components/app/communities/Fact";
 import { Pill } from "@/components/app/communities/Pill";
 import { Avatar } from "@/components/app/community-detail/Avatar";
-import { ActivityPost, Heading, LoopCard, MembersCard, PlanCard, Quiet } from "@/components/app/community-detail/Sections";
+import { PlanCard } from "@/components/app/community-detail/PlanCard";
+import { ActivityPost, Heading, LoopCard, MembersCard, Quiet } from "@/components/app/community-detail/Sections";
 import { useToast } from "@/components/ui/Toast";
 import { communities, currentMemberId, members, plans, posts } from "@/data/demo";
 import { cardBadges, locationLabel } from "@/lib/communityCards";
-import { firstName, hasMemberOnlyPosts, joinStatus, latestPost, offersNotices, splitPlans, welcomesFirstTimers } from "@/lib/communityDetail";
+import { firstName, hasMemberOnlyPosts, joinStatus, latestPost, offersNotices, planCardWidth, planPreview, splitPlans, welcomesFirstTimers } from "@/lib/communityDetail";
 import { useCommunityMembership } from "@/lib/communityMembership";
 import { readable } from "@/lib/layout";
 import { useStatusBarTone } from "@/lib/statusBarTone";
@@ -50,6 +51,7 @@ export default function CommunityDetailScreen() {
   // Whether the photo has scrolled up behind Back, so Back needs a surface of its own.
   const [photoEnd, setPhotoEnd] = useState(Number.POSITIVE_INFINITY);
   const [pastPhoto, setPastPhoto] = useState(false);
+  const [plansWidth, setPlansWidth] = useState(0);
   const community = communities.find((c) => c.id === id);
   const back = () => (router.canGoBack() ? router.back() : router.replace("/communities"));
 
@@ -80,7 +82,8 @@ export default function CommunityDetailScreen() {
   const badges = cardBadges(community.badges, community.atmosphere, member);
   const organiser = members.find((m) => m.id === community.organiserId);
   const { upcoming, past } = splitPlans(plans, community.id, Date.now());
-  const shownPlans = period === "upcoming" ? upcoming : past;
+  const { shown: shownPlans, more: morePlans } = planPreview(period === "upcoming" ? upcoming : past);
+  const planWidth = planCardWidth(shownPlans.length, plansWidth - MARGIN * 2);
   const post = latestPost(posts, community.id, member);
   // Members have nothing left to request, so the bar is for people who can still join.
   const bar = !member && passed;
@@ -138,7 +141,7 @@ export default function CommunityDetailScreen() {
       </View>
 
       <View style={{ paddingHorizontal: MARGIN }} className="mt-8">
-        <Heading title="Plans" link="View all" />
+        <Heading title="Plans" link={morePlans > 0 ? `View all (${shownPlans.length + morePlans})` : undefined} />
         <View accessibilityRole="tablist" className="mt-2 flex-row gap-2">
           {(["upcoming", "past"] as const).map((option) => {
             const selected = option === period;
@@ -152,8 +155,13 @@ export default function CommunityDetailScreen() {
       </View>
       {shownPlans.length === 0
         ? <View style={{ paddingHorizontal: MARGIN }} className="mt-3"><Quiet testID="plans-empty" text={period === "upcoming" ? "No upcoming plans yet. New ones will appear here." : "No past plans yet."} /></View>
-        : <FlatList horizontal className="mt-3" data={shownPlans} keyExtractor={(plan) => plan.id} showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ paddingHorizontal: MARGIN, gap: 12 }} renderItem={({ item }) => <PlanCard plan={item} past={period === "past"} />} />}
+        : <View className="mt-3" onLayout={({ nativeEvent }) => setPlansWidth(nativeEvent.layout.width)}>
+          {/* Cards wait for the measured width; side by side they stretch to the tallest. */}
+          {plansWidth === 0 ? null : <ScrollView horizontal testID="plans-row" showsHorizontalScrollIndicator={false} scrollEnabled={shownPlans.length > 1}
+            snapToInterval={planWidth + 12} decelerationRate="fast" contentContainerStyle={{ paddingHorizontal: MARGIN, gap: 12 }}>
+            {shownPlans.map((plan) => <PlanCard key={plan.id} plan={plan} past={period === "past"} width={planWidth} />)}
+          </ScrollView>}
+        </View>}
 
       <View style={{ paddingHorizontal: MARGIN }}>
         {offersNotices(status, participation.saved.includes(community.id)) ? <View className="mt-4"><LoopCard community={community} /></View> : null}

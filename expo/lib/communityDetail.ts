@@ -45,6 +45,18 @@ export function splitPlans<T extends DetailPlan>(plans: readonly T[], communityI
   };
 }
 
+/** A community page lists at most this many plans; the rest are behind "View all". */
+export const PLAN_PREVIEW = 3;
+export function planPreview<T>(plans: readonly T[]): { shown: T[]; more: number } {
+  return { shown: plans.slice(0, PLAN_PREVIEW), more: Math.max(0, plans.length - PLAN_PREVIEW) };
+}
+/** A lone plan fills the space between the page margins; several leave a strip of the next one showing. */
+export const planCardWidth = (count: number, available: number): number =>
+  count <= 1 ? available : Math.round(available * 0.86);
+/** Why a plan suits the reader: the first of the plan's topics that is also one of theirs. */
+export const planMatch = (planInterests: readonly string[], mine: readonly string[]): string | undefined =>
+  planInterests.find((interest) => mine.includes(interest));
+
 export interface DetailPost { communityId: string; postedAt: string; public: boolean }
 /** The newest post the person may see: people who are not members see public announcements only. */
 export function latestPost<T extends DetailPost>(posts: readonly T[], communityId: string, member: boolean): T | undefined {

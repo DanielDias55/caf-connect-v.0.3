@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { offersNotices, welcomesFirstTimers, hasMemberOnlyPosts, joinStatus, latestPost, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest } from "./communityDetail";
+import { planCardWidth, planMatch, planPreview, offersNotices, welcomesFirstTimers, hasMemberOnlyPosts, joinStatus, latestPost, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest } from "./communityDetail";
 
 const open = { id: "a", memberIds: ["other"] };
 const mine = { id: "b", memberIds: ["me"] };
@@ -59,4 +59,18 @@ test("new-plan notices are offered only to members and people who saved the comm
   expect(offersNotices("requested", false)).toBe(false);
   expect(offersNotices("none", true)).toBe(true);
   expect(offersNotices("member", false)).toBe(true);
+});
+test("a community page lists three plans at most, and counts the rest for View all", () => {
+  expect(planPreview(["a", "b"])).toEqual({ shown: ["a", "b"], more: 0 });
+  expect(planPreview(["a", "b", "c"])).toEqual({ shown: ["a", "b", "c"], more: 0 });
+  expect(planPreview(["a", "b", "c", "d", "e"])).toEqual({ shown: ["a", "b", "c"], more: 2 });
+});
+test("a lone plan fills the width between the margins; several leave the next one peeking", () => {
+  expect(planCardWidth(1, 354)).toBe(354);
+  expect(planCardWidth(2, 354)).toBeLessThan(354);
+  expect(planCardWidth(3, 354)).toBe(planCardWidth(2, 354));
+});
+test("a plan matches the reader through the first topic they share, or not at all", () => {
+  expect(planMatch(["Hiking", "Photography"], ["Coffee", "Photography", "Hiking"])).toBe("Hiking");
+  expect(planMatch(["Cooking"], ["Coffee"])).toBeUndefined();
 });
