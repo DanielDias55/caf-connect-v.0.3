@@ -1,5 +1,5 @@
-import { expect, test } from "bun:test";
-import { invitesNotices, attendeeStack, planCardWidth, planMatch, planPreview, offersNotices, welcomesFirstTimers, hasMemberOnlyPosts, joinStatus, latestPost, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest } from "./communityDetail";
+import { describe, expect, test } from "bun:test";
+import { fullyInFrame, VIEW_DWELL_MS, viewCount, viewsLabel, invitesNotices, attendeeStack, planCardWidth, planMatch, planPreview, offersNotices, welcomesFirstTimers, hasMemberOnlyPosts, joinStatus, latestPost, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest } from "./communityDetail";
 
 const open = { id: "a", memberIds: ["other"] };
 const mine = { id: "b", memberIds: ["me"] };
@@ -83,4 +83,33 @@ test("saving a community invites notices, unless they are already on or the save
   expect(invitesNotices("a", { ...noParticipation, notified: ["a"] })).toBe(false);
   expect(invitesNotices("a", { ...noParticipation, saved: ["a"] })).toBe(false);
   expect(invitesNotices("a", { ...noParticipation, saved: ["b"], notified: ["b"] })).toBe(true);
+});
+
+describe("post views", () => {
+  const frame = { top: 100, bottom: 800 };
+  test("a view needs the whole post in frame, not a part of it", () => {
+    expect(fullyInFrame({ top: 100, bottom: 500 }, frame)).toBe(true);
+    expect(fullyInFrame({ top: 60, bottom: 460 }, frame)).toBe(false);
+    expect(fullyInFrame({ top: 500, bottom: 900 }, frame)).toBe(false);
+    expect(fullyInFrame({ top: 900, bottom: 1300 }, frame)).toBe(false);
+  });
+  test("a post taller than the frame counts once it fills the frame", () => {
+    expect(fullyInFrame({ top: 50, bottom: 850 }, frame)).toBe(true);
+    expect(fullyInFrame({ top: 150, bottom: 950 }, frame)).toBe(false);
+  });
+  test("a post that has not been laid out is not in frame", () => {
+    expect(fullyInFrame({ top: 0, bottom: 0 }, frame)).toBe(false);
+  });
+  test("the post must stay in frame for half a second", () => {
+    expect(VIEW_DWELL_MS).toBe(500);
+  });
+  test("a person adds one view however often they see the post", () => {
+    expect(viewCount(128, false)).toBe(128);
+    expect(viewCount(128, true)).toBe(129);
+  });
+  test("the count reads as views", () => {
+    expect(viewsLabel(1)).toBe("1 view");
+    expect(viewsLabel(0)).toBe("0 views");
+    expect(viewsLabel(1280)).toBe("1,280 views");
+  });
 });

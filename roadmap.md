@@ -15,10 +15,12 @@
 
 - Completed: larger type scale on the Communities page through shared text styles (title 26, headings 20, card titles 18, body 16), with the subtitle moved under the title row. Checked in Quick view at 390 and 360 wide (light and dark); not on phone simulators, not with enlarged system text, and the two filter panels still use their earlier sizes.
 
-- Completed: Community detail page (opened from the cards): photos, facts, request to join, Save, Share, plans (upcoming/past), new-plan switch, members, latest activity, and a Join/Save bar while scrolling. Checked in Quick view (light, dark, 360 and 390 wide); not on phone simulators. Open: Leave community, plan pages, the View all pages. Proposals 4 and 6 (first-timer line; notice switch only after saving or joining) are built. Plan and post photos reuse the community photos.
+- Completed: Community detail page (opened from the cards): photos, facts, request to join, Save, Share, plans (upcoming/past), new-plan switch, members, latest activity, and a Join/Save bar while scrolling. Checked in Quick view (light, dark, 360 and 390 wide); not on phone simulators. Open: Leave community, plan pages, the View all pages. Proposals 4 and 6 (first-timer line; notice switch only after saving or joining) are built.
 
 - Completed: on the community page Back stays at the top while scrolling and Report stays on the photo; a status bar (time, signal, Wi-Fi, battery) is drawn on every screen in Quick view. Checked in Quick view (light and dark); not on phone simulators, where the phone shows its own status bar.
 
 - Completed: new plan card from the Figma frame on community pages (three plans at most, a single plan fills the width, "View all" only when there are more). Checked in Quick view (light and dark), not on phone simulators. The "+" after the profile stack shows when more than four people are coming. Open: the View all page; whether a plan's venue should be hidden from people who are not members yet.
 
 - Completed: the notices card reads "Stay in the looooop", and saving a community opens a pop-up in big letters with a slide button that switches new-plan notices on. Checked in Quick view (light and dark), not on phone simulators. The card on the community page keeps its compact sideways layout.
+
+- Completed: every community, plan and activity post has its own picture (23 new generated photos), and activity posts show a view count that goes up once the whole post has stayed in frame for half a second. Checked in Quick view (light and dark), not on phone simulators. Views are counted on the device only for now; nothing is stored or shared between people.

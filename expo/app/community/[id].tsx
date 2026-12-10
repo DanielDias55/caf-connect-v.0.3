@@ -1,7 +1,7 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -15,6 +15,7 @@ import { Avatar } from "@/components/app/community-detail/Avatar";
 import { PlanCard } from "@/components/app/community-detail/PlanCard";
 import { ActivityPost, Heading, LoopCard, MembersCard, Quiet } from "@/components/app/community-detail/Sections";
 import { useToast } from "@/components/ui/Toast";
+import { usePostView } from "@/lib/activityViews";
 import { communities, currentMemberId, members, plans, posts } from "@/data/demo";
 import { cardBadges, locationLabel } from "@/lib/communityCards";
 import { firstName, hasMemberOnlyPosts, joinStatus, latestPost, offersNotices, planCardWidth, planPreview, splitPlans, welcomesFirstTimers } from "@/lib/communityDetail";
@@ -28,6 +29,8 @@ import { cn } from "@/lib/utils";
 const MARGIN = 18;
 // Height of the row that holds Back, below the status bar.
 const BAR = 60;
+// Height of the Join and Save bar at the bottom, above the bottom inset.
+const JOIN_BAR = 76;
 
 /** A round control over the photo; fixed paper and charcoal, because the photo stays bright in dark appearance. */
 function RoundButton({ icon, label, onPress, testID }: { icon: CardIconName; label: string; onPress: () => void; testID: string }) {
@@ -53,6 +56,14 @@ export default function CommunityDetailScreen() {
   const [pastPhoto, setPastPhoto] = useState(false);
   const [plansWidth, setPlansWidth] = useState(0);
   const community = communities.find((c) => c.id === id);
+  const status = community ? joinStatus(community, currentMemberId, participation) : "none";
+  const member = status === "member";
+  const post = community ? latestPost(posts, community.id, member) : undefined;
+  // Members have nothing left to request, so the bar is for people who can still join.
+  const bar = !member && passed;
+  // A post is viewed once all of it has stayed between the bar holding Back and the Join bar (or the screen's end).
+  const { height: screenHeight } = useWindowDimensions();
+  const postView = usePostView(post?.id, { top: insets.top + BAR, bottom: screenHeight - (bar ? JOIN_BAR + insets.bottom : 0) });
   const back = () => (router.canGoBack() ? router.back() : router.replace("/communities"));
 
   // Light status text while the photo is under it; the usual tone once the page surface takes over.
@@ -76,25 +87,21 @@ export default function CommunityDetailScreen() {
     </View>;
   }
 
-  const status = joinStatus(community, currentMemberId, participation);
-  const member = status === "member";
   const location = locationLabel(community.neighbourhood, member);
   const badges = cardBadges(community.badges, community.atmosphere, member);
   const organiser = members.find((m) => m.id === community.organiserId);
   const { upcoming, past } = splitPlans(plans, community.id, Date.now());
   const { shown: shownPlans, more: morePlans } = planPreview(period === "upcoming" ? upcoming : past);
   const planWidth = planCardWidth(shownPlans.length, plansWidth - MARGIN * 2);
-  const post = latestPost(posts, community.id, member);
-  // Members have nothing left to request, so the bar is for people who can still join.
-  const bar = !member && passed;
 
   return <View className="flex-1 bg-low-background">
     <ScrollView contentInsetAdjustmentBehavior="never" showsVerticalScrollIndicator={false} scrollEventThrottle={16}
       onScroll={({ nativeEvent }) => {
         setPassed(nativeEvent.contentOffset.y > introEnd - insets.top - BAR);
         setPastPhoto(nativeEvent.contentOffset.y > photoEnd - insets.top - BAR);
+        postView.check();
       }}
-      contentContainerStyle={{ ...readable, paddingBottom: insets.bottom + 24 + (member ? 0 : 76) }}>
+      contentContainerStyle={{ ...readable, paddingBottom: insets.bottom + 24 + (member ? 0 : JOIN_BAR) }}>
       <View className="bg-low-media" style={{ aspectRatio: 1 }} onLayout={({ nativeEvent }) => setPhotoEnd(nativeEvent.layout.height)}>
         <CardMedia community={community} />
         {/* A fade so the status bar and the two round buttons stay clear on a bright photo. */}
@@ -171,7 +178,7 @@ export default function CommunityDetailScreen() {
 
         <View className="mt-8"><Heading title="Activity" link="View all" /></View>
         <View className="mt-3">
-          {post ? <ActivityPost post={post} /> : <Quiet testID="activity-empty"
+          {post ? <View ref={postView.ref} collapsable={false} onLayout={postView.check}><ActivityPost post={post} /></View> : <Quiet testID="activity-empty"
             text={hasMemberOnlyPosts(posts, community.id, member) ? "Posts here are shared with members only." : "No activity yet. Announcements will appear here."} />}
         </View>
       </View>

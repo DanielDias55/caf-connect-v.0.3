@@ -89,6 +89,8 @@ export interface CommunityPost {
   text: string;
   tag?: string;
   photo?: number;
+  /** How many people had viewed the post before this visit; everyone can see the number. */
+  views: number;
   /** ISO date-time. */
   postedAt: string;
 }
@@ -136,7 +138,7 @@ export const communities: Community[] = [
     lowSensory: false,
     photo: require("@/assets/communities/photos/erasmus-aarhus.jpg"),
     extraPhotos: [require("@/assets/communities/photos/c1-extra.jpg")],
-    videoThumbnail: require("@/assets/communities/photos/c1-extra.jpg"),
+    videoThumbnail: require("@/assets/communities/photos/video/c1.jpg"),
   },
   {
     id: "c2",
@@ -165,7 +167,7 @@ export const communities: Community[] = [
     lowSensory: true,
     photo: require("@/assets/communities/photos/tandem-tuesdays.jpg"),
     extraPhotos: [require("@/assets/communities/photos/c2-extra.jpg")],
-    videoThumbnail: require("@/assets/communities/photos/c2-extra.jpg"),
+    videoThumbnail: require("@/assets/communities/photos/video/c2.jpg"),
   },
   {
     id: "c3",
@@ -194,7 +196,7 @@ export const communities: Community[] = [
     lowSensory: true,
     photo: require("@/assets/communities/photos/student-hiking-club.jpg"),
     extraPhotos: [require("@/assets/communities/photos/c3-extra.jpg")],
-    videoThumbnail: require("@/assets/communities/photos/c3-extra.jpg"),
+    videoThumbnail: require("@/assets/communities/photos/video/c3.jpg"),
   },
   {
     id: "c4",
@@ -223,7 +225,7 @@ export const communities: Community[] = [
     lowSensory: false,
     photo: require("@/assets/communities/photos/dice-kanelsnegle.jpg"),
     extraPhotos: [require("@/assets/communities/photos/c4-extra.jpg")],
-    videoThumbnail: require("@/assets/communities/photos/c4-extra.jpg"),
+    videoThumbnail: require("@/assets/communities/photos/video/c4.jpg"),
   },
   {
     id: "c5",
@@ -252,7 +254,7 @@ export const communities: Community[] = [
     lowSensory: true,
     photo: require("@/assets/communities/photos/risskov-morning-dip.jpg"),
     extraPhotos: [require("@/assets/communities/photos/c5-extra.jpg")],
-    videoThumbnail: require("@/assets/communities/photos/c5-extra.jpg"),
+    videoThumbnail: require("@/assets/communities/photos/video/c5.jpg"),
   },
   {
     id: "c6",
@@ -281,7 +283,7 @@ export const communities: Community[] = [
     lowSensory: false,
     photo: require("@/assets/communities/photos/indie-movie-club.jpg"),
     extraPhotos: [require("@/assets/communities/photos/c6-extra.jpg")],
-    videoThumbnail: require("@/assets/communities/photos/c6-extra.jpg"),
+    videoThumbnail: require("@/assets/communities/photos/video/c6.jpg"),
   },
   {
     id: "c7",
@@ -310,7 +312,7 @@ export const communities: Community[] = [
     lowSensory: false,
     photo: require("@/assets/communities/photos/videogames-night.jpg"),
     extraPhotos: [require("@/assets/communities/photos/c7-extra.jpg")],
-    videoThumbnail: require("@/assets/communities/photos/c7-extra.jpg"),
+    videoThumbnail: require("@/assets/communities/photos/video/c7.jpg"),
   },
   {
     id: "c8",
@@ -339,7 +341,7 @@ export const communities: Community[] = [
     lowSensory: false,
     photo: require("@/assets/communities/photos/repair-cafe-trojborg.jpg"),
     extraPhotos: [require("@/assets/communities/photos/c8-extra.jpg")],
-    videoThumbnail: require("@/assets/communities/photos/c8-extra.jpg"),
+    videoThumbnail: require("@/assets/communities/photos/video/c8.jpg"),
   },
   {
     id: "c9",
@@ -368,7 +370,7 @@ export const communities: Community[] = [
     lowSensory: true,
     photo: require("@/assets/communities/photos/quiet-pages-book-club.jpg"),
     extraPhotos: [require("@/assets/communities/photos/c9-extra.jpg")],
-    videoThumbnail: require("@/assets/communities/photos/c9-extra.jpg"),
+    videoThumbnail: require("@/assets/communities/photos/video/c9.jpg"),
   },
 ];
 
@@ -392,7 +394,7 @@ function inDays(days: number, hour: number, minute = 0): string {
 export const plans: Plan[] = [
   {
     id: "p7",
-    photo: require("@/assets/communities/photos/c6-extra.jpg"),
+    photo: require("@/assets/communities/photos/plans/p7.jpg"),
     title: "Indie film & café chat",
     about: "A relaxed screening followed by coffee and a conversation about the film.",
     startsAt: inDays(4, 18, 30),
@@ -406,7 +408,7 @@ export const plans: Plan[] = [
   },
   {
     id: "p1",
-    photo: require("@/assets/communities/photos/c2-extra.jpg"),
+    photo: require("@/assets/communities/photos/plans/p1.jpg"),
     recurring: true,
     title: "Coffee and Danish basics",
     about: "An hour of everyday phrases with two locals. Bring a question you could not ask this week.",
@@ -433,7 +435,7 @@ export const plans: Plan[] = [
   },
   {
     id: "p3",
-    photo: require("@/assets/communities/photos/c4-extra.jpg"),
+    photo: require("@/assets/communities/photos/plans/p3.jpg"),
     recurring: true,
     title: "Catan night for beginners",
     about: "Three tables, one teacher each. Cinnamon rolls from the bakery next door.",
@@ -448,7 +450,7 @@ export const plans: Plan[] = [
   },
   {
     id: "p4",
-    photo: require("@/assets/communities/photos/c3-extra.jpg"),
+    photo: require("@/assets/communities/photos/plans/p4.jpg"),
     recurring: true,
     title: "Forest walk to Moesgaard, 9 km",
     about: "Along the coast through Marselisborg forest. Easy pace, bring water and a rain jacket.",
@@ -475,7 +477,7 @@ export const plans: Plan[] = [
   },
   {
     id: "p6",
-    photo: require("@/assets/communities/photos/c1-extra.jpg"),
+    photo: require("@/assets/communities/photos/plans/p6.jpg"),
     title: "Cook a dish from home",
     about: "Everyone brings one dish and its story. Shared kitchen, shared table.",
     startsAt: inDays(8, 19, 0),
@@ -489,7 +491,7 @@ export const plans: Plan[] = [
   },
   {
     id: "p8",
-    photo: require("@/assets/communities/photos/student-hiking-club.jpg"),
+    photo: require("@/assets/communities/photos/plans/p8.jpg"),
     title: "Mols Bjerge day hike",
     about: "A full day on the Mols Bjerge trail. We share cars from the city and bring our own lunch.",
     startsAt: inDays(12, 8, 0),
@@ -503,7 +505,7 @@ export const plans: Plan[] = [
   },
   {
     id: "p11",
-    photo: require("@/assets/communities/photos/student-hiking-club.jpg"),
+    photo: require("@/assets/communities/photos/plans/p11.jpg"),
     title: "Evening loop around Brabrand Lake",
     about: "A flat 10 km around the lake after lectures. We finish with hot chocolate at the rowing club.",
     startsAt: inDays(15, 17, 0),
@@ -517,7 +519,7 @@ export const plans: Plan[] = [
   },
   {
     id: "p12",
-    photo: require("@/assets/communities/photos/c3-extra.jpg"),
+    photo: require("@/assets/communities/photos/plans/p12.jpg"),
     title: "Photo walk in Riis Skov",
     about: "A slow walk through the beech forest down to the bay, stopping wherever the light is good.",
     startsAt: inDays(19, 10, 0),
@@ -531,7 +533,7 @@ export const plans: Plan[] = [
   },
   {
     id: "p9",
-    photo: require("@/assets/communities/photos/c3-extra.jpg"),
+    photo: require("@/assets/communities/photos/plans/p9.jpg"),
     title: "Sunrise walk at Ballehage",
     about: "An early loop along the beach before lectures.",
     startsAt: inDays(-9, 6, 30),
@@ -546,7 +548,7 @@ export const plans: Plan[] = [
   },
   {
     id: "p10",
-    photo: require("@/assets/communities/photos/erasmus-aarhus.jpg"),
+    photo: require("@/assets/communities/photos/plans/p10.jpg"),
     title: "Welcome dinner",
     about: "A long table for everyone who arrived this month.",
     startsAt: inDays(-6, 18, 0),
@@ -570,7 +572,8 @@ export const posts: CommunityPost[] = [
     public: true,
     text: "Today was something else! I’m so proud of you all.",
     tag: "#summitday",
-    photo: require("@/assets/communities/photos/c3-extra.jpg"),
+    photo: require("@/assets/communities/photos/posts/po1.jpg"),
+    views: 128,
     postedAt: inDays(-1, 19),
   },
   {
@@ -581,7 +584,8 @@ export const posts: CommunityPost[] = [
     public: true,
     text: "Welcome week starts Monday. Come and say hi at the info desk in Stakladen.",
     tag: "#welcomeweek",
-    photo: require("@/assets/communities/photos/c1-extra.jpg"),
+    photo: require("@/assets/communities/photos/posts/po2.jpg"),
+    views: 342,
     postedAt: inDays(-2, 12),
   },
   {
@@ -592,7 +596,8 @@ export const posts: CommunityPost[] = [
     public: true,
     text: "From next week we meet at La Cabra on Graven. Same time, better coffee.",
     tag: "#newplace",
-    photo: require("@/assets/communities/photos/c2-extra.jpg"),
+    photo: require("@/assets/communities/photos/posts/po3.jpg"),
+    views: 57,
     postedAt: inDays(-3, 9),
   },
   {
@@ -602,6 +607,7 @@ export const posts: CommunityPost[] = [
     kind: "memberPost",
     public: false,
     text: "Does anyone want to practise Japanese before Tuesday?",
+    views: 23,
     postedAt: inDays(-1, 16),
   },
   {
@@ -612,7 +618,8 @@ export const posts: CommunityPost[] = [
     public: true,
     text: "The Catan tables filled up fast, so we’ve added a fourth for Thursday.",
     tag: "#gamenight",
-    photo: require("@/assets/communities/photos/c4-extra.jpg"),
+    photo: require("@/assets/communities/photos/posts/po5.jpg"),
+    views: 41,
     postedAt: inDays(-1, 10),
   },
   {
@@ -622,6 +629,7 @@ export const posts: CommunityPost[] = [
     kind: "memberPost",
     public: false,
     text: "Vote for next month’s film in the chat.",
+    views: 18,
     postedAt: inDays(-2, 20),
   },
 ];

@@ -2,7 +2,7 @@ import Svg, { Circle, Path } from "react-native-svg";
 import { useThemeColors } from "@/lib/theme";
 
 export type CardIconName =
-  | "members" | "calendar" | "play" | "share" | "back" | "flag" | "bell" | "plus" | "check" | "repeat" | "person" | "info" | "more";
+  | "members" | "calendar" | "play" | "share" | "back" | "flag" | "bell" | "plus" | "check" | "repeat" | "person" | "info" | "more" | "eye";
 
 /** Small line icons, matching the rounded outlines of the card's topic marks. `tone` follows the text the icon sits beside. */
 export function CardIcon({ name, onPhoto = false, size = 18, tone = "ink" }: { name: CardIconName; onPhoto?: boolean; size?: number; tone?: "ink" | "muted" | "selected" | "inverse" }) {
@@ -20,6 +20,7 @@ export function CardIcon({ name, onPhoto = false, size = 18, tone = "ink" }: { n
     {name === "check" ? <Path d="m5 12.5 4.5 4.5L19 7" /> : null}
     {name === "repeat" ? <Path d="M4 11V9a3 3 0 0 1 3-3h12m-3-3 3 3-3 3m4 4v2a3 3 0 0 1-3 3H5m3 3-3-3 3-3" /> : null}
     {name === "person" ? <><Circle cx={12} cy={8} r={3.5} /><Path d="M5 20v-1a7 7 0 0 1 14 0v1" /></> : null}
+    {name === "eye" ? <><Path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" /><Circle cx={12} cy={12} r={3} /></> : null}
     {name === "info" ? <><Circle cx={12} cy={12} r={9} /><Path d="M12 11v5m0-8.2v.2" /></> : null}
     {name === "more" ? <><Circle cx={12} cy={5} r={0.9} /><Circle cx={12} cy={12} r={0.9} /><Circle cx={12} cy={19} r={0.9} /></> : null}
   </Svg>;

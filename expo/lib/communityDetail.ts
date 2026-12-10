@@ -96,3 +96,18 @@ export const noticesTitle = "Stay in the looooop";
 /** Saving a community invites the person to switch notices on, unless they already are; removing a save never asks. */
 export const invitesNotices = (communityId: string, before: Participation): boolean =>
   !before.saved.includes(communityId) && !before.notified.includes(communityId);
+
+/** A view of a post counts once the whole post has stayed in frame this long, so scrolling past does not count. */
+export const VIEW_DWELL_MS = 500;
+/** A vertical stretch of the screen, from its top edge to its bottom edge. */
+export interface Span { top: number; bottom: number }
+/** Whether the whole post is in frame. A post taller than the frame can never fit, so it counts once it fills the frame. */
+export function fullyInFrame(post: Span, frame: Span): boolean {
+  const height = post.bottom - post.top;
+  if (height <= 0) return false;
+  if (height > frame.bottom - frame.top) return post.top <= frame.top && post.bottom >= frame.bottom;
+  return post.top >= frame.top && post.bottom <= frame.bottom;
+}
+/** Views are the only number a post shows, and everyone sees it: earlier views plus this person's own, counted once. */
+export const viewCount = (before: number, seen: boolean): number => before + (seen ? 1 : 0);
+export const viewsLabel = (views: number): string => (views === 1 ? "1 view" : `${views.toLocaleString("en-GB")} views`);

@@ -45,7 +45,7 @@ export function CommunityCard({ community, reason }: { community: Community; rea
         </View>
         {next ? <View testID={`upcoming-${community.id}`} className="mt-3 flex-row items-center gap-3 rounded-[12px] border-[1px] p-3" style={{ borderColor: colors.lowOutline }}>
           <View className="h-[56px] w-[56px] overflow-hidden rounded-[10px] bg-low-media">
-            {community.photo !== undefined ? <Image source={community.extraPhotos?.[0] ?? community.photo} style={{ width: "100%", height: "100%" }} contentFit="cover" accessibilityLabel={`Activity image for ${next.title}`} /> : <View className="flex-1 items-center justify-center"><CardIcon name="calendar" size={24} /></View>}
+            {(next.photo ?? community.photo) !== undefined ? <Image source={next.photo ?? community.photo} style={{ width: "100%", height: "100%" }} contentFit="cover" accessibilityLabel={`Activity image for ${next.title}`} /> : <View className="flex-1 items-center justify-center"><CardIcon name="calendar" size={24} /></View>}
           </View>
           <View className="flex-1 gap-[2px]">
             <Text className={type.badge} style={{ color: colors.lowMuted }}>Upcoming Plan</Text>

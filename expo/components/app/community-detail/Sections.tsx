@@ -5,7 +5,8 @@ import { FlatList, Switch, Text, View } from "react-native";
 import { CardIcon } from "@/components/app/communities/CardIcon";
 import { Pill } from "@/components/app/communities/Pill";
 import { type Community, type CommunityPost, type Member, members } from "@/data/demo";
-import { firstName, type JoinStatus, noticesTitle, relativeDay } from "@/lib/communityDetail";
+import { usePostSeen } from "@/lib/activityViews";
+import { firstName, type JoinStatus, noticesTitle, relativeDay, viewCount, viewsLabel } from "@/lib/communityDetail";
 import { communityMembership, useCommunityMembership } from "@/lib/communityMembership";
 import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
@@ -74,10 +75,11 @@ export function MembersCard({ community, status }: { community: Community; statu
   </Surface>;
 }
 
-/** The latest post: who shared it, its photo and label, the words and the day. Its menu waits for a later page. */
+/** The latest post: who shared it, its photo and label, the words, the day and how many people viewed it. Its menu waits for a later page. */
 export function ActivityPost({ post }: { post: CommunityPost }) {
   const colors = useThemeColors();
   const author = person(post.authorId);
+  const views = viewsLabel(viewCount(post.views, usePostSeen(post.id)));
   return <View testID={`post-${post.id}`}>
     <View className="flex-row items-center gap-3">
       <Avatar name={author?.name ?? "Member"} photo={author?.photo} />
@@ -94,6 +96,11 @@ export function ActivityPost({ post }: { post: CommunityPost }) {
     <View className="mt-3 flex-row items-end gap-3">
       <Text className={cn(type.body, "flex-1 text-ink")}>{post.text}</Text>
       <Text className={type.meta} style={{ color: colors.lowMuted }}>{relativeDay(post.postedAt, new Date())}</Text>
+    </View>
+    {/* Views are the only number a post shows, and everyone sees it. */}
+    <View className="mt-2 flex-row items-center gap-[6px]">
+      <CardIcon name="eye" size={16} tone="muted" />
+      <Text testID={`post-views-${post.id}`} className={cn(type.meta, "flex-1")} style={{ color: colors.lowMuted }}>{views}</Text>
     </View>
   </View>;
 }
