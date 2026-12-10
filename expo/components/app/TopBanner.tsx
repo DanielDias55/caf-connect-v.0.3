@@ -12,11 +12,12 @@ import { cn } from "@/lib/utils";
 import { AppLogo, LOGO_RATIO } from "./AppLogo";
 
 const LEAVE_MS = 200;
-// Where the title's letters sit inside its 22-point line (`type.action`, 15-point semibold), measured in Quick view:
-// capitals start 6 points down, and descenders end 14.25 points below that. The logo mark takes exactly that span,
-// which puts the bubble's body on the capitals and its tail on the descenders.
-const TITLE_INK_TOP = 6;
-const TITLE_INK_HEIGHT = 14.25;
+// The title's capitals are centred 11.25 points down its 22-point line (`type.action`, 15-point semibold; measured in
+// Quick view). The logo mark's bubble, the top 73% of the picture with the tail hanging below, is centred on that line,
+// so the mark reads as level with the title at a size larger than the letters.
+const TITLE_CAP_CENTRE = 11.25;
+const LOGO_HEIGHT = 26;
+const LOGO_BODY_CENTRE = 0.365;
 // Far enough to carry the banner and the status bar's height off the top edge.
 const TRAVEL = 220;
 
@@ -60,9 +61,9 @@ function BannerView({ item }: { item: ShownBanner }) {
       accessibilityLabel={`${item.title}. ${item.body}`} accessibilityHint="Tap to dismiss" onPress={leave}
       className="w-full max-w-[480px] flex-row items-start gap-3 rounded-[18px] border-[1px] p-3 active:opacity-90"
       style={{ backgroundColor: colors.lowCard, borderColor: colors.lowOutline, boxShadow: colors.tabShadow }}>
-      {/* The mark matches the title's letters: its top on the capitals' top, its tail down to the descenders. */}
-      <View style={{ marginTop: TITLE_INK_TOP * fontScale }}>
-        <AppLogo size={TITLE_INK_HEIGHT * fontScale * LOGO_RATIO} />
+      {/* The bubble's middle sits on the middle of the title's capitals. */}
+      <View style={{ marginTop: (TITLE_CAP_CENTRE - LOGO_HEIGHT * LOGO_BODY_CENTRE) * fontScale }}>
+        <AppLogo size={LOGO_HEIGHT * fontScale * LOGO_RATIO} />
       </View>
       <View className="flex-1">
         <Text testID="top-banner-title" className={cn(type.action, "text-ink")}>{item.title}</Text>
