@@ -60,7 +60,7 @@ export function MembersCard({ community, status }: { community: Community; statu
   const people = (community.memberIds ?? []).flatMap((id) => person(id) ?? []);
   return <Surface testID="members-card" className="py-4">
     <FlatList horizontal data={people} keyExtractor={(m) => m.id} showsHorizontalScrollIndicator={false}
-      contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}
+      contentContainerStyle={{ paddingHorizontal: 16, gap: 12, flexGrow: 1, justifyContent: "center" }}
       renderItem={({ item }) => <View className="w-[56px] items-center gap-1">
         <Avatar name={item.name} photo={item.photo} size={48} />
         <Text numberOfLines={1} className={type.badge} style={{ color: colors.lowBody }}>{firstName(item.name)}</Text>
@@ -96,7 +96,7 @@ export function ActivityPost({ post }: { post: CommunityPost }) {
     <Text className={cn(type.body, "mt-3 text-ink")}>{post.text}</Text>
     {/* Views are the only number a post shows, and everyone sees it; the day sits level with it. */}
     <View className="mt-2 flex-row items-center gap-[6px]">
-      <CardIcon name="eye" size={16} tone="muted" />
+      <CardIcon name="eye" size={16} tone="brand" />
       <Text testID={`post-views-${post.id}`} className={cn(type.meta, "flex-1")} style={{ color: colors.lowMuted }}>{views}</Text>
       <Text className={type.meta} style={{ color: colors.lowMuted }}>{relativeDay(post.postedAt, new Date())}</Text>
     </View>
