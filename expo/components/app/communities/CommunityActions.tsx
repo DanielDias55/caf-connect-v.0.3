@@ -3,7 +3,7 @@ import { Pressable, Share, Text, View } from "react-native";
 
 import { useToast } from "@/components/ui/Toast";
 import { type Community, currentMemberId } from "@/data/demo";
-import { banner, requestSent } from "@/lib/banner";
+import { banner } from "@/lib/banner";
 import { invitesNotices, joinLabel, joinStatus } from "@/lib/communityDetail";
 import { communityMembership, useCommunityMembership } from "@/lib/communityMembership";
 import { tick } from "@/lib/haptics";
@@ -53,10 +53,11 @@ export function SaveButton({ community, compact = false, testID }: { community: 
   </Pressable>;
 }
 
-/** Joining is always a request the community accepts; the button sends it, and takes it back when tapped again. */
+/** Joining is always a request the community accepts; the button opens the pop-up that sends it, and takes a sent one back when tapped again. */
 export function JoinButton({ community, testID }: { community: Community; testID?: string }) {
   const colors = useThemeColors();
   const toast = useToast();
+  const router = useRouter();
   const status = joinStatus(community, currentMemberId, useCommunityMembership());
   const tint = { backgroundColor: colors.lowSelected, borderColor: colors.lowSelectedOutline };
   if (status === "member") {
@@ -66,17 +67,18 @@ export function JoinButton({ community, testID }: { community: Community; testID
     </View>;
   }
   const requested = status === "requested";
-  const toggle = () => communityMembership.toggleRequest(community, currentMemberId);
+  const withdraw = () => communityMembership.toggleRequest(community, currentMemberId);
   return <Pressable testID={testID} accessibilityRole="button"
     accessibilityLabel={requested ? `Requested to join ${community.name}, tap to withdraw` : `Request to join ${community.name}`}
     onPress={() => {
       tick();
-      toggle();
       if (requested) {
+        withdraw();
         banner.dismiss();
         toast.show({ message: "Request withdrawn" });
       } else {
-        banner.show(requestSent);
+        // Nothing is sent here: the pop-up asks first, and only its slider sends the request.
+        router.push({ pathname: "/community-join", params: { id: community.id } });
       }
     }}
     className={cn("min-h-[48px] flex-1 flex-row items-center justify-center gap-2 rounded-[14px] border-[1px] px-4 active:opacity-80", requested ? "" : "border-ink bg-ink")}

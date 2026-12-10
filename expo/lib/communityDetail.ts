@@ -34,6 +34,20 @@ export const joinLabel: Record<JoinStatus, string> = {
   member: "You’re a member",
 };
 
+/** The host's optional welcome for people about to ask to join; nothing when they wrote none. */
+export function joinWelcome(note: string | undefined): string | undefined {
+  const own = note?.trim();
+  return own ? own : undefined;
+}
+
+/** Wording of the pop-up that confirms a request to join. */
+export const joinConfirm = {
+  title: (community: string) => `Join ${community}`,
+  reassurance: (hostFirstName: string | undefined) => `Your request is sent directly to ${hostFirstName?.trim() || "the host"} to review.`,
+  slide: "Slide to request",
+  done: "Request sent!",
+} as const;
+
 export interface DetailPlan { communityId?: string; startsAt: string }
 /** A community's plans: upcoming with the soonest first, past with the most recent first. */
 export function splitPlans<T extends DetailPlan>(plans: readonly T[], communityId: string, now: number): { upcoming: T[]; past: T[] } {

@@ -53,6 +53,8 @@ export interface Community extends FilterableCommunity {
   audience?: string;
   /** The host's own closing words, shown at the very bottom of the community's page. */
   hostNote?: string;
+  /** The host's short, informal welcome, shown when someone is about to ask to join. Hosts may leave it out. */
+  joinNote?: string;
 }
 
 /** A community suggested to the current member, with the reason shown on its card. */
@@ -259,6 +261,7 @@ export const communities: Community[] = [
     audience: "For film lovers",
     memberIds: ["m6", "m3", "m7"],
     name: "Indie Movie Club",
+    joinNote: "If you are thinking of joining us, then don’t hold back! We welcome everyone. Also, we hold a small 10min meeting for newcomers before the actual session :)",
     kind: "informal",
     about: "Hey everyone, we’ve created an indie movie club here in downtown Aarhus for everyone that enjoys the indie scene and want to hang out with us!!",
     neighbourhood: "Midtbyen",

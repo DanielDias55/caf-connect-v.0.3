@@ -33,3 +33,5 @@
 - Completed: bottom bar's current tab is deep orange on a soft orange backing, other tabs neutral grey. Checked in Quick view (light and dark), not on phones.
 - Completed: every demo person has a profile picture; Tandem Tuesdays renamed Language Swap Café with a longer description. Checked in Quick view.
 - Completed: tapping "Request to join" shows a notification at the top of the screen (CaféConnect speech-bubble logo, "Request sent", a line about pending host approval); it leaves by itself after 5 seconds or on a tap. Checked in Quick view (light and dark), not on phones.
+
+- Completed: "Request to join" opens a confirmation pop-up (host photo, "Join <community>", the host's optional welcome, slide to request, Cancel); the "Request sent" notification follows once it closes. Only Indie Movie Club has a host welcome in the demo. Checked in Quick view (light and dark), not on phone simulators.

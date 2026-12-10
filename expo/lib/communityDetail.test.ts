@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { fullyInFrame, VIEW_DWELL_MS, viewCount, viewsLabel, invitesNotices, attendeeStack, planCardWidth, planMatch, planPreview, offersNotices, hasMemberOnlyPosts, joinStatus, latestPost, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest } from "./communityDetail";
+import { fullyInFrame, VIEW_DWELL_MS, viewCount, viewsLabel, invitesNotices, attendeeStack, planCardWidth, planMatch, planPreview, offersNotices, hasMemberOnlyPosts, joinStatus, latestPost, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest, joinConfirm, joinWelcome } from "./communityDetail";
 
 const open = { id: "a", memberIds: ["other"] };
 const mine = { id: "b", memberIds: ["me"] };
@@ -108,4 +108,17 @@ describe("post views", () => {
     expect(viewsLabel(0)).toBe("0 views");
     expect(viewsLabel(1280)).toBe("1,280 views");
   });
+});
+
+test("the join pop-up shows the host's welcome only when they wrote one", () => {
+  expect(joinWelcome("  We welcome everyone.  ")).toBe("We welcome everyone.");
+  expect(joinWelcome(undefined)).toBeUndefined();
+  expect(joinWelcome("   ")).toBeUndefined();
+});
+
+test("the join pop-up names the community and who reviews the request", () => {
+  expect(joinConfirm.title("Indie Movie Club")).toBe("Join Indie Movie Club");
+  expect(joinConfirm.reassurance("Sofia")).toBe("Your request is sent directly to Sofia to review.");
+  expect(joinConfirm.reassurance(undefined)).toBe("Your request is sent directly to the host to review.");
+  expect(joinConfirm.slide).toBe("Slide to request");
 });
