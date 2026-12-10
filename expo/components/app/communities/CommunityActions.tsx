@@ -3,7 +3,7 @@ import { Pressable, Share, Text, View } from "react-native";
 
 import { useToast } from "@/components/ui/Toast";
 import { type Community, currentMemberId } from "@/data/demo";
-import { invitesNotices, joinLabel, joinStatus } from "@/lib/communityDetail";
+import { invitesNotices, joinLabel, joinStatus, saveLabel } from "@/lib/communityDetail";
 import { communityMembership, useCommunityMembership } from "@/lib/communityMembership";
 import { tick } from "@/lib/haptics";
 import { useThemeColors } from "@/lib/theme";
@@ -38,7 +38,7 @@ export function SaveButton({ community, compact = false, testID }: { community: 
   const router = useRouter();
   const saved = useCommunityMembership().saved.includes(community.id);
   return <Pressable testID={testID} accessibilityRole="button" accessibilityState={{ selected: saved }}
-    accessibilityLabel={saved ? `Saved ${community.name}, tap to remove` : `Save ${community.name}`}
+    accessibilityLabel={`${saveLabel(saved)} ${community.name}`}
     onPress={() => {
       tick();
       // Removing a save is asked about first: the pop-up's button removes it, not this one.
@@ -52,8 +52,8 @@ export function SaveButton({ community, compact = false, testID }: { community: 
     }}
     className={cn(shape, compact ? "min-h-[48px] w-[48px] px-0" : "flex-1")}
     style={{ backgroundColor: saved ? colors.lowSelected : colors.lowChip, borderColor: saved ? colors.lowSelectedOutline : colors.lowChip }}>
-    <FigmaIcon name="saved" width={18} tone={saved ? "selected" : "ink"} />
-    {compact ? null : <Text className={type.chip} style={{ color: saved ? colors.lowSelectedText : colors.lowBody }}>{saved ? "Saved" : "Save"}</Text>}
+    {saved ? <CardIcon name="unsave" size={20} tone="selected" /> : <FigmaIcon name="saved" width={18} tone="ink" />}
+    {compact ? null : <Text className={type.chip} style={{ color: saved ? colors.lowSelectedText : colors.lowBody }}>{saveLabel(saved)}</Text>}
   </Pressable>;
 }
 
@@ -78,11 +78,9 @@ export function JoinButton({ community, testID }: { community: Community; testID
       if (requested) router.push({ pathname: "/community-undo", params: { id: community.id, kind: "request" } });
       else router.push({ pathname: "/community-join", params: { id: community.id } });
     }}
-    className={cn("min-h-[48px] flex-1 flex-row items-center justify-center gap-2 rounded-[14px] border-[1px] px-4 active:opacity-80", requested ? "" : "border-ink bg-ink")}
-    style={requested ? tint : undefined}>
-    <CardIcon name={requested ? "close" : "plus"} size={20} tone={requested ? "selected" : "inverse"} />
-    {requested
-      ? <Text className={type.action} style={{ color: colors.lowSelectedText }}>{joinLabel.requested}</Text>
-      : <Text className={cn(type.action, "text-low-card")}>{joinLabel.none}</Text>}
+    // Asking to join is the page's main step, so it takes the deep accent fill; taking a request back is a quiet outlined button.
+    className={cn("min-h-[48px] flex-1 flex-row items-center justify-center gap-2 rounded-[14px] border-[1px] px-4 active:opacity-80", requested ? "border-low-outline bg-low-card" : "border-brand-deep bg-brand-deep")}>
+    <CardIcon name={requested ? "close" : "plus"} size={20} tone={requested ? "ink" : "inverse"} />
+    <Text className={cn(type.action, requested ? "text-ink" : "text-low-card")}>{requested ? joinLabel.requested : joinLabel.none}</Text>
   </Pressable>;
 }

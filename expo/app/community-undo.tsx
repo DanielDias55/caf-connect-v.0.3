@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
 const settle = { duration: tempo.card, dampingRatio: 1 } as const;
 
 /**
- * The opposite of the join and save pop-ups, opened by "Withdraw request" and "Saved": it asks before a sent request is
+ * The opposite of the join and save pop-ups, opened by "Withdraw request" and "Unsave": it asks before a sent request is
  * withdrawn or a save is removed. A plain button confirms (no slider); the link under it or a tap outside keeps
  * things as they are. A short message at the bottom says what was done once the panel has left.
  */

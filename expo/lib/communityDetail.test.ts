@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { fullyInFrame, VIEW_DWELL_MS, viewCount, viewsLabel, invitesNotices, attendeeStack, planCardWidth, planMatch, planPreview, offersNotices, hasMemberOnlyPosts, joinStatus, latestPost, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest, joinConfirm, joinLabel, joinWelcome, removeSaved, withdrawRequest, undoConfirm, isUndoKind } from "./communityDetail";
+import { fullyInFrame, VIEW_DWELL_MS, viewCount, viewsLabel, invitesNotices, attendeeStack, planCardWidth, planMatch, planPreview, offersNotices, hasMemberOnlyPosts, joinStatus, latestPost, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest, joinConfirm, joinLabel, saveLabel, joinWelcome, removeSaved, withdrawRequest, undoConfirm, isUndoKind } from "./communityDetail";
 
 const open = { id: "a", memberIds: ["other"] };
 const mine = { id: "b", memberIds: ["me"] };
@@ -138,6 +138,8 @@ describe("undoing a request or a save", () => {
   });
   test("the pop-ups name what is undone", () => {
     expect(joinLabel.requested).toBe("Withdraw request");
+    expect(saveLabel(false)).toBe("Save");
+    expect(saveLabel(true)).toBe("Unsave");
     expect(undoConfirm.request.confirm).toBe("Withdraw request");
     expect(undoConfirm.request.body("Indie Movie Club", "Sofia")).toBe("Sofia will no longer see your request to join Indie Movie Club. You can ask again any time.");
     expect(undoConfirm.save.confirm).toBe("Remove from saved");

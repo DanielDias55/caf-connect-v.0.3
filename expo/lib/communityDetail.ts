@@ -35,6 +35,9 @@ export const joinLabel: Record<JoinStatus, string> = {
   member: "You’re a member",
 };
 
+/** The save button names what a tap does: "Save" before, "Unsave" once the community is saved. */
+export const saveLabel = (saved: boolean): string => (saved ? "Unsave" : "Save");
+
 /** The host's optional welcome for people about to ask to join; nothing when they wrote none. */
 export function joinWelcome(note: string | undefined): string | undefined {
   const own = note?.trim();

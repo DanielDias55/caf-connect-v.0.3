@@ -37,3 +37,4 @@
 - Completed: "Request to join" opens a confirmation pop-up (host photo, "Join <community>", the host's optional welcome, slide to request, Cancel); the "Request sent" notification follows once it closes. Only Indie Movie Club has a host welcome in the demo. Checked in Quick view (light and dark), not on phone simulators.
 
 - Completed: pop-ups that ask before a request to join is withdrawn or a save is removed (a plain button, no slider); a pending request's button reads "Withdraw request". Removing a save also switches that community's new-plan notices off for people who are not members. Checked in Quick view (light and dark), not on phone simulators.
+- Completed: a saved community's button reads "Unsave" with a crossed-out bookmark; "Request to join" is filled deep terracotta and "Withdraw request" is a quiet outlined button. Checked in Quick view (light and dark), not on phone simulators. Open: the user's answer on the primary colour shade.
