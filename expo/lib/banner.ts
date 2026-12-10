@@ -25,7 +25,7 @@ export const requestWithdrawn: Banner = {
 /** Shown after a community is saved: straight away, or once the notices pop-up has left. */
 export const communitySaved: Banner = {
   title: "Community saved",
-  body: "The community has been added to your saved list. You can unsave it any time.",
+  body: "The community has been added to your saved list.",
 };
 /** Shown after a save is removed. */
 export const communityUnsaved: Banner = {

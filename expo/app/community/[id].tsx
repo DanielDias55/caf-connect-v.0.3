@@ -123,7 +123,6 @@ export default function CommunityDetailScreen() {
           <View className="flex-1 gap-3">
             <View testID="detail-labels" className="flex-row flex-wrap gap-2">
               {badges.map((badge) => <Pill key={badge} label={badge} tone={badge === "New!" || badge === "Member" ? "accent" : "tag"} />)}
-              {status === "requested" ? <Pill label="Request pending" tone="accent" /> : null}
             </View>
             <Text testID="detail-name" accessibilityRole="header" className={cn(type.pageTitle, "text-ink")}>{community.name}</Text>
           </View>
