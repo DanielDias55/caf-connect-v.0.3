@@ -93,14 +93,12 @@ export function ActivityPost({ post }: { post: CommunityPost }) {
       <Image source={post.photo} style={{ width: "100%", height: "100%" }} contentFit="cover" accessibilityLabel="Photo shared with the post" />
       {post.tag === undefined ? null : <View className="absolute left-3 top-3"><Pill label={post.tag} tone="badge" /></View>}
     </View>}
-    <View className="mt-3 flex-row items-end gap-3">
-      <Text className={cn(type.body, "flex-1 text-ink")}>{post.text}</Text>
-      <Text className={type.meta} style={{ color: colors.lowMuted }}>{relativeDay(post.postedAt, new Date())}</Text>
-    </View>
-    {/* Views are the only number a post shows, and everyone sees it. */}
+    <Text className={cn(type.body, "mt-3 text-ink")}>{post.text}</Text>
+    {/* Views are the only number a post shows, and everyone sees it; the day sits level with it. */}
     <View className="mt-2 flex-row items-center gap-[6px]">
       <CardIcon name="eye" size={16} tone="muted" />
       <Text testID={`post-views-${post.id}`} className={cn(type.meta, "flex-1")} style={{ color: colors.lowMuted }}>{views}</Text>
+      <Text className={type.meta} style={{ color: colors.lowMuted }}>{relativeDay(post.postedAt, new Date())}</Text>
     </View>
   </View>;
 }
