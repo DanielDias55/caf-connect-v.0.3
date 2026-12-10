@@ -8,9 +8,8 @@ import { scheduleOnRN } from "react-native-worklets";
 
 import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
 import { Avatar } from "@/components/app/community-detail/Avatar";
-import { useToast } from "@/components/ui/Toast";
 import { communities, currentMemberId, members } from "@/data/demo";
-import { banner } from "@/lib/banner";
+import { banner, communityUnsaved, requestWithdrawn } from "@/lib/banner";
 import { firstName, isUndoKind, joinStatus, undoConfirm } from "@/lib/communityDetail";
 import { communityMembership } from "@/lib/communityMembership";
 import { tick } from "@/lib/haptics";
@@ -26,13 +25,12 @@ const settle = { duration: tempo.card, dampingRatio: 1 } as const;
 /**
  * The opposite of the join and save pop-ups, opened by "Withdraw request" and "Unsave": it asks before a sent request is
  * withdrawn or a save is removed. A plain button confirms (no slider); the link under it or a tap outside keeps
- * things as they are. A short message at the bottom says what was done once the panel has left.
+ * things as they are. The top notification says what was done once the panel has left.
  */
 export default function CommunityUndoScreen() {
   const params = useLocalSearchParams<{ id: string; kind: string }>();
   const kind = isUndoKind(params.kind) ? params.kind : "save";
   const router = useRouter();
-  const toast = useToast();
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
   const scheme = useAppColorScheme();
@@ -62,8 +60,8 @@ export default function CommunityUndoScreen() {
     left.current = true;
     if (router.canGoBack()) router.back();
     else router.replace("/communities");
-    if (undone.current) toast.show({ message: words.done });
-  }, [router, toast, words]);
+    if (undone.current) banner.show(kind === "request" ? requestWithdrawn : communityUnsaved);
+  }, [router, kind]);
   const close = useCallback(() => {
     open.value = withSpring(0, settle, () => {
       scheduleOnRN(leave);
@@ -76,7 +74,6 @@ export default function CommunityUndoScreen() {
     tick();
     if (kind === "request") {
       communityMembership.withdraw(community, currentMemberId);
-      banner.dismiss();
     } else {
       communityMembership.unsave(community.id, member);
     }

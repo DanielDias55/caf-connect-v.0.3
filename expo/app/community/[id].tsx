@@ -14,7 +14,7 @@ import { Avatar } from "@/components/app/community-detail/Avatar";
 import { FactLine } from "@/components/app/community-detail/FactLine";
 import { PlanCard } from "@/components/app/community-detail/PlanCard";
 import { ActivityPost, Heading, LoopCard, MembersCard, Quiet } from "@/components/app/community-detail/Sections";
-import { useToast } from "@/components/ui/Toast";
+import { banner, reportSent } from "@/lib/banner";
 import { usePostView } from "@/lib/activityViews";
 import { communities, currentMemberId, members, plans, posts } from "@/data/demo";
 import { cardBadges, locationLabel } from "@/lib/communityCards";
@@ -49,7 +49,6 @@ export default function CommunityDetailScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
-  const toast = useToast();
   const participation = useCommunityMembership();
   const [period, setPeriod] = useState<"upcoming" | "past">("upcoming");
   // Where the Join, Save and Share buttons end, and whether they have scrolled out of view.
@@ -114,7 +113,7 @@ export default function CommunityDetailScreen() {
         <LinearGradient pointerEvents="none" colors={[colors.photoScrim, colors.photoScrimClear]} style={{ position: "absolute", left: 0, right: 0, top: 0, height: insets.top + BAR }} />
         <View className="absolute" style={{ top: insets.top + 8, right: MARGIN }}>
           <RoundButton testID="detail-report" icon="flag" label={`Report ${community.name}`}
-            onPress={() => toast.show({ message: "Report sent. Thank you for telling us.", action: { label: "Undo", onPress: () => {} } })} />
+            onPress={() => banner.show(reportSent)} />
         </View>
       </View>
 

@@ -1,8 +1,8 @@
 import { useRouter } from "expo-router";
 import { Pressable, Share, Text, View } from "react-native";
 
-import { useToast } from "@/components/ui/Toast";
 import { type Community, currentMemberId } from "@/data/demo";
+import { banner, sharingUnavailable } from "@/lib/banner";
 import { invitesNotices, joinLabel, joinStatus, saveLabel } from "@/lib/communityDetail";
 import { communityMembership, useCommunityMembership } from "@/lib/communityMembership";
 import { tick } from "@/lib/haptics";
@@ -17,12 +17,11 @@ const shape = "min-h-[44px] flex-row items-center justify-center gap-2 rounded-[
 /** Opens the phone's share sheet for a community; says so where sharing is not available. */
 export function ShareButton({ community, testID }: { community: Community; testID?: string }) {
   const colors = useThemeColors();
-  const toast = useToast();
   const share = async () => {
     try {
       await Share.share({ message: `${community.name}, a community in Aarhus on CaféConnect` });
     } catch {
-      toast.show({ message: "Sharing isn’t available here" });
+      banner.show(sharingUnavailable);
     }
   };
   return <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={`Share ${community.name}`} onPress={share}

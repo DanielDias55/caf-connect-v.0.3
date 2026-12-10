@@ -17,6 +17,27 @@ export const requestSent: Banner = {
   body: "Your request to join the community has been sent and is now pending host approval.",
 };
 
+/** Shown after a sent request to join is taken back. */
+export const requestWithdrawn: Banner = {
+  title: "Request withdrawn",
+  body: "Your request to join the community has been withdrawn. You can ask again any time.",
+};
+/** Shown after a save is removed. */
+export const communityUnsaved: Banner = {
+  title: "Community unsaved",
+  body: "The community has been removed from your saved list. You can save it again any time.",
+};
+/** Shown after a community is reported. */
+export const reportSent: Banner = {
+  title: "Report sent",
+  body: "Thank you for telling us. We will take a look at this community.",
+};
+/** Shown where the phone's share sheet cannot open. */
+export const sharingUnavailable: Banner = {
+  title: "Sharing unavailable",
+  body: "Sharing isn’t available here. Try again on your phone.",
+};
+
 let current: ShownBanner | null = null;
 let nextId = 1;
 const listeners = new Set<() => void>();
