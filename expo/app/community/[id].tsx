@@ -9,6 +9,7 @@ import { CardIcon, type CardIconName } from "@/components/app/communities/CardIc
 import { CardMedia } from "@/components/app/communities/CardMedia";
 import { JoinButton, SaveButton, ShareButton } from "@/components/app/communities/CommunityActions";
 import { Pill } from "@/components/app/communities/Pill";
+import { PageEnding } from "@/components/app/PageEnding";
 import { Avatar } from "@/components/app/community-detail/Avatar";
 import { FactLine } from "@/components/app/community-detail/FactLine";
 import { PlanCard } from "@/components/app/community-detail/PlanCard";
@@ -19,6 +20,7 @@ import { communities, currentMemberId, members, plans, posts } from "@/data/demo
 import { cardBadges, locationLabel } from "@/lib/communityCards";
 import { firstName, hasMemberOnlyPosts, joinStatus, latestPost, offersNotices, planCardWidth, planPreview, splitPlans } from "@/lib/communityDetail";
 import { useCommunityMembership } from "@/lib/communityMembership";
+import { communityEnding } from "@/lib/pageEndings";
 import { readable } from "@/lib/layout";
 import { useStatusBarTone } from "@/lib/statusBarTone";
 import { useThemeColors } from "@/lib/theme";
@@ -178,6 +180,7 @@ export default function CommunityDetailScreen() {
           {post ? <View ref={postView.ref} collapsable={false} onLayout={postView.check}><ActivityPost post={post} /></View> : <Quiet testID="activity-empty"
             text={hasMemberOnlyPosts(posts, community.id, member) ? "Posts here are shared with members only." : "No activity yet. Announcements will appear here."} />}
         </View>
+        <PageEnding icon="send" ending={communityEnding(community.hostNote, organiser ? firstName(organiser.name) : undefined)} />
       </View>
     </ScrollView>
 

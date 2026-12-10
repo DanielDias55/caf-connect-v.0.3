@@ -3,6 +3,7 @@ import { useCallback, useState } from "react";
 import { FlatList, KeyboardAvoidingView, Platform, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { PageEnding } from "@/components/app/PageEnding";
 import { CommunitiesHeader, COMMUNITIES_MARGIN } from "@/components/app/communities/CommunitiesHeader";
 import { CommunityCard } from "@/components/app/communities/CommunityCard";
 import type { CommunitiesView } from "@/components/app/communities/ViewToggle";
@@ -10,6 +11,7 @@ import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { communityPicks, discoverCommunities, myCommunities, type Community } from "@/data/demo";
 import { countActiveFilters, filterCommunities, relaxations } from "@/lib/communityFilters";
 import { communitySearch, useCommunitySearch } from "@/lib/communitySearch";
+import { communitiesEnding } from "@/lib/pageEndings";
 import { readable } from "@/lib/layout";
 import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
@@ -128,6 +130,8 @@ export default function CommunitiesScreen() {
       // The suggestions under the search box hang out of the header, over the first cards.
       ListHeaderComponentStyle={{ zIndex: 1 }}
       ListEmptyComponent={mine ? <NoneJoined onDiscover={() => setView("discover")} /> : <NoResults />}
+      // The sign-off follows the last card; an empty list has its own message instead.
+      ListFooterComponent={rows.length > 0 ? <PageEnding icon="discovery" ending={communitiesEnding({ mine, searching })} /> : undefined}
       renderItem={({ item }) => <CommunityCard community={item.community} reason={item.reason} />}
       contentContainerStyle={{
         ...readable,

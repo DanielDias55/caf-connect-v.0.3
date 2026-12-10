@@ -51,6 +51,8 @@ export interface Community extends FilterableCommunity {
   memberIds?: string[];
   /** Who the organiser says the community is for, such as "For students". */
   audience?: string;
+  /** The host's own closing words, shown at the very bottom of the community's page. */
+  hostNote?: string;
 }
 
 /** A community suggested to the current member, with the reason shown on its card. */
@@ -174,6 +176,7 @@ export const communities: Community[] = [
     audience: "For students",
     memberIds: [currentMemberId, "m4", "m6", "m2", "m7"],
     name: "Student Hiking club",
+    hostNote: "We always finish with hot coffee and a pastry. Hope to see you on the trails!",
     kind: "informal",
     about: "Weekend hikes and outdoors trips through the hills of Mols Bjerge. It’s super fun, so you’re very welcome to join :))",
     neighbourhood: "Marselisborg",

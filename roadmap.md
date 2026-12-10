@@ -26,3 +26,5 @@
 - Completed: every community, plan and activity post has its own picture (23 new generated photos), and activity posts show a view count that goes up once the whole post has stayed in frame for half a second. Checked in Quick view (light and dark), not on phone simulators. Views are counted on the device only for now; nothing is stored or shared between people.
 
 - Later (user's idea, not to build until asked): reuse the removed "First time?" message as an inspirational message for people new to the app, in between other parts of the Discover/Explore page.
+
+- Completed: a small sign-off at the bottom of Explore, Plans, the Communities list and every community page (a host's own closing words on Student Hiking club, a default line elsewhere). Checked in Quick view (light and dark), not on phone simulators. Open: "Suggest a community", "Send a message" and "Host a plan" are not tappable yet; hosts cannot write their closing words in the app yet; Profile has no ending; Explore and Plans are still placeholder pages.

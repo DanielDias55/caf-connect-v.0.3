@@ -1,9 +1,12 @@
 import { Platform, ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { PageEnding } from "@/components/app/PageEnding";
+import type { CommunityIconName } from "@/components/app/communities/icons";
 import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { Text } from "@/components/ui/Text";
 import { readable } from "@/lib/layout";
+import type { PageEnding as Ending } from "@/lib/pageEndings";
 import { tabByName } from "@/lib/tabs";
 import { space } from "@/lib/theme";
 
@@ -11,7 +14,7 @@ import { space } from "@/lib/theme";
  * The empty frame of a main page: its name and purpose, with the safe areas and tab bar handled.
  * Each page replaces this with its imported design.
  */
-export function PageShell({ tab }: { tab: string }) {
+export function PageShell({ tab, ending }: { tab: string; ending?: { icon: CommunityIconName; text: Ending } }) {
   const { title, purpose } = tabByName(tab);
   const insets = useSafeAreaInsets();
   const clearance = useTabBarClearance();
@@ -33,6 +36,7 @@ export function PageShell({ tab }: { tab: string }) {
         {title}
       </Text>
       <Text className="text-[17px] leading-[22px] text-muted-foreground">{purpose}</Text>
+      {ending ? <PageEnding icon={ending.icon} ending={ending.text} /> : null}
     </ScrollView>
   );
 }
