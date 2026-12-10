@@ -100,13 +100,13 @@ export interface CommunityPost {
 export const city = "Aarhus";
 
 export const members: Member[] = [
-  { id: "m1", name: "Lena Hoffmann", from: "Munich, Germany", kind: "newcomer", interests: ["Coffee", "Hiking", "Photography", "Movies"] },
-  { id: "m2", name: "Mads Kjær", from: "Aarhus", kind: "local", interests: ["Sea swimming", "Live music", "Language exchange"] },
-  { id: "m3", name: "Aiko Tanaka", from: "Osaka, Japan", kind: "newcomer", interests: ["Cooking", "Board games", "Language exchange"] },
-  { id: "m4", name: "Freja Nielsen", from: "Aarhus", kind: "local", interests: ["Volunteering", "Coffee", "Hiking"] },
-  { id: "m5", name: "Mateo Ruiz", from: "Valencia, Spain", kind: "newcomer", interests: ["Football", "Live music", "Sea swimming"] },
+  { id: "m1", name: "Lena Hoffmann", from: "Munich, Germany", kind: "newcomer", interests: ["Coffee", "Hiking", "Photography", "Movies"], photo: require("@/assets/communities/people/lena.jpg") },
+  { id: "m2", name: "Mads Kjær", from: "Aarhus", kind: "local", interests: ["Sea swimming", "Live music", "Language exchange"], photo: require("@/assets/communities/people/mads.jpg") },
+  { id: "m3", name: "Aiko Tanaka", from: "Osaka, Japan", kind: "newcomer", interests: ["Cooking", "Board games", "Language exchange"], photo: require("@/assets/communities/people/aiko.jpg") },
+  { id: "m4", name: "Freja Nielsen", from: "Aarhus", kind: "local", interests: ["Volunteering", "Coffee", "Hiking"], photo: require("@/assets/communities/people/freja.jpg") },
+  { id: "m5", name: "Mateo Ruiz", from: "Valencia, Spain", kind: "newcomer", interests: ["Football", "Live music", "Sea swimming"], photo: require("@/assets/communities/people/mateo.jpg") },
   { id: "m6", name: "Sofia Lindqvist", from: "Gothenburg, Sweden", kind: "newcomer", interests: ["Photography", "Coffee", "Cooking"], photo: require("@/assets/communities/people/sofia.jpg") },
-  { id: "m7", name: "Rasmus Holm", from: "Aalborg", kind: "local", interests: ["Board games", "Football", "Coffee"] },
+  { id: "m7", name: "Rasmus Holm", from: "Aalborg", kind: "local", interests: ["Board games", "Football", "Coffee"], photo: require("@/assets/communities/people/rasmus.jpg") },
 ];
 
 /** The person using the app in demo mode. */
@@ -145,9 +145,9 @@ export const communities: Community[] = [
     id: "c2",
     audience: "For language learners",
     memberIds: ["m2", "m3", "m6", "m5"],
-    name: "Tandem Tuesdays",
+    name: "Language Swap Café",
     kind: "informal",
-    about: "Swap Danish for your own language over a coffee. Any level, no sign-up.",
+    about: "Swap Danish for your own language over a coffee. Every Tuesday evening we take over a few tables at a café in the Latin Quarter, pair up locals with newcomers and split the time: half in Danish, half in your language. Any level is welcome, from your first “hej” to nearly fluent, and there is no sign-up. Just turn up, grab a drink and we’ll find you a partner.",
     neighbourhood: "Latin Quarter",
     memberCount: 86,
     interests: ["Language exchange", "Coffee"],

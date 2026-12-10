@@ -31,3 +31,4 @@
 
 - Completed: bottom bar redrawn with line icons, a capsule 8 points from the bottom edge and a gradually fading blur beneath it; tabs are 86x52 at phone width. Checked in Quick view (light and dark), not on phone simulators, where the system's own bar is used with the closest system icons.
 - Completed: bottom bar's current tab is deep orange on a soft orange backing, other tabs neutral grey. Checked in Quick view (light and dark), not on phones.
+- Completed: every demo person has a profile picture; Tandem Tuesdays renamed Language Swap Café with a longer description. Checked in Quick view.
