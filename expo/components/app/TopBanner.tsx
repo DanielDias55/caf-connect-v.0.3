@@ -9,9 +9,11 @@ import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
 import { cn } from "@/lib/utils";
 
-import { AppLogo } from "./AppLogo";
+import { AppLogo, LOGO_RATIO } from "./AppLogo";
 
 const LEAVE_MS = 200;
+// The title's line height (`type.action`), which the logo mark matches.
+const TITLE_LINE = 22;
 // Far enough to carry the banner and the status bar's height off the top edge.
 const TRAVEL = 220;
 
@@ -53,8 +55,8 @@ function BannerView({ item }: { item: ShownBanner }) {
       accessibilityLabel={`${item.title}. ${item.body}`} accessibilityHint="Tap to dismiss" onPress={leave}
       className="w-full max-w-[480px] flex-row items-start gap-3 rounded-[18px] border-[1px] p-3 active:opacity-90"
       style={{ backgroundColor: colors.lowCard, borderColor: colors.lowOutline, boxShadow: colors.tabShadow }}>
-      {/* The mark sits in the top left corner, level with the title. */}
-      <AppLogo size={28} />
+      {/* The mark sits in the top left corner, exactly as tall as the title's line so the two are level. */}
+      <AppLogo size={TITLE_LINE * LOGO_RATIO} />
       <View className="flex-1">
         <Text testID="top-banner-title" className={cn(type.action, "text-ink")}>{item.title}</Text>
         <Text testID="top-banner-body" className={cn(type.meta, "text-low-muted")}>{item.body}</Text>
