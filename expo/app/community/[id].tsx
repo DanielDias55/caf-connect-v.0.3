@@ -112,18 +112,20 @@ export default function CommunityDetailScreen() {
       </View>
 
       <View onLayout={({ nativeEvent }) => setIntroEnd(nativeEvent.layout.y + nativeEvent.layout.height)} style={{ paddingHorizontal: MARGIN }} className="pt-4">
-        {/* Status labels and the organiser share one line above the name, so the name has the full width. */}
-        <View testID="detail-labels" className="flex-row items-start gap-3">
-          <View className="min-h-[32px] flex-1 flex-row flex-wrap items-center gap-2">
-            {badges.map((badge) => <Pill key={badge} label={badge} tone={badge === "New!" || badge === "Member" ? "accent" : "tag"} />)}
-            {status === "requested" ? <Pill label="Request pending" tone="accent" /> : null}
+        {/* The organiser sits beside the labels and the name together, centred on the pair. */}
+        <View className="flex-row items-center gap-3">
+          <View className="flex-1 gap-3">
+            <View testID="detail-labels" className="flex-row flex-wrap gap-2">
+              {badges.map((badge) => <Pill key={badge} label={badge} tone={badge === "New!" || badge === "Member" ? "accent" : "tag"} />)}
+              {status === "requested" ? <Pill label="Request pending" tone="accent" /> : null}
+            </View>
+            <Text testID="detail-name" accessibilityRole="header" className={cn(type.pageTitle, "text-ink")}>{community.name}</Text>
           </View>
-          {organiser ? <View testID="detail-organiser" accessible accessibilityLabel={`Organised by ${firstName(organiser.name)}`} className="flex-row items-center gap-2">
-            <Avatar name={organiser.name} photo={organiser.photo} size={32} />
+          {organiser ? <View testID="detail-organiser" accessible accessibilityLabel={`Organised by ${firstName(organiser.name)}`} className="items-center gap-1">
+            <Avatar name={organiser.name} photo={organiser.photo} />
             <Text className={type.badge} style={{ color: colors.lowBody }}>{firstName(organiser.name)}</Text>
           </View> : null}
         </View>
-        <Text accessibilityRole="header" className={cn(type.pageTitle, "mt-3 text-ink")}>{community.name}</Text>
         <View className="mt-2">
           <FactLine facts={[
             { icon: "members", label: `${community.memberCount} members` },
