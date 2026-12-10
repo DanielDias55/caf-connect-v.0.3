@@ -52,9 +52,9 @@ export function SaveButton({ community, compact = false, testID }: { community: 
       else banner.show(communitySaved);
     }}
     className={cn(shape, compact ? "min-h-[48px] w-[48px] px-0" : "flex-1")}
-    style={{ backgroundColor: saved ? colors.lowSelected : colors.lowChip, borderColor: saved ? colors.lowSelectedOutline : colors.lowChip }}>
-    {saved ? <CardIcon name="unsave" size={20} tone="selected" /> : <FigmaIcon name="saved" width={18} tone="ink" />}
-    {compact ? null : <Text className={type.chip} style={{ color: saved ? colors.lowSelectedText : colors.lowBody }}>{saveLabel(saved)}</Text>}
+    style={{ backgroundColor: saved ? colors.lowCard : colors.lowChip, borderColor: saved ? colors.lowOutline : colors.lowChip }}>
+    {saved ? <CardIcon name="unsave" size={20} tone="ink" /> : <FigmaIcon name="saved" width={18} tone="ink" />}
+    {compact ? null : <Text className={cn(type.chip, saved ? "text-ink" : undefined)} style={saved ? undefined : { color: colors.lowBody }}>{saveLabel(saved)}</Text>}
   </Pressable>;
 }
 
