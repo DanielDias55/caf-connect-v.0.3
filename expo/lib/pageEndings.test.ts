@@ -25,7 +25,15 @@ test("the Communities list only claims what it listed", () => {
   expect(communitiesEnding({ mine: false, searching: false }).note).toContain("your picks");
   expect(communitiesEnding({ mine: false, searching: true }).note).toContain("matches");
   expect(communitiesEnding({ mine: true, searching: false }).note).toContain("you belong to");
-  expect(communitiesEnding({ mine: false, searching: false }).link).toBe("Suggest a community");
+});
+
+test("the Communities list offers two next steps: make your own, or check upcoming plans", () => {
+  for (const view of [{ mine: false, searching: false }, { mine: false, searching: true }, { mine: true, searching: false }]) {
+    const ending = communitiesEnding(view);
+    expect(ending.link).toBe("Make your own");
+    expect(ending.altLink).toBe("check upcoming plans");
+    expect(ending.tail).toBe("to get a feel for the crowd.");
+  }
 });
 
 test("the Plans page says plan and this time", () => {

@@ -11,13 +11,19 @@ export interface PageEnding {
   ask?: string;
   /** The next step, drawn as a link. */
   link?: string;
+  /** A second next step offered beside the first, joined with "or". */
+  altLink?: string;
+  /** Plain words that finish the sentence after the last next step. */
+  tail?: string;
 }
 
-const SUGGEST = { ask: "Don't see your crowd?", link: "Suggest a community" } as const;
+/** Two ways on when nothing fits: start a community, or try a plan first. */
+const NEXT = { link: "Make your own", altLink: "check upcoming plans", tail: "to get a feel for the crowd." } as const;
+const SUGGEST = { ask: "Don't see your crowd?", ...NEXT } as const;
 
 /** The Communities list: the line names what was actually listed, so it never claims more than the page showed. */
 export function communitiesEnding(view: { mine: boolean; searching: boolean }): PageEnding {
-  if (view.mine) return { note: "Those are all the communities you belong to.", ask: "Room for one more?", link: "Suggest a community" };
+  if (view.mine) return { note: "Those are all the communities you belong to.", ask: "Room for one more?", ...NEXT };
   if (view.searching) return { note: "You've seen every community in Aarhus that matches.", ...SUGGEST };
   return { note: "You've seen all your picks in Aarhus.", ...SUGGEST };
 }

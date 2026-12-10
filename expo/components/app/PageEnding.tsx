@@ -8,8 +8,8 @@ import { type } from "@/lib/typography";
 import { cn } from "@/lib/utils";
 
 /**
- * The small sign-off at the very bottom of a page: a mark, one line and sometimes a next step.
- * The next step is drawn as a link but is a plain view until its flow is approved.
+ * The small sign-off at the very bottom of a page: a mark, one line and sometimes one or two next steps.
+ * A next step is drawn as a link but is plain text until its flow is approved.
  */
 export function PageEnding({ icon, ending, testID = "page-ending" }: { icon: CommunityIconName; ending: Ending; testID?: string }) {
   const colors = useThemeColors();
@@ -29,7 +29,10 @@ export function PageEnding({ icon, ending, testID = "page-ending" }: { icon: Com
       {ending.link ? (
         <Text className={cn(type.meta, "max-w-[300px] text-center")} style={{ color: colors.lowMuted }}>
           {ending.ask ? `${ending.ask} ` : ""}
-          <Text className={cn(type.chip, "text-brand-deep underline")}>{ending.link}</Text>
+          <Text testID={`${testID}-link`} className={cn(type.chip, "text-brand-deep underline")}>{ending.link}</Text>
+          {ending.altLink ? " or " : ""}
+          {ending.altLink ? <Text testID={`${testID}-alt-link`} className={cn(type.chip, "text-brand-deep underline")}>{ending.altLink}</Text> : null}
+          {ending.tail ? ` ${ending.tail}` : ""}
         </Text>
       ) : null}
     </View>

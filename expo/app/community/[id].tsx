@@ -30,8 +30,11 @@ import { cn } from "@/lib/utils";
 const MARGIN = 18;
 // Height of the row that holds Back, below the status bar.
 const BAR = 60;
-// Height of the Join and Save bar at the bottom, above the bottom inset.
+// Height of the Join and Save bar at the bottom, above the bottom inset, until the bar has been measured.
 const JOIN_BAR = 76;
+// Space between the page's ending and what follows it: the Join bar, or the screen's end for members.
+const END_GAP = 8;
+const END_GAP_MEMBER = 16;
 
 /** A round control over the photo; fixed paper and charcoal, because the photo stays bright in dark appearance. */
 function RoundButton({ icon, label, onPress, testID }: { icon: CardIconName; label: string; onPress: () => void; testID: string }) {
@@ -56,6 +59,8 @@ export default function CommunityDetailScreen() {
   const [photoEnd, setPhotoEnd] = useState(Number.POSITIVE_INFINITY);
   const [pastPhoto, setPastPhoto] = useState(false);
   const [plansWidth, setPlansWidth] = useState(0);
+  // The Join bar grows with the text size, so the page reserves its measured height (bottom inset included).
+  const [barHeight, setBarHeight] = useState(JOIN_BAR + insets.bottom);
   const community = communities.find((c) => c.id === id);
   const status = community ? joinStatus(community, currentMemberId, participation) : "none";
   const member = status === "member";
@@ -64,7 +69,7 @@ export default function CommunityDetailScreen() {
   const bar = !member && passed;
   // A post is viewed once all of it has stayed between the bar holding Back and the Join bar (or the screen's end).
   const { height: screenHeight } = useWindowDimensions();
-  const postView = usePostView(post?.id, { top: insets.top + BAR, bottom: screenHeight - (bar ? JOIN_BAR + insets.bottom : 0) });
+  const postView = usePostView(post?.id, { top: insets.top + BAR, bottom: screenHeight - (bar ? barHeight : 0) });
   const back = () => (router.canGoBack() ? router.back() : router.replace("/communities"));
 
   // Light status text while the photo is under it; the usual tone once the page surface takes over.
@@ -102,7 +107,7 @@ export default function CommunityDetailScreen() {
         setPastPhoto(nativeEvent.contentOffset.y > photoEnd - insets.top - BAR);
         postView.check();
       }}
-      contentContainerStyle={{ ...readable, paddingBottom: insets.bottom + 24 + (member ? 0 : JOIN_BAR) }}>
+      contentContainerStyle={{ ...readable, paddingBottom: member ? insets.bottom + END_GAP_MEMBER : barHeight + END_GAP }}>
       <View className="bg-low-media" style={{ aspectRatio: 1 }} onLayout={({ nativeEvent }) => setPhotoEnd(nativeEvent.layout.height)}>
         <CardMedia community={community} />
         {/* A fade so the status bar and the two round buttons stay clear on a bright photo. */}
@@ -186,8 +191,10 @@ export default function CommunityDetailScreen() {
 
     {topBar}
 
-    {bar ? <Animated.View testID="join-bar" entering={SlideInDown} exiting={SlideOutDown} className="absolute bottom-0 left-0 right-0 border-t-[1px]"
-      style={{ backgroundColor: colors.tabBar, borderColor: colors.lowOutline, paddingTop: 12, paddingBottom: insets.bottom + 12, paddingHorizontal: MARGIN }}>
+    {/* Positioned inline: with an entering animation the absolute className is lost, which put the bar in the flow and doubled the space under the ending. */}
+    {bar ? <Animated.View testID="join-bar" entering={SlideInDown} exiting={SlideOutDown} className="border-t-[1px]"
+      onLayout={({ nativeEvent }) => setBarHeight(Math.ceil(nativeEvent.layout.height))}
+      style={{ position: "absolute", left: 0, right: 0, bottom: 0, backgroundColor: colors.tabBar, borderColor: colors.lowOutline, paddingTop: 12, paddingBottom: insets.bottom + 12, paddingHorizontal: MARGIN }}>
       <View className="flex-row gap-2" style={readable}>
         <JoinButton testID="join-bar-button" community={community} />
         <SaveButton testID="save-bar-button" community={community} compact />
