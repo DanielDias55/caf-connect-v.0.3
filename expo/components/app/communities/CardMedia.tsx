@@ -11,8 +11,7 @@ import { topicIcon } from "./topicIcons";
 import { useMouseSwipe } from "./useMouseSwipe";
 
 /** Native paged photos, with a clearly labelled non-playing demo video thumbnail. */
-/** `videoLift` raises the video label where a page draws its own labels along the photo's bottom edge. */
-export function CardMedia({ community, onPress, videoLift = 64 }: { community: Community; onPress?: () => void; videoLift?: number }) {
+export function CardMedia({ community, onPress }: { community: Community; onPress?: () => void }) {
   const colors = useThemeColors();
   const scroll = useRef<ScrollViewInstance>(null);
   const [width, setWidth] = useState(0);
@@ -43,7 +42,7 @@ export function CardMedia({ community, onPress, videoLift = 64 }: { community: C
         accessibilityLabel={onPress ? `Open ${community.name}` : undefined} onPress={() => { if (!dragged.current) onPress?.(); }} style={{ width, height: "100%" }}>
         <Image source={item.source} style={StyleSheet.absoluteFill} contentFit="cover"
           accessibilityLabel={`${community.name}, ${item.video ? "demo video thumbnail" : `photo ${i + 1}`}`} />
-        {item.video ? <View className="absolute left-4 right-4 items-center gap-2" style={{ bottom: videoLift }}>
+        {item.video ? <View className="absolute bottom-[64px] left-4 right-4 items-center gap-2">
           <View className="h-[52px] w-[52px] items-center justify-center rounded-full bg-paper"><CardIcon name="play" size={28} onPhoto /></View>
           <Text className="rounded-full bg-charcoal px-3 py-1 font-jakarta-medium text-[13px] leading-[18px] text-paper">Video preview · Demo thumbnail</Text>
         </View> : null}

@@ -30,9 +30,6 @@ const MARGIN = 18;
 const BAR = 60;
 // Height of the Join and Save bar at the bottom, above the bottom inset.
 const JOIN_BAR = 76;
-// How far above the photo's bottom edge the status labels sit, clear of the photo dots; the video label is raised above them.
-const LABELS = 52;
-const VIDEO_LABEL = 124;
 
 /** A round control over the photo; fixed paper and charcoal, because the photo stays bright in dark appearance. */
 function RoundButton({ icon, label, onPress, testID }: { icon: CardIconName; label: string; onPress: () => void; testID: string }) {
@@ -105,35 +102,34 @@ export default function CommunityDetailScreen() {
       }}
       contentContainerStyle={{ ...readable, paddingBottom: insets.bottom + 24 + (member ? 0 : JOIN_BAR) }}>
       <View className="bg-low-media" style={{ aspectRatio: 1 }} onLayout={({ nativeEvent }) => setPhotoEnd(nativeEvent.layout.height)}>
-        <CardMedia community={community} videoLift={VIDEO_LABEL} />
+        <CardMedia community={community} />
         {/* A fade so the status bar and the two round buttons stay clear on a bright photo. */}
         <LinearGradient pointerEvents="none" colors={[colors.photoScrim, colors.photoScrimClear]} style={{ position: "absolute", left: 0, right: 0, top: 0, height: insets.top + BAR }} />
         <View className="absolute" style={{ top: insets.top + 8, right: MARGIN }}>
           <RoundButton testID="detail-report" icon="flag" label={`Report ${community.name}`}
             onPress={() => toast.show({ message: "Report sent. Thank you for telling us.", action: { label: "Undo", onPress: () => {} } })} />
         </View>
-        {/* Status labels sit on the photo, as on the Communities cards, so nothing stands above the name. */}
-        <View testID="detail-labels" pointerEvents="none" className="absolute flex-row flex-wrap-reverse gap-1" style={{ left: MARGIN, right: MARGIN, bottom: LABELS }}>
-          {badges.map((badge) => <Pill key={badge} label={badge} tone={badge === "New!" || badge === "Member" ? "accent" : "badge"} />)}
-          {status === "requested" ? <Pill label="Request pending" tone="accent" /> : null}
-        </View>
       </View>
 
       <View onLayout={({ nativeEvent }) => setIntroEnd(nativeEvent.layout.y + nativeEvent.layout.height)} style={{ paddingHorizontal: MARGIN }} className="pt-4">
-        {/* The name leads; the organiser sits beside the name and its facts, centred on the pair. */}
-        <View className="flex-row items-center gap-3">
-          <View className="flex-1 gap-2">
-            <Text accessibilityRole="header" className={cn(type.pageTitle, "text-ink")}>{community.name}</Text>
-            <FactLine facts={[
-              { icon: "members", label: `${community.memberCount} members` },
-              { icon: "location", label: location, describe: member ? `Location: ${location}` : "Location hidden until accepted" },
-              ...(community.audience ? [{ icon: "person" as const, label: community.audience }] : []),
-            ]} />
+        {/* Status labels and the organiser share one line above the name, so the name has the full width. */}
+        <View testID="detail-labels" className="flex-row items-start gap-3">
+          <View className="min-h-[32px] flex-1 flex-row flex-wrap items-center gap-2">
+            {badges.map((badge) => <Pill key={badge} label={badge} tone={badge === "New!" || badge === "Member" ? "accent" : "tag"} />)}
+            {status === "requested" ? <Pill label="Request pending" tone="accent" /> : null}
           </View>
-          {organiser ? <View accessible accessibilityLabel={`Organised by ${firstName(organiser.name)}`} className="items-center gap-1">
-            <Avatar name={organiser.name} photo={organiser.photo} />
+          {organiser ? <View testID="detail-organiser" accessible accessibilityLabel={`Organised by ${firstName(organiser.name)}`} className="flex-row items-center gap-2">
+            <Avatar name={organiser.name} photo={organiser.photo} size={32} />
             <Text className={type.badge} style={{ color: colors.lowBody }}>{firstName(organiser.name)}</Text>
           </View> : null}
+        </View>
+        <Text accessibilityRole="header" className={cn(type.pageTitle, "mt-3 text-ink")}>{community.name}</Text>
+        <View className="mt-2">
+          <FactLine facts={[
+            { icon: "members", label: `${community.memberCount} members` },
+            { icon: "location", label: location, describe: member ? `Location: ${location}` : "Location hidden until accepted" },
+            ...(community.audience ? [{ icon: "person" as const, label: community.audience }] : []),
+          ]} />
         </View>
         <Text className={cn(type.body, "mt-4")} style={{ color: colors.lowBody }}>{community.about}</Text>
         <View className="mt-3 flex-row flex-wrap gap-2">
