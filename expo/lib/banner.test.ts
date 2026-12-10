@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-import { banner, communityUnsaved, reportSent, requestSent, requestWithdrawn, sharingUnavailable } from "./banner";
+import { banner, communitySaved, communityUnsaved, reportSent, requestSent, requestWithdrawn, sharingUnavailable } from "./banner";
 
 test("a request to join is confirmed with a title and a short line about host approval", () => {
   expect(requestSent.title).toBe("Request sent");
@@ -19,8 +19,9 @@ test("one banner shows at a time, and an old banner's timer cannot remove a newe
 
 test("every notification has a short title and a line under it", () => {
   expect(requestWithdrawn.title).toBe("Request withdrawn");
+  expect(communitySaved.title).toBe("Community saved");
   expect(communityUnsaved.title).toBe("Community unsaved");
-  for (const item of [requestSent, requestWithdrawn, communityUnsaved, reportSent, sharingUnavailable]) {
+  for (const item of [requestSent, requestWithdrawn, communitySaved, communityUnsaved, reportSent, sharingUnavailable]) {
     expect(item.title.length).toBeLessThanOrEqual(24);
     expect(item.body.length).toBeGreaterThan(0);
   }

@@ -2,7 +2,7 @@ import { useRouter } from "expo-router";
 import { Pressable, Share, Text, View } from "react-native";
 
 import { type Community, currentMemberId } from "@/data/demo";
-import { banner, sharingUnavailable } from "@/lib/banner";
+import { banner, communitySaved, sharingUnavailable } from "@/lib/banner";
 import { invitesNotices, joinLabel, joinStatus, saveLabel } from "@/lib/communityDetail";
 import { communityMembership, useCommunityMembership } from "@/lib/communityMembership";
 import { tick } from "@/lib/haptics";
@@ -31,7 +31,7 @@ export function ShareButton({ community, testID }: { community: Community; testI
   </Pressable>;
 }
 
-/** Saves a community for later, or removes it again; `compact` shows the icon alone. A new save opens the notices pop-up; removing one opens the pop-up that asks first. */
+/** Saves a community for later, or removes it again; `compact` shows the icon alone. A new save opens the notices pop-up, then the "saved" notification; removing one opens the pop-up that asks first. */
 export function SaveButton({ community, compact = false, testID }: { community: Community; compact?: boolean; testID?: string }) {
   const colors = useThemeColors();
   const router = useRouter();
@@ -47,7 +47,9 @@ export function SaveButton({ community, compact = false, testID }: { community: 
       }
       const invite = invitesNotices(community.id, communityMembership.get());
       communityMembership.toggleSaved(community.id);
+      // The pop-up shows the "saved" notification itself once it has left; with no pop-up it shows now.
       if (invite) router.push({ pathname: "/community-notices", params: { id: community.id } });
+      else banner.show(communitySaved);
     }}
     className={cn(shape, compact ? "min-h-[48px] w-[48px] px-0" : "flex-1")}
     style={{ backgroundColor: saved ? colors.lowSelected : colors.lowChip, borderColor: saved ? colors.lowSelectedOutline : colors.lowChip }}>

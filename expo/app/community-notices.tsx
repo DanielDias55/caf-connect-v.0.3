@@ -9,6 +9,7 @@ import { scheduleOnRN } from "react-native-worklets";
 import { CardIcon } from "@/components/app/communities/CardIcon";
 import { SlideToConfirm } from "@/components/app/community-detail/SlideToConfirm";
 import { communities } from "@/data/demo";
+import { banner, communitySaved } from "@/lib/banner";
 import { noticesTitle } from "@/lib/communityDetail";
 import { communityMembership } from "@/lib/communityMembership";
 import { success } from "@/lib/haptics";
@@ -24,7 +25,7 @@ const settle = { duration: tempo.card, dampingRatio: 1 } as const;
 /**
  * Shown right after a community is saved: the new-plan notices in big letters, read from top to bottom, with a
  * track to slide. Sliding switches notices on; "Not now" or a tap outside closes it and leaves them off.
- * Demo only: no notice is sent yet.
+ * Once the panel has left, the top notification confirms the save. Demo only: no notice is sent yet.
  */
 export default function CommunityNoticesScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -49,6 +50,8 @@ export default function CommunityNoticesScreen() {
     left.current = true;
     if (router.canGoBack()) router.back();
     else router.replace("/communities");
+    // The community is saved whichever way the pop-up closes, so the notification follows every time.
+    banner.show(communitySaved);
   }, [router]);
   const close = useCallback(() => {
     open.value = withSpring(0, settle, () => {
