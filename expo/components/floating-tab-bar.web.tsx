@@ -10,11 +10,14 @@ import { tabLabel } from "@/lib/typography";
 import type { TabAction } from "./tab-action-shared";
 
 const BAR_HEIGHT = 62;
-const BAR_GAP = 16;
+/** The capsule floats this far above the bottom edge (or the home indicator). */
+const BAR_GAP = 8;
+/** Height of the soft edge above the capsule where the blur beneath it fades out. */
+const BAR_FADE = 28;
 
 /** Bottom space a tab screen's scroll content needs to clear the floating tab bar in Quick view. */
 export function useTabBarClearance(): number {
-  return BAR_HEIGHT + BAR_GAP * 2 + useSafeAreaInsets().bottom;
+  return BAR_HEIGHT + BAR_GAP + BAR_FADE + useSafeAreaInsets().bottom;
 }
 
 /**
@@ -51,8 +54,27 @@ export function FloatingTabBar({
     };
     return o.href !== null && o.tabBarItemStyle?.display !== "none";
   });
+  // Blurred, lightly tinted zone from the screen's bottom edge to just above the capsule; the mask dissolves its top edge.
+  const mask = "linear-gradient(to top, #000 0%, #000 45%, transparent 100%)";
+  const haze = {
+    backgroundColor: colors.tabScrim,
+    backdropFilter: "blur(10px)",
+    WebkitBackdropFilter: "blur(10px)",
+    maskImage: mask,
+    WebkitMaskImage: mask,
+  } as object;
   return (
+    <>
     <View
+      testID="tab-bar-haze"
+      pointerEvents="none"
+      style={[
+        { position: "absolute", left: 0, right: 0, bottom: 0, height: BAR_HEIGHT + BAR_GAP + BAR_FADE + insets.bottom },
+        haze,
+      ]}
+    />
+    <View
+      testID="tab-bar"
       pointerEvents="box-none"
       style={{
         position: "absolute",
@@ -60,7 +82,7 @@ export function FloatingTabBar({
         right: 0,
         bottom: BAR_GAP + insets.bottom,
         alignItems: "center",
-        paddingHorizontal: 20,
+        paddingHorizontal: 16,
       }}
     >
       <View
@@ -81,7 +103,7 @@ export function FloatingTabBar({
               padding: 4,
               gap: 2,
               flexShrink: 1,
-              width: 350,
+              width: 400,
               maxWidth: "100%",
               borderRadius: BAR_HEIGHT / 2,
             },
@@ -111,17 +133,18 @@ export function FloatingTabBar({
                 key={route.key}
                 accessibilityRole="tab"
                 accessibilityState={{ selected: focused }}
+                aria-selected={focused}
                 accessibilityLabel={options.tabBarAccessibilityLabel ?? label}
                 onPress={onPress}
                 style={{
                   minWidth: 0,
                   flex: 1,
-                  minHeight: 44,
-                  paddingHorizontal: 8,
+                  minHeight: 48,
+                  paddingHorizontal: 2,
                   borderRadius: (BAR_HEIGHT - 8) / 2,
                   alignItems: "center",
                   justifyContent: "center",
-                  gap: 2,
+                  gap: 4,
                   backgroundColor: focused
                     ? colors.tabIndicator
                     : "transparent",
@@ -157,6 +180,7 @@ export function FloatingTabBar({
                   ) : null}
                 </View>
                 <Text
+                  numberOfLines={1}
                   style={{
                     ...tabLabel,
                     color: tint,
@@ -193,5 +217,6 @@ export function FloatingTabBar({
         ) : null}
       </View>
     </View>
+    </>
   );
 }

@@ -1,6 +1,6 @@
 import { Tabs } from "expo-router/js-tabs";
-import { SymbolView } from "expo-symbols";
 
+import { TabIcon } from "@/components/app/TabIcon";
 import { FloatingTabBar } from "@/components/floating-tab-bar";
 import { tabs } from "@/lib/tabs";
 import { useThemeColors } from "@/lib/theme";
@@ -18,9 +18,7 @@ export default function TabsLayout() {
           name={tab.name}
           options={{
             title: tab.title,
-            tabBarIcon: ({ color, size }) => (
-              <SymbolView name={{ web: tab.web }} tintColor={color} size={size} />
-            ),
+            tabBarIcon: ({ color, size, focused }) => <TabIcon name={tab.icon} color={color} size={size} focused={focused} />,
           }}
         />
       ))}

@@ -8,7 +8,8 @@ export interface AppTab {
   purpose: string;
   sf: { default: SFSymbol; selected: SFSymbol };
   md: AndroidSymbol;
-  web: AndroidSymbol;
+  /** Line icon drawn by `TabIcon` in Quick view's bar; `sf` and `md` are the closest system symbols for the phones' own bars. */
+  icon: "explore" | "plans" | "communities" | "profile";
 }
 
 /** The app's four main pages, in bar order. Both tab layouts map over this list. */
@@ -19,7 +20,7 @@ export const tabs: AppTab[] = [
     purpose: "Discover relevant communities, plans and local opportunities.",
     sf: { default: "safari", selected: "safari.fill" },
     md: "explore",
-    web: "explore",
+    icon: "explore",
   },
   {
     name: "plans",
@@ -27,23 +28,23 @@ export const tabs: AppTab[] = [
     purpose: "Browse, create and join activities.",
     sf: { default: "calendar", selected: "calendar" },
     md: "calendar_today",
-    web: "calendar_today",
+    icon: "plans",
   },
   {
     name: "communities",
     title: "Communities",
     purpose: "Discover, create and join established or informal communities.",
-    sf: { default: "person.3", selected: "person.3.fill" },
-    md: "groups",
-    web: "groups",
+    sf: { default: "person.2", selected: "person.2.fill" },
+    md: "group",
+    icon: "communities",
   },
   {
     name: "profile",
     title: "Profile",
     purpose: "Manage personal identity, interests, participation and settings.",
-    sf: { default: "person.crop.circle", selected: "person.crop.circle.fill" },
-    md: "account_circle",
-    web: "account_circle",
+    sf: { default: "person", selected: "person.fill" },
+    md: "person",
+    icon: "profile",
   },
 ];
 
