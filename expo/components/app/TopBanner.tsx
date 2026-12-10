@@ -51,13 +51,14 @@ function BannerView({ item }: { item: ShownBanner }) {
     style={[{ position: "absolute", left: 12, right: 12, top: insets.top + 8, zIndex: 900, alignItems: "center" }, motion]}>
     <Pressable testID="top-banner" accessibilityRole="alert" accessibilityLiveRegion="polite"
       accessibilityLabel={`${item.title}. ${item.body}`} accessibilityHint="Tap to dismiss" onPress={leave}
-      className="w-full max-w-[480px] flex-row items-center gap-3 rounded-[18px] border-[1px] p-3 active:opacity-90"
+      className="w-full max-w-[480px] flex-row items-start gap-3 rounded-[18px] border-[1px] p-3 active:opacity-90"
       style={{ backgroundColor: colors.lowCard, borderColor: colors.lowOutline, boxShadow: colors.tabShadow }}>
-      <AppLogo size={40} />
       <View className="flex-1">
         <Text testID="top-banner-title" className={cn(type.action, "text-ink")}>{item.title}</Text>
         <Text testID="top-banner-body" className={cn(type.meta, "text-low-muted")}>{item.body}</Text>
       </View>
+      {/* The mark sits in the top right corner, beside the title. */}
+      <AppLogo size={28} />
     </Pressable>
   </Animated.View>;
 }

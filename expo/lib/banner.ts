@@ -14,7 +14,7 @@ export const BANNER_MS = 5000;
 /** Shown after someone asks to join a community (the user's wording). */
 export const requestSent: Banner = {
   title: "Request sent",
-  body: "Your request to join the community has been sent and is now pending approval from the host.",
+  body: "Your request to join the community has been sent and is now pending host approval.",
 };
 
 let current: ShownBanner | null = null;

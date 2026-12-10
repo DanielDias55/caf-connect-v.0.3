@@ -2,9 +2,9 @@ import { expect, test } from "bun:test";
 
 import { banner, requestSent } from "./banner";
 
-test("a request to join is confirmed with a title and a line about the host's approval", () => {
+test("a request to join is confirmed with a title and a short line about host approval", () => {
   expect(requestSent.title).toBe("Request sent");
-  expect(requestSent.body).toContain("pending approval from the host");
+  expect(requestSent.body).toContain("pending host approval");
 });
 
 test("one banner shows at a time, and an old banner's timer cannot remove a newer one", () => {
