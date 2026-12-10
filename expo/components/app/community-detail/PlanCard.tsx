@@ -5,7 +5,7 @@ import { CardIcon } from "@/components/app/communities/CardIcon";
 import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
 import { Pill } from "@/components/app/communities/Pill";
 import { currentMemberId, type Member, members, type Plan } from "@/data/demo";
-import { firstName, planMatch } from "@/lib/communityDetail";
+import { attendeeStack, firstName, planMatch } from "@/lib/communityDetail";
 import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
 import { cn } from "@/lib/utils";
@@ -27,7 +27,8 @@ export function PlanCard({ plan, past, width }: { plan: Plan; past: boolean; wid
   const time = start.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   const host = person(plan.hostId);
   const going = plan.attendeeIds.length;
-  const shown = plan.attendeeIds.slice(0, 4).flatMap((id) => person(id) ?? []);
+  const stack = attendeeStack(plan.attendeeIds);
+  const shown = stack.shown.flatMap((id) => person(id) ?? []);
   const match = planMatch(plan.interests, person(currentMemberId)?.interests ?? []);
   return <View testID={`plan-${plan.id}`} className="overflow-hidden rounded-[16px] border-[1px] bg-low-card" style={{ width, borderColor: colors.lowOutline }}>
     <View className="bg-low-media" style={{ aspectRatio: 16 / 9 }}>
@@ -67,6 +68,10 @@ export function PlanCard({ plan, past, width }: { plan: Plan; past: boolean; wid
       <View className="flex-row items-center gap-2">
         <View className="flex-row items-center">
           {shown.map((m, i) => <View key={m.id} className={i === 0 ? "" : "-ml-2"}><Avatar name={m.name} photo={m.photo} size={32} /></View>)}
+          {/* The plus says more people are coming than the four shown. */}
+          {stack.more ? <View testID={`plan-more-${plan.id}`} className="-ml-2 h-[32px] w-[32px] items-center justify-center rounded-full border-[1px]" style={{ backgroundColor: colors.lowChip, borderColor: colors.lowOutline }}>
+            <CardIcon name="plus" size={16} />
+          </View> : null}
         </View>
         <Text className={cn(type.meta, "flex-1")} style={{ color: colors.lowMuted }}>{going} {past ? "went" : "going"}</Text>
       </View>

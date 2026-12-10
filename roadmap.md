@@ -19,4 +19,4 @@
 
 - Completed: on the community page Back stays at the top while scrolling and Report stays on the photo; a status bar (time, signal, Wi-Fi, battery) is drawn on every screen in Quick view. Checked in Quick view (light and dark); not on phone simulators, where the phone shows its own status bar.
 
-- Completed: new plan card from the Figma frame on community pages (three plans at most, a single plan fills the width, "View all" only when there are more). Checked in Quick view (light and dark), not on phone simulators. Open: what the "+" on the Figma card does; the View all page; whether a plan's venue should be hidden from people who are not members yet.
+- Completed: new plan card from the Figma frame on community pages (three plans at most, a single plan fills the width, "View all" only when there are more). Checked in Quick view (light and dark), not on phone simulators. The "+" after the profile stack shows when more than four people are coming. Open: the View all page; whether a plan's venue should be hidden from people who are not members yet.

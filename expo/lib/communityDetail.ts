@@ -53,6 +53,11 @@ export function planPreview<T>(plans: readonly T[]): { shown: T[]; more: number 
 /** A lone plan fills the space between the page margins; several leave a strip of the next one showing. */
 export const planCardWidth = (count: number, available: number): number =>
   count <= 1 ? available : Math.round(available * 0.86);
+/** The profile stack on a plan shows four people at most; `more` says a plus follows because others are coming too. */
+export const PLAN_STACK = 4;
+export function attendeeStack<T>(attendees: readonly T[]): { shown: T[]; more: boolean } {
+  return { shown: attendees.slice(0, PLAN_STACK), more: attendees.length > PLAN_STACK };
+}
 /** Why a plan suits the reader: the first of the plan's topics that is also one of theirs. */
 export const planMatch = (planInterests: readonly string[], mine: readonly string[]): string | undefined =>
   planInterests.find((interest) => mine.includes(interest));

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { planCardWidth, planMatch, planPreview, offersNotices, welcomesFirstTimers, hasMemberOnlyPosts, joinStatus, latestPost, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest } from "./communityDetail";
+import { attendeeStack, planCardWidth, planMatch, planPreview, offersNotices, welcomesFirstTimers, hasMemberOnlyPosts, joinStatus, latestPost, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest } from "./communityDetail";
 
 const open = { id: "a", memberIds: ["other"] };
 const mine = { id: "b", memberIds: ["me"] };
@@ -73,4 +73,8 @@ test("a lone plan fills the width between the margins; several leave the next on
 test("a plan matches the reader through the first topic they share, or not at all", () => {
   expect(planMatch(["Hiking", "Photography"], ["Coffee", "Photography", "Hiking"])).toBe("Hiking");
   expect(planMatch(["Cooking"], ["Coffee"])).toBeUndefined();
+});
+test("the profile stack shows four people at most, with a plus only when more are coming", () => {
+  expect(attendeeStack(["a", "b", "c", "d"])).toEqual({ shown: ["a", "b", "c", "d"], more: false });
+  expect(attendeeStack(["a", "b", "c", "d", "e"])).toEqual({ shown: ["a", "b", "c", "d"], more: true });
 });
