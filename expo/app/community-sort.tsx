@@ -59,7 +59,10 @@ export default function CommunitySortScreen() {
                     borderColor: chosen ? colors.lowSelectedOutline : colors.lowOutline,
                   }}
                 >
-                  <FigmaIcon name={sortIcon[choice.value]} width={24} tone={chosen ? "selected" : "brand"} />
+                  {/* Level with the name, so it stays at the top when the description runs onto a second line. */}
+                  <View testID={`sort-icon-${choice.value}`} className="-mt-[1px] self-start">
+                    <FigmaIcon name={sortIcon[choice.value]} width={24} tone={chosen ? "selected" : "brand"} />
+                  </View>
                   <View className="flex-1">
                     <Text className={cn(type.supportingStrong, chosen ? undefined : "text-ink")} style={chosen ? { color: colors.lowSelectedText } : undefined}>
                       {choice.label}
