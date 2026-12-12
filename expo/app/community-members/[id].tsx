@@ -86,15 +86,19 @@ export default function CommunityMembersScreen() {
   const rows: Row[] = [];
   const add = (title: string, list: MemberEntry<Member>[]) => {
     if (list.length === 0) return;
-    rows.push({ kind: "heading", key: `h-${title}`, title, sortable: rows.length === 0 });
+    rows.push({ kind: "heading", key: `h-${title}`, title, sortable: false });
     list.forEach((entry, i) => rows.push({ kind: "member", key: entry.person.id, entry, last: i === list.length - 1 }));
   };
   if (searching) add(memberResultsTitle(shown.length), shown);
   else {
     const { team, members } = memberSections(shown);
-    add("Organisers & welcomers", team);
+    add("Organisers", team);
     add("Members", members);
   }
+  // The order control sits across from "Members"; a list without that heading keeps it on its only heading.
+  const headings = rows.filter((row) => row.kind === "heading");
+  const sortHeading = headings.find((row) => row.title === "Members") ?? headings[0];
+  if (sortHeading) sortHeading.sortable = true;
 
   const tools = (
     <View>
