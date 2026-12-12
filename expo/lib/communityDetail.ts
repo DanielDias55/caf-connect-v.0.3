@@ -117,12 +117,22 @@ export const planMatch = (planInterests: readonly string[], mine: readonly strin
   planInterests.find((interest) => mine.includes(interest));
 
 export interface DetailPost { communityId: string; postedAt: string; public: boolean }
-/** The newest post the person may see: people who are not members see public announcements only. */
-export function latestPost<T extends DetailPost>(posts: readonly T[], communityId: string, member: boolean): T | undefined {
+/** The posts the person may see, newest first: people who are not members see public announcements only. */
+export function visiblePosts<T extends DetailPost>(posts: readonly T[], communityId: string, member: boolean): T[] {
   return posts
     .filter((post) => post.communityId === communityId && (member || post.public))
-    .sort((a, b) => Date.parse(b.postedAt) - Date.parse(a.postedAt))[0];
+    .sort((a, b) => Date.parse(b.postedAt) - Date.parse(a.postedAt));
 }
+/** The newest post the person may see. */
+export const latestPost = <T extends DetailPost>(posts: readonly T[], communityId: string, member: boolean): T | undefined =>
+  visiblePosts(posts, communityId, member)[0];
+/** Activity opens with the newest three posts; a button under them shows the rest. */
+export const POST_PREVIEW = 3;
+export function postPreview<T>(posts: readonly T[], expanded: boolean): { shown: T[]; hidden: number } {
+  const shown = expanded ? [...posts] : posts.slice(0, POST_PREVIEW);
+  return { shown, hidden: posts.length - shown.length };
+}
+export const morePostsLabel = (hidden: number): string => (hidden === 1 ? "Show 1 more post" : `Show ${hidden} more posts`);
 /** Whether the community has posts this person cannot see yet. */
 export function hasMemberOnlyPosts(posts: readonly DetailPost[], communityId: string, member: boolean): boolean {
   return !member && posts.some((post) => post.communityId === communityId && !post.public);

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { fullyInFrame, VIEW_DWELL_MS, viewCount, viewsLabel, invitesNotices, attendeeStack, planCardWidth, planMatch, planPreview, offersNotices, hasMemberOnlyPosts, joinStatus, latestPost, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest, joinConfirm, joinLabel, saveLabel, joinWelcome, removeSaved, withdrawRequest, undoConfirm, isUndoKind, pinnedFacts } from "./communityDetail";
+import { fullyInFrame, VIEW_DWELL_MS, viewCount, viewsLabel, invitesNotices, attendeeStack, planCardWidth, planMatch, planPreview, offersNotices, hasMemberOnlyPosts, joinStatus, latestPost, visiblePosts, postPreview, morePostsLabel, POST_PREVIEW, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest, joinConfirm, joinLabel, saveLabel, joinWelcome, removeSaved, withdrawRequest, undoConfirm, isUndoKind, pinnedFacts } from "./communityDetail";
 
 const open = { id: "a", memberIds: ["other"] };
 const mine = { id: "b", memberIds: ["me"] };
@@ -31,6 +31,26 @@ test("people who are not members see public announcements only", () => {
   expect(hasMemberOnlyPosts(posts, "a", false)).toBe(true);
   expect(hasMemberOnlyPosts(posts, "a", true)).toBe(false);
   expect(latestPost(posts, "none", true)).toBeUndefined();
+});
+test("activity opens with the newest three posts and a button shows the rest", () => {
+  expect(POST_PREVIEW).toBe(3);
+  const six = ["a", "b", "c", "d", "e", "f"];
+  expect(postPreview(six, false)).toEqual({ shown: ["a", "b", "c"], hidden: 3 });
+  expect(postPreview(six, true)).toEqual({ shown: six, hidden: 0 });
+  expect(postPreview(["a", "b"], false)).toEqual({ shown: ["a", "b"], hidden: 0 });
+  expect(morePostsLabel(3)).toBe("Show 3 more posts");
+  expect(morePostsLabel(1)).toBe("Show 1 more post");
+});
+test("activity lists every post the person may see, newest first", () => {
+  const posts = [
+    { id: "old", communityId: "a", postedAt: "2026-12-01T10:00:00Z", public: true },
+    { id: "new", communityId: "a", postedAt: "2026-12-09T10:00:00Z", public: true },
+    { id: "members", communityId: "a", postedAt: "2026-12-05T10:00:00Z", public: false },
+    { id: "elsewhere", communityId: "z", postedAt: "2026-12-10T10:00:00Z", public: true },
+  ];
+  expect(visiblePosts(posts, "a", false).map((p) => p.id)).toEqual(["new", "old"]);
+  expect(visiblePosts(posts, "a", true).map((p) => p.id)).toEqual(["new", "members", "old"]);
+  expect(posts[0]?.id).toBe("old");
 });
 test("plans split into upcoming (soonest first) and past (most recent first)", () => {
   const plans = [

@@ -1,12 +1,12 @@
 import { Image } from "expo-image";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 import { FlatList, Pressable, Switch, Text, View } from "react-native";
 
 import { CardIcon } from "@/components/app/communities/CardIcon";
 import { Pill } from "@/components/app/communities/Pill";
 import { type Community, type CommunityPost, type Member, members } from "@/data/demo";
-import { usePostSeen } from "@/lib/activityViews";
-import { firstName, type JoinStatus, noticesTitle, relativeDay, viewCount, viewsLabel } from "@/lib/communityDetail";
+import { usePostSeen, usePostView } from "@/lib/activityViews";
+import { firstName, type JoinStatus, type Span, noticesTitle, relativeDay, viewCount, viewsLabel } from "@/lib/communityDetail";
 import { communityMembership, useCommunityMembership } from "@/lib/communityMembership";
 import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
@@ -84,7 +84,14 @@ export function MembersCard({ community, status }: { community: Community; statu
   </Surface>;
 }
 
-/** The latest post: who shared it, its photo and label, the words, the day and how many people viewed it. Its menu waits for a later page. */
+/** A post in the Activity list that counts its own view; `register` hands its check to the page's scroll handler. */
+export function TrackedPost({ post, frame, register }: { post: CommunityPost; frame: Span; register: (check: () => void) => () => void }) {
+  const view = usePostView(post.id, frame);
+  useEffect(() => register(view.check), [register, view.check]);
+  return <View ref={view.ref} collapsable={false} onLayout={view.check}><ActivityPost post={post} /></View>;
+}
+
+/** One post: who shared it, its photo and label, the words, the day and how many people viewed it. Its menu waits for a later page. */
 export function ActivityPost({ post }: { post: CommunityPost }) {
   const colors = useThemeColors();
   const author = person(post.authorId);

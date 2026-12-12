@@ -28,6 +28,21 @@ export function usePostSeen(postId: string): boolean {
   return useSyncExternalStore(subscribe, get, get);
 }
 
+/** The checks of every post on a page, so one scroll handler can run them all. */
+export function usePostChecks() {
+  const checks = useRef(new Set<() => void>()).current;
+  const register = useCallback((check: () => void) => {
+    checks.add(check);
+    return () => {
+      checks.delete(check);
+    };
+  }, [checks]);
+  const checkAll = useCallback(() => {
+    for (const check of checks) check();
+  }, [checks]);
+  return { register, checkAll };
+}
+
 /**
  * Counts a view once the post under `ref` has stayed fully inside `frame` (in window coordinates) for the dwell time.
  * Call `check` whenever the post may have moved: on scroll and on layout.

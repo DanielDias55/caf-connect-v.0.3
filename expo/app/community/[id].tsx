@@ -14,17 +14,18 @@ import { PageEnding } from "@/components/app/PageEnding";
 import { Avatar } from "@/components/app/community-detail/Avatar";
 import { FactLine } from "@/components/app/community-detail/FactLine";
 import { PlanCard } from "@/components/app/community-detail/PlanCard";
-import { ActivityPost, Heading, LoopCard, MembersCard, Quiet } from "@/components/app/community-detail/Sections";
+import { TrackedPost, Heading, LoopCard, MembersCard, Quiet } from "@/components/app/community-detail/Sections";
 import { banner, reportSent } from "@/lib/banner";
-import { usePostView } from "@/lib/activityViews";
+import { usePostChecks } from "@/lib/activityViews";
 import { communities, currentMemberId, members, plans, posts } from "@/data/demo";
 import { cardBadges, locationLabel } from "@/lib/communityCards";
-import { firstName, hasMemberOnlyPosts, joinStatus, latestPost, offersNotices, pinnedFacts, planCardWidth, planPreview, splitPlans } from "@/lib/communityDetail";
+import { firstName, hasMemberOnlyPosts, joinStatus, visiblePosts, postPreview, morePostsLabel, offersNotices, pinnedFacts, planCardWidth, planPreview, splitPlans } from "@/lib/communityDetail";
 import { useCommunityMembership } from "@/lib/communityMembership";
 import { communityEnding } from "@/lib/pageEndings";
 import { readable } from "@/lib/layout";
 import { useStatusBarTone } from "@/lib/statusBarTone";
 import { useThemeColors } from "@/lib/theme";
+import { tick } from "@/lib/haptics";
 import { type } from "@/lib/typography";
 import { cn } from "@/lib/utils";
 
@@ -64,12 +65,14 @@ export default function CommunityDetailScreen() {
   const community = communities.find((c) => c.id === id);
   const status = community ? joinStatus(community, currentMemberId, participation) : "none";
   const member = status === "member";
-  const post = community ? latestPost(posts, community.id, member) : undefined;
+  const [allPosts, setAllPosts] = useState(false);
+  const { shown: shownPosts, hidden: hiddenPosts } = postPreview(community ? visiblePosts(posts, community.id, member) : [], allPosts);
   // Members have nothing left to request, so the bar is for people who can still join.
   const bar = !member && passed;
   // A post is viewed once all of it has stayed between the bar holding Back and the Join bar (or the screen's end).
   const { height: screenHeight } = useWindowDimensions();
-  const postView = usePostView(post?.id, { top: insets.top + BAR, bottom: screenHeight - (bar ? barHeight : 0) });
+  const postFrame = { top: insets.top + BAR, bottom: screenHeight - (bar ? barHeight : 0) };
+  const postChecks = usePostChecks();
   const back = () => (router.canGoBack() ? router.back() : router.replace("/communities"));
 
   // Light status text while the photo is under it; the usual tone once the page surface takes over.
@@ -107,7 +110,7 @@ export default function CommunityDetailScreen() {
       onScroll={({ nativeEvent }) => {
         setPassed(nativeEvent.contentOffset.y > introEnd - insets.top - BAR);
         setPastPhoto(nativeEvent.contentOffset.y > photoEnd - insets.top - BAR);
-        postView.check();
+        postChecks.checkAll();
       }}
       contentContainerStyle={{ ...readable, paddingBottom: member ? insets.bottom + END_GAP_MEMBER : barHeight + END_GAP }}>
       <View className="bg-low-media" style={{ aspectRatio: 1 }} onLayout={({ nativeEvent }) => setPhotoEnd(nativeEvent.layout.height)}>
@@ -183,8 +186,16 @@ export default function CommunityDetailScreen() {
 
         <View className="mt-8"><Heading title="Activity" link="View all" /></View>
         <View className="mt-3">
-          {post ? <View ref={postView.ref} collapsable={false} onLayout={postView.check}><ActivityPost post={post} /></View> : <Quiet testID="activity-empty"
+          {/* The newest three posts the reader may see, with a hairline between two posts; the button under them shows the rest. */}
+          {shownPosts.length > 0 ? shownPosts.map((post, index) => <View key={post.id} className={index === 0 ? undefined : "mt-6 border-t-[1px] pt-6"} style={{ borderColor: colors.lowOutline }}>
+            <TrackedPost post={post} frame={postFrame} register={postChecks.register} />
+          </View>) : <Quiet testID="activity-empty"
             text={hasMemberOnlyPosts(posts, community.id, member) ? "Posts here are shared with members only." : "No activity yet. Announcements will appear here."} />}
+          {hiddenPosts > 0 ? <Pressable testID="activity-show-more" accessibilityRole="button" accessibilityLabel={morePostsLabel(hiddenPosts)}
+            onPress={() => { tick(); setAllPosts(true); }}
+            className="mt-6 min-h-[48px] flex-row items-center justify-center rounded-[14px] border-[1px] border-low-outline bg-low-card px-6 active:opacity-80">
+            <Text className={cn(type.supportingStrong, "text-ink")}>{morePostsLabel(hiddenPosts)}</Text>
+          </Pressable> : null}
         </View>
         <PageEnding icon="send" ending={communityEnding(community.hostNote, organiser ? firstName(organiser.name) : undefined)} />
       </View>
