@@ -45,3 +45,13 @@ export const exploreEnding: PageEnding = { note: "Coming on your own is welcome 
 /** A plan page closes on who is behind it. */
 export const planEnding = (hostFirstName: string | undefined): PageEnding =>
   ({ note: hostFirstName ? `Hosted with care by ${hostFirstName} in Aarhus.` : "Hosted with care in Aarhus." });
+
+/** A community's Members page: the line names how many people were actually listed; people who can still ask to join get the step. */
+export function membersEnding(view: { name: string; listed: number; total: number; searching: boolean; canJoin: boolean }): PageEnding {
+  const note = view.searching
+    ? "Those are all the members that match."
+    : view.listed < view.total
+      ? `You've seen ${view.listed} of the ${view.total} members of ${view.name}.`
+      : `That's everyone in ${view.name}.`;
+  return view.canJoin ? { note, ask: "Like the look of this crowd?", button: "Request to join" } : { note };
+}

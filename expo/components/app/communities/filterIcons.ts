@@ -1,3 +1,4 @@
+import type { MemberSort } from "@/lib/communityMembers";
 import type { Atmosphere, CommunityType } from "@/lib/communityFilters";
 import type { CommunitySort } from "@/lib/communitySort";
 
@@ -35,4 +36,11 @@ export const sortIcon: Record<CommunitySort, CommunityIconName> = {
   nearest: "nearby",
   nextPlan: "soonest",
   members: "mostMembers",
+};
+
+/** The icon of each order in the Members sort pop-up. */
+export const memberSortIcon: Record<MemberSort, CommunityIconName> = {
+  match: "bestMatch",
+  newest: "soonest",
+  name: "books",
 };

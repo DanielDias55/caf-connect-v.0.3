@@ -41,3 +41,13 @@ test("the Plans page says plan and this time", () => {
   expect(plansEnding.note).toBe("That's what's on the calendar this time.");
   expect(plansEnding.link).toBe("Host a plan");
 });
+
+import { membersEnding } from "./pageEndings";
+
+test("the Members page names only the people it listed, and offers joining only to those who can ask", () => {
+  const base = { name: "Indie Movie Club", listed: 14, total: 14, searching: false, canJoin: false };
+  expect(membersEnding(base)).toEqual({ note: "That's everyone in Indie Movie Club." });
+  expect(membersEnding({ ...base, listed: 16, total: 412 }).note).toBe("You've seen 16 of the 412 members of Indie Movie Club.");
+  expect(membersEnding({ ...base, searching: true }).note).toBe("Those are all the members that match.");
+  expect(membersEnding({ ...base, canJoin: true }).button).toBe("Request to join");
+});

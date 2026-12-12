@@ -29,6 +29,8 @@ export interface Member {
   interests: Interest[];
   /** A bundled profile picture (a `require`d image); initials are shown without one. */
   photo?: number;
+  /** A line of the person's own choosing, shown beside them in member lists. Many have none. */
+  tagline?: string;
 }
 
 /** A community, including what it states about itself for search and filters (see `FilterableCommunity`). */
@@ -49,6 +51,10 @@ export interface Community extends FilterableCommunity {
   videoThumbnail?: number;
   /** Demo membership, separate from who attends a plan. */
   memberIds?: string[];
+  /** Parts given by the host to members other than the host. */
+  memberRoles?: Record<string, "Organiser" | "Welcomer">;
+  /** ISO date-time each member joined. */
+  joinedAt?: Record<string, string>;
   /** Who the organiser says the community is for, such as "For students". */
   audience?: string;
   /** The host's own closing words, shown at the very bottom of the community's page. */
@@ -110,23 +116,60 @@ export interface CommunityPost {
 export const city = "Aarhus";
 
 export const members: Member[] = [
-  { id: "m1", name: "Lena Hoffmann", from: "Munich, Germany", kind: "newcomer", interests: ["Coffee", "Hiking", "Photography", "Movies"], photo: require("@/assets/communities/people/lena.jpg") },
-  { id: "m2", name: "Mads Kjær", from: "Aarhus", kind: "local", interests: ["Sea swimming", "Live music", "Language exchange"], photo: require("@/assets/communities/people/mads.jpg") },
-  { id: "m3", name: "Aiko Tanaka", from: "Osaka, Japan", kind: "newcomer", interests: ["Cooking", "Board games", "Language exchange"], photo: require("@/assets/communities/people/aiko.jpg") },
+  { id: "m1", name: "Lena Hoffmann", from: "Munich, Germany", kind: "newcomer", interests: ["Coffee", "Hiking", "Photography", "Movies"], photo: require("@/assets/communities/people/lena.jpg"), tagline: "Will trade hiking tips for coffee spots" },
+  { id: "m2", name: "Mads Kjær", from: "Aarhus", kind: "local", interests: ["Sea swimming", "Live music", "Language exchange"], photo: require("@/assets/communities/people/mads.jpg"), tagline: "Cold water enthusiast, warm coffee after" },
+  { id: "m3", name: "Aiko Tanaka", from: "Osaka, Japan", kind: "newcomer", interests: ["Cooking", "Board games", "Language exchange"], photo: require("@/assets/communities/people/aiko.jpg"), tagline: "I bring the snacks. Always." },
   { id: "m4", name: "Freja Nielsen", from: "Aarhus", kind: "local", interests: ["Volunteering", "Coffee", "Hiking"], photo: require("@/assets/communities/people/freja.jpg") },
   { id: "m5", name: "Mateo Ruiz", from: "Valencia, Spain", kind: "newcomer", interests: ["Football", "Live music", "Sea swimming"], photo: require("@/assets/communities/people/mateo.jpg") },
-  { id: "m6", name: "Sofia Lindqvist", from: "Gothenburg, Sweden", kind: "newcomer", interests: ["Photography", "Coffee", "Cooking"], photo: require("@/assets/communities/people/sofia.jpg") },
-  { id: "m7", name: "Rasmus Holm", from: "Aalborg", kind: "local", interests: ["Board games", "Football", "Coffee"], photo: require("@/assets/communities/people/rasmus.jpg") },
+  { id: "m6", name: "Sofia Lindqvist", from: "Gothenburg, Sweden", kind: "newcomer", interests: ["Photography", "Coffee", "Cooking"], photo: require("@/assets/communities/people/sofia.jpg"), tagline: "Ask me about my favourite film (it changes weekly)" },
+  { id: "m7", name: "Rasmus Holm", from: "Aalborg", kind: "local", interests: ["Board games", "Football", "Coffee"], photo: require("@/assets/communities/people/rasmus.jpg"), tagline: "Reads the rulebook so you don’t have to" },
+  { id: "m8", name: "Inês Carvalho", from: "Porto, Portugal", kind: "newcomer", interests: ["Movies", "Coffee", "Photography"], photo: require("@/assets/communities/people/ines.jpg"), tagline: "Always down for a 3-hour movie debate" },
+  { id: "m9", name: "Jonas Bak", from: "Aarhus", kind: "local", interests: ["Hiking", "Sea swimming", "Coffee"], photo: require("@/assets/communities/people/jonas.jpg"), tagline: "Will hike for cinnamon buns" },
+  { id: "m10", name: "Priya Raman", from: "Chennai, India", kind: "newcomer", interests: ["Language exchange", "Cooking", "Board games"], photo: require("@/assets/communities/people/priya.jpg"), tagline: "Learning Danish one pastry order at a time" },
+  { id: "m11", name: "Kofi Mensah", from: "Accra, Ghana", kind: "newcomer", interests: ["Football", "Live music", "Cooking"], photo: require("@/assets/communities/people/kofi.jpg") },
+  { id: "m12", name: "Emma Østergaard", from: "Aarhus", kind: "local", interests: ["Hiking", "Photography", "Volunteering"], photo: require("@/assets/communities/people/emma.jpg"), tagline: "Probably petting a dog right now" },
+  { id: "m13", name: "Luca Bianchi", from: "Bologna, Italy", kind: "newcomer", interests: ["Movies", "Cooking", "Coffee"], photo: require("@/assets/communities/people/luca.jpg"), tagline: "Looking for Aarhus’s best cortado" },
+  { id: "m14", name: "Ji-woo Park", from: "Seoul, South Korea", kind: "newcomer", interests: ["Video games", "Movies", "Board games"], photo: require("@/assets/communities/people/jiwoo.jpg"), tagline: "I stay for the credits" },
+  { id: "m15", name: "Oskar Lund", from: "Silkeborg", kind: "local", interests: ["Sea swimming", "Hiking", "Coffee"], photo: require("@/assets/communities/people/oskar.jpg") },
+  { id: "m16", name: "Hanna Virtanen", from: "Tampere, Finland", kind: "newcomer", interests: ["Sea swimming", "Hiking"], tagline: "Cold water, warm socks" },
+  { id: "m17", name: "Diego Morales", from: "Bogotá, Colombia", kind: "newcomer", interests: ["Football", "Live music"] },
+  { id: "m18", name: "Signe Dahl", from: "Aarhus", kind: "local", interests: ["Board games", "Cooking", "Movies"], tagline: "Undefeated at Uno (self-declared)" },
+  { id: "m19", name: "Amir Haddad", from: "Beirut, Lebanon", kind: "newcomer", interests: ["Cooking", "Language exchange", "Coffee"] },
+  { id: "m20", name: "Clara Dubois", from: "Lyon, France", kind: "newcomer", interests: ["Photography", "Movies", "Live music"], tagline: "Takes 40 photos of the same sunset" },
+  { id: "m21", name: "Mikkel Sørensen", from: "Odense", kind: "local", interests: ["Video games", "Football"], tagline: "Mario Kart is a serious sport" },
+  { id: "m22", name: "Zofia Nowak", from: "Kraków, Poland", kind: "newcomer", interests: ["Volunteering", "Hiking", "Language exchange"] },
+  { id: "m23", name: "Ben Carter", from: "Leeds, United Kingdom", kind: "newcomer", interests: ["Live music", "Coffee", "Board games"], tagline: "Still can’t pronounce rødgrød med fløde" },
+  { id: "m24", name: "Astrid Møller", from: "Aarhus", kind: "local", interests: ["Movies", "Volunteering"], tagline: "Bring snacks and I’m your friend" },
+  { id: "m25", name: "Noah Jensen", from: "Aarhus", kind: "local", interests: ["Hiking", "Video games"] },
 ];
 
 /** The person using the app in demo mode. */
 export const currentMemberId = "m1";
 
+const DAY = 86_400_000;
+
+/**
+ * Who is in a community, in the order they are shown: "id:days since joining" or "id:days:role".
+ * The host is the community's `organiserId` and is not given a role here.
+ */
+function roster(...entries: string[]): Pick<Community, "memberIds" | "memberRoles" | "joinedAt"> {
+  const memberIds: string[] = [];
+  const memberRoles: Record<string, "Organiser" | "Welcomer"> = {};
+  const joinedAt: Record<string, string> = {};
+  for (const entry of entries) {
+    const [id, days, role] = entry.split(":");
+    memberIds.push(id);
+    joinedAt[id] = new Date(Date.now() - Number(days) * DAY).toISOString();
+    if (role === "Organiser" || role === "Welcomer") memberRoles[id] = role;
+  }
+  return { memberIds, memberRoles, joinedAt };
+}
+
 export const communities: Community[] = [
   {
     id: "c1",
     audience: "For students",
-    memberIds: ["m4", "m2", "m3", "m5", "m6"],
+    ...roster("m4:420", "m2:300:Welcomer", "m3:200", "m5:150", "m6:120", "m10:90:Organiser", "m11:60", "m17:45", "m19:30", "m22:20", "m23:12", "m20:9", "m8:6", "m13:3", "m14:2", "m16:1"),
     name: "Erasmus Aarhus",
     kind: "established",
     about: "Weekly meet-ups for exchange students arriving this semester, run by returning students.",
@@ -157,7 +200,7 @@ export const communities: Community[] = [
   {
     id: "c2",
     audience: "For language learners",
-    memberIds: ["m2", "m3", "m6", "m5"],
+    ...roster("m2:500", "m3:260:Welcomer", "m6:200", "m5:100", "m10:80", "m19:40", "m23:10", "m13:5", "m22:3"),
     name: "Language Swap Café",
     kind: "informal",
     about: "Swap Danish for your own language over a coffee. Every Tuesday evening we take over a few tables at a café in the Latin Quarter, pair up locals with newcomers and split the time: half in Danish, half in your language. Any level is welcome, from your first “hej” to nearly fluent, and there is no sign-up. Just turn up, grab a drink and we’ll find you a partner.",
@@ -188,7 +231,7 @@ export const communities: Community[] = [
   {
     id: "c3",
     audience: "For students",
-    memberIds: [currentMemberId, "m4", "m6", "m2", "m7"],
+    ...roster(`${currentMemberId}:60`, "m4:400", "m6:150", "m2:300:Welcomer", "m7:90", "m9:200:Organiser", "m12:120", "m15:75", "m16:30", "m22:11", "m25:5", "m20:2"),
     name: "Student Hiking club",
     hostNote: "We always finish with hot coffee and a pastry. Hope to see you on the trails!",
     kind: "informal",
@@ -220,7 +263,7 @@ export const communities: Community[] = [
   {
     id: "c4",
     audience: "For beginners",
-    memberIds: ["m7", "m3", "m5", "m6"],
+    ...roster("m7:300", "m3:200", "m5:120", "m6:90", "m18:150:Welcomer", "m23:20", "m14:8", "m10:4"),
     name: "Dice & Kanelsnegle",
     kind: "informal",
     about: "Board games and cinnamon rolls on Thursday evenings. Beginners get a teacher.",
@@ -251,7 +294,7 @@ export const communities: Community[] = [
   {
     id: "c5",
     audience: "For early risers",
-    memberIds: ["m2", "m5", "m4"],
+    ...roster("m2:600", "m5:200", "m4:350", "m15:500:Organiser", "m9:100", "m16:40", "m12:7"),
     name: "Risskov Morning Dip",
     kind: "established",
     about: "We cycle out together for an early swim at Den Permanente, all year round.",
@@ -282,7 +325,7 @@ export const communities: Community[] = [
   {
     id: "c6",
     audience: "For film lovers",
-    memberIds: ["m6", "m3", "m7"],
+    ...roster("m6:70", "m3:60:Welcomer", "m7:55", "m8:50:Organiser", "m13:40", "m14:30", "m20:25", "m24:20", "m18:16", "m11:12", "m23:9", "m19:6", "m21:3", "m10:1"),
     name: "Indie Movie Club",
     joinNote: "If you are thinking of joining us, then don’t hold back! We welcome everyone. Also, we hold a small 10min meeting for newcomers before the actual session :)",
     kind: "informal",
@@ -314,7 +357,7 @@ export const communities: Community[] = [
   {
     id: "c7",
     audience: "For gamers",
-    memberIds: ["m7", "m5", "m3"],
+    ...roster("m7:200", "m5:100", "m3:90", "m21:150:Welcomer", "m14:30", "m25:10", "m17:4"),
     name: "Videogames Night",
     kind: "informal",
     about: "Couch co-op, Mario Kart tournaments and retro consoles every other Friday. Bring a controller if you have one.",
@@ -345,7 +388,7 @@ export const communities: Community[] = [
   {
     id: "c8",
     audience: "For everyone",
-    memberIds: ["m4", "m7", "m2"],
+    ...roster("m4:300", "m7:120", "m2:100", "m22:80:Welcomer", "m12:60", "m24:13", "m19:2"),
     name: "Repair Café Trøjborg",
     kind: "established",
     about: "Bring something broken and mend it together with volunteer fixers. Tools, coffee and patience provided.",
@@ -376,7 +419,7 @@ export const communities: Community[] = [
   {
     id: "c9",
     audience: "For readers",
-    memberIds: ["m6", "m3", "m4"],
+    ...roster("m6:40", "m3:35", "m4:30", "m20:20:Welcomer", "m8:15", "m13:10", "m24:6", "m12:4", "m10:2"),
     name: "Quiet Pages Book Club",
     kind: "informal",
     about: "One novel a month, read in English and talked through over tea at Dokk1. Listening without speaking is fine.",

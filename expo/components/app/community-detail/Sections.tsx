@@ -1,6 +1,6 @@
 import { Image } from "expo-image";
 import type { ReactNode } from "react";
-import { FlatList, Switch, Text, View } from "react-native";
+import { FlatList, Pressable, Switch, Text, View } from "react-native";
 
 import { CardIcon } from "@/components/app/communities/CardIcon";
 import { Pill } from "@/components/app/communities/Pill";
@@ -13,13 +13,21 @@ import { type } from "@/lib/typography";
 import { cn } from "@/lib/utils";
 import { Avatar } from "./Avatar";
 
+/** How many faces the Members card previews. */
+const MEMBERS_PREVIEW = 8;
+
 const person = (id: string): Member | undefined => members.find((m) => m.id === id);
 
-/** A section heading with its trailing "View all", which stays a plain label until that page is designed. */
-export function Heading({ title, link }: { title: string; link?: string }) {
+/** A section heading with its trailing "View all": a link when `onLink` is given, a plain label until that page is designed. */
+export function Heading({ title, link, onLink, testID }: { title: string; link?: string; onLink?: () => void; testID?: string }) {
   return <View className="flex-row items-center justify-between gap-2">
     <Text accessibilityRole="header" className={cn(type.sectionHeading, "flex-1 text-ink")}>{title}</Text>
-    {link === undefined ? null : <Text className={cn(type.chip, "text-brand-deep underline")}>{link}</Text>}
+    {link === undefined ? null : onLink === undefined ? <Text className={cn(type.chip, "text-brand-deep underline")}>{link}</Text>
+      // The words keep their place; the target around them is 44 tall without pushing the heading apart.
+      : <Pressable testID={testID} accessibilityRole="link" accessibilityLabel={`${link}: ${title}`} onPress={onLink}
+          className="-my-[9px] min-h-[44px] min-w-[44px] items-end justify-center pl-2 active:opacity-60">
+          <Text className={cn(type.chip, "text-brand-deep underline")}>{link}</Text>
+        </Pressable>}
   </View>;
 }
 
@@ -57,7 +65,8 @@ export function LoopCard({ community }: { community: Community }) {
 /** Who is in the community: a sideways row of people, the total, and what joining unlocks. */
 export function MembersCard({ community, status }: { community: Community; status: JoinStatus }) {
   const colors = useThemeColors();
-  const people = (community.memberIds ?? []).flatMap((id) => person(id) ?? []);
+  // A preview: the first few faces; everyone is behind "View all".
+  const people = (community.memberIds ?? []).slice(0, MEMBERS_PREVIEW).flatMap((id) => person(id) ?? []);
   return <Surface testID="members-card" className="py-4">
     <FlatList horizontal data={people} keyExtractor={(m) => m.id} showsHorizontalScrollIndicator={false}
       contentContainerStyle={{ paddingHorizontal: 16, gap: 12, flexGrow: 1, justifyContent: "center" }}

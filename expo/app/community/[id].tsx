@@ -175,7 +175,7 @@ export default function CommunityDetailScreen() {
       <View style={{ paddingHorizontal: MARGIN }}>
         {offersNotices(status, participation.saved.includes(community.id)) ? <View className="mt-4"><LoopCard community={community} /></View> : null}
 
-        <View className="mt-8"><Heading title="Members" link="View all" /></View>
+        <View className="mt-8"><Heading testID="members-view-all" title="Members" link="View all" onLink={() => router.push({ pathname: "/community-members/[id]", params: { id: community.id } })} /></View>
         <View className="mt-3"><MembersCard community={community} status={status} /></View>
 
         <View className="mt-8"><Heading title="Activity" link="View all" /></View>

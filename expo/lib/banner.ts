@@ -74,6 +74,12 @@ export const discussionSoon: Banner = {
   body: "Group chat for this plan will open closer to the meetup.",
 };
 
+/** Shown when a person is tapped in a members list, until profiles exist. */
+export const profilesSoon: Banner = {
+  title: "Profiles coming soon",
+  body: "You’ll be able to open members’ profiles here once they’re ready.",
+};
+
 let current: ShownBanner | null = null;
 let nextId = 1;
 const listeners = new Set<() => void>();
