@@ -1,5 +1,5 @@
 /** Pure rules for the community detail page: joining by request, saved communities, plans, posts and names. */
-import { isMember, type Joinable } from "./communityCards";
+import { isMember, isUpcoming, type Joinable, soonestFirst } from "./communityCards";
 
 export type JoinStatus = "none" | "requested" | "member";
 
@@ -94,8 +94,8 @@ export function splitPlans<T extends DetailPlan>(plans: readonly T[], communityI
   const own = plans.filter((plan) => plan.communityId === communityId);
   const at = (plan: T) => Date.parse(plan.startsAt);
   return {
-    upcoming: own.filter((plan) => at(plan) > now).sort((a, b) => at(a) - at(b)),
-    past: own.filter((plan) => at(plan) <= now).sort((a, b) => at(b) - at(a)),
+    upcoming: soonestFirst(own.filter((plan) => isUpcoming(plan, now))),
+    past: own.filter((plan) => !isUpcoming(plan, now)).sort((a, b) => at(b) - at(a)),
   };
 }
 

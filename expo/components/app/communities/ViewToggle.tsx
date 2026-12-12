@@ -6,13 +6,11 @@ import { type } from "@/lib/typography";
 
 export type CommunitiesView = "discover" | "mine";
 
-/** The switch under the page title: communities to join, or the ones the member belongs to (with their number). */
-export function ViewToggle({ view, onChange, joined }: { view: CommunitiesView; onChange: (view: CommunitiesView) => void; joined: number }) {
+export interface ToggleOption<T extends string> { id: T; label: string; count?: number }
+
+/** The switch under a page title: two or more views of the same page, each optionally with a number. */
+export function SegmentToggle<T extends string>({ view, onChange, options }: { view: T; onChange: (view: T) => void; options: readonly ToggleOption<T>[] }) {
   const colors = useThemeColors();
-  const options: { id: CommunitiesView; label: string; count?: number }[] = [
-    { id: "discover", label: "Discover" },
-    { id: "mine", label: "My communities", count: joined },
-  ];
   return (
     <View accessibilityRole="tablist" className="mt-4 flex-row gap-1 rounded-full p-1" style={{ backgroundColor: colors.lowChip }}>
       {options.map((option) => {
@@ -46,4 +44,9 @@ export function ViewToggle({ view, onChange, joined }: { view: CommunitiesView; 
       })}
     </View>
   );
+}
+
+/** The Communities switch: communities to join, or the ones the member belongs to (with their number). */
+export function ViewToggle({ view, onChange, joined }: { view: CommunitiesView; onChange: (view: CommunitiesView) => void; joined: number }) {
+  return <SegmentToggle view={view} onChange={onChange} options={[{ id: "discover", label: "Discover" }, { id: "mine", label: "My communities", count: joined }]} />;
 }

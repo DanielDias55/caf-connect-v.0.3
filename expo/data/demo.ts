@@ -78,8 +78,16 @@ export interface Plan {
   interests: Interest[];
   /** The organiser repeats this plan on a regular rhythm. */
   recurring?: boolean;
-  /** A bundled demo photo (a `require`d image). */
+  /** A bundled demo photo (a `require`d image). A plan without one gets the text-only card. */
   photo?: number;
+  extraPhotos?: number[];
+  /** Price per person in kroner, shown as information only; a plan without one is free. */
+  price?: number;
+  /** How people get in: straight away, or after the host approves. The host chooses when creating the plan. */
+  joinMode: "open" | "approval";
+  setting: "indoor" | "outdoor";
+  /** Distance from the current member, for "Near me". */
+  distanceKm: number;
 }
 
 /** Something shared in a community: an organiser's announcement, or a post for its members. */
@@ -388,9 +396,22 @@ function inDays(days: number, hour: number, minute = 0): string {
   return d.toISOString();
 }
 
+/** Later today, so the Plans page always has something under "Today": 19:00, or about an hour and a half from now in the evening. */
+function tonight(): string {
+  const d = new Date();
+  if (d.getHours() < 18) d.setHours(19, 0, 0, 0);
+  else if (d.getHours() < 22) d.setHours(d.getHours() + 2, 0, 0, 0);
+  else d.setHours(23, 59, 0, 0);
+  return d.toISOString();
+}
+
 export const plans: Plan[] = [
   {
     id: "p7",
+    joinMode: "open",
+    setting: "indoor",
+    distanceKm: 1.2,
+    price: 60,
     photo: require("@/assets/communities/photos/plans/p7.jpg"),
     title: "Indie film & café chat",
     about: "A relaxed screening followed by coffee and a conversation about the film.",
@@ -405,6 +426,9 @@ export const plans: Plan[] = [
   },
   {
     id: "p1",
+    joinMode: "open",
+    setting: "indoor",
+    distanceKm: 0.8,
     photo: require("@/assets/communities/photos/plans/p1.jpg"),
     recurring: true,
     title: "Coffee and Danish basics",
@@ -420,6 +444,9 @@ export const plans: Plan[] = [
   },
   {
     id: "p2",
+    joinMode: "open",
+    setting: "outdoor",
+    distanceKm: 1.0,
     title: "Sunset on Salling Rooftop",
     about: "Meet by the Skywalk, watch the light go over the harbour, then dinner for whoever is hungry.",
     startsAt: inDays(2, 17, 0),
@@ -432,6 +459,9 @@ export const plans: Plan[] = [
   },
   {
     id: "p3",
+    joinMode: "approval",
+    setting: "indoor",
+    distanceKm: 1.4,
     photo: require("@/assets/communities/photos/plans/p3.jpg"),
     recurring: true,
     title: "Catan night for beginners",
@@ -447,6 +477,9 @@ export const plans: Plan[] = [
   },
   {
     id: "p4",
+    joinMode: "open",
+    setting: "outdoor",
+    distanceKm: 2.6,
     photo: require("@/assets/communities/photos/plans/p4.jpg"),
     recurring: true,
     title: "Forest walk to Moesgaard, 9 km",
@@ -462,6 +495,10 @@ export const plans: Plan[] = [
   },
   {
     id: "p5",
+    joinMode: "open",
+    setting: "indoor",
+    distanceKm: 1.9,
+    price: 25,
     title: "Five-a-side at Frederiksbjerg",
     about: "Mixed teams, all levels. We split the hall fee between whoever plays.",
     startsAt: inDays(6, 20, 0),
@@ -474,6 +511,9 @@ export const plans: Plan[] = [
   },
   {
     id: "p6",
+    joinMode: "approval",
+    setting: "indoor",
+    distanceKm: 7.5,
     photo: require("@/assets/communities/photos/plans/p6.jpg"),
     title: "Cook a dish from home",
     about: "Everyone brings one dish and its story. Shared kitchen, shared table.",
@@ -488,6 +528,9 @@ export const plans: Plan[] = [
   },
   {
     id: "p8",
+    joinMode: "approval",
+    setting: "outdoor",
+    distanceKm: 9.5,
     photo: require("@/assets/communities/photos/plans/p8.jpg"),
     title: "Mols Bjerge day hike",
     about: "A full day on the Mols Bjerge trail. We share cars from the city and bring our own lunch.",
@@ -502,6 +545,9 @@ export const plans: Plan[] = [
   },
   {
     id: "p11",
+    joinMode: "open",
+    setting: "outdoor",
+    distanceKm: 6.8,
     photo: require("@/assets/communities/photos/plans/p11.jpg"),
     title: "Evening loop around Brabrand Lake",
     about: "A flat 10 km around the lake after lectures. We finish with hot chocolate at the rowing club.",
@@ -516,6 +562,9 @@ export const plans: Plan[] = [
   },
   {
     id: "p12",
+    joinMode: "open",
+    setting: "outdoor",
+    distanceKm: 4.2,
     photo: require("@/assets/communities/photos/plans/p12.jpg"),
     title: "Photo walk in Riis Skov",
     about: "A slow walk through the beech forest down to the bay, stopping wherever the light is good.",
@@ -530,6 +579,9 @@ export const plans: Plan[] = [
   },
   {
     id: "p9",
+    joinMode: "open",
+    setting: "outdoor",
+    distanceKm: 3.1,
     photo: require("@/assets/communities/photos/plans/p9.jpg"),
     title: "Sunrise walk at Ballehage",
     about: "An early loop along the beach before lectures.",
@@ -545,6 +597,9 @@ export const plans: Plan[] = [
   },
   {
     id: "p10",
+    joinMode: "open",
+    setting: "indoor",
+    distanceKm: 2.2,
     photo: require("@/assets/communities/photos/plans/p10.jpg"),
     title: "Welcome dinner",
     about: "A long table for everyone who arrived this month.",
@@ -557,7 +612,75 @@ export const plans: Plan[] = [
     attendeeIds: ["m3", "m5", "m6", "m2"],
     interests: ["Cooking"],
   },
+  {
+    id: "p13",
+    joinMode: "open",
+    setting: "indoor",
+    distanceKm: 0.6,
+    photo: require("@/assets/plans/p13.jpg"),
+    title: "Card games & hot chocolate",
+    about: "A few easy card games and something warm to drink. Come alone, leave knowing the table.",
+    startsAt: tonight(),
+    place: "Løve’s Bog- og VinCafé",
+    neighbourhood: "Latin Quarter",
+    hostId: "m7",
+    spots: 6,
+    attendeeIds: ["m7", "m3", "m6"],
+    interests: ["Board games", "Coffee"],
+  },
+  {
+    id: "p14",
+    joinMode: "approval",
+    setting: "indoor",
+    distanceKm: 3.4,
+    photo: require("@/assets/plans/p14.jpg"),
+    title: "Sourdough starter swap",
+    about: "Bring a jar, take a jar. I’ll show how I feed mine and we bake one loaf together.",
+    startsAt: inDays(1, 16, 0),
+    place: "Aiko’s kitchen",
+    neighbourhood: "Trøjborg",
+    hostId: "m3",
+    spots: 4,
+    attendeeIds: ["m3", "m6", "m2", "m5"],
+    interests: ["Cooking"],
+  },
+  {
+    id: "p16",
+    joinMode: "open",
+    setting: "outdoor",
+    distanceKm: 3.8,
+    price: 40,
+    photo: require("@/assets/plans/p16.jpg"),
+    title: "Sea dip & sauna at Den Permanente",
+    about: "A quick dip, then the sauna until we can feel our toes again. The fee is for the sauna.",
+    startsAt: inDays(2, 7, 0),
+    place: "Den Permanente",
+    neighbourhood: "Risskov",
+    hostId: "m2",
+    spots: 6,
+    attendeeIds: ["m2", "m4", "m6"],
+    interests: ["Sea swimming"],
+  },
+  {
+    id: "p15",
+    joinMode: "approval",
+    setting: "indoor",
+    distanceKm: 1.3,
+    price: 90,
+    title: "Live jazz at Atlas",
+    about: "A small group for this week’s concert. I book the tickets once I know who is coming.",
+    startsAt: inDays(3, 20, 0),
+    place: "Atlas",
+    neighbourhood: "Midtbyen",
+    hostId: "m2",
+    spots: 6,
+    attendeeIds: ["m2", "m5"],
+    interests: ["Live music"],
+  },
 ];
+
+/** The current member's friends in demo mode, for "friends going". */
+export const friendIds: string[] = ["m6", "m3"];
 
 /** Demo activity. People who are not members of a community see its public announcements only. */
 export const posts: CommunityPost[] = [

@@ -1,0 +1,85 @@
+import { expect, test } from "bun:test";
+
+import { costLabel, dayLabel, friendsLabel, groupByDay, spotsLabel } from "./planCards";
+import {
+  attendees, chatLabel, confirmJoin, hostStats, isMine, type JoinablePlan, leavePlan, noPlanParticipation as none, planJoinLabel, planStatus,
+  savePlan, toggleInterested, unsavePlan, withdrawPlanRequest,
+} from "./planDetail";
+
+const now = new Date(2026, 11, 16, 12, 0);
+const at = (days: number) => new Date(2026, 11, 16 + days, 18, 0).toISOString();
+const plan = (over: Partial<JoinablePlan> = {}): JoinablePlan => ({ id: "p", startsAt: at(1), spots: 3, attendeeIds: ["a"], joinMode: "open", ...over });
+const t = now.getTime();
+
+test("an open plan is joined straight away and the button becomes Leave plan", () => {
+  const p = plan();
+  expect(planJoinLabel(planStatus(p, "me", none, t), "open")).toBe("Join");
+  const joined = confirmJoin(p, "me", none, t);
+  expect(planStatus(p, "me", joined, t)).toBe("going");
+  expect(attendees(p, "me", joined)).toEqual(["a", "me"]);
+  expect(planJoinLabel("going", "open")).toBe("Leave plan");
+});
+
+test("a host-approved plan only records a request, which can be withdrawn", () => {
+  const p = plan({ joinMode: "approval" });
+  expect(planJoinLabel("none", "approval")).toBe("Request to join");
+  const asked = confirmJoin(p, "me", none, t);
+  expect(planStatus(p, "me", asked, t)).toBe("requested");
+  expect(attendees(p, "me", asked)).toEqual(["a"]);
+  expect(planJoinLabel("requested", "approval")).toBe("Withdraw request");
+  expect(planStatus(p, "me", withdrawPlanRequest("p", asked), t)).toBe("none");
+});
+
+test("a full plan cannot be joined, and an ended plan neither", () => {
+  const full = plan({ attendeeIds: ["a", "b", "c"] });
+  expect(planStatus(full, "me", none, t)).toBe("full");
+  expect(confirmJoin(full, "me", none, t)).toBe(none);
+  expect(planJoinLabel("full", "open")).toBe("Plan is full");
+  expect(planStatus(plan({ startsAt: at(-1) }), "me", none, t)).toBe("ended");
+});
+
+test("leaving frees the spot, also for someone who was already on the list, and they can come back", () => {
+  const listed = plan({ attendeeIds: ["a", "me"] });
+  const left = leavePlan(listed, "me", none);
+  expect(attendees(listed, "me", left)).toEqual(["a"]);
+  expect(planStatus(listed, "me", left, t)).toBe("none");
+  expect(planStatus(listed, "me", confirmJoin(listed, "me", left, t), t)).toBe("going");
+  const p = plan();
+  expect(leavePlan(p, "me", confirmJoin(p, "me", none, t))).toEqual(none);
+});
+
+test("Interested and Save are separate, and only Interested puts a plan under My plans", () => {
+  const p = plan();
+  const saved = savePlan("p", none);
+  expect(saved.interested).toEqual([]);
+  expect(isMine(p, "me", saved, t)).toBe(false);
+  const keen = toggleInterested("p", none);
+  expect(keen.saved).toEqual([]);
+  expect(isMine(p, "me", keen, t)).toBe(true);
+  expect(toggleInterested("p", keen).interested).toEqual([]);
+  expect(unsavePlan("p", saved).saved).toEqual([]);
+  expect(isMine(plan({ joinMode: "approval" }), "me", confirmJoin(plan({ joinMode: "approval" }), "me", none, t), t)).toBe(true);
+});
+
+test("the chat button names the kind of plan, and the host numbers count the community's own plans", () => {
+  expect(chatLabel(false)).toBe("Go to chat");
+  expect(chatLabel(true)).toBe("View chat");
+  const all = [{ communityId: "c", attendeeIds: ["a", "b"] }, { communityId: "c", attendeeIds: ["a"] }, { attendeeIds: ["z"] }];
+  expect(hostStats(all, "c")).toEqual({ plans: 2, attendees: 3 });
+});
+
+test("cards: day headings, room left, cost and friends", () => {
+  expect(dayLabel(at(0), now)).toBe("Today");
+  expect(dayLabel(at(1), now)).toBe("Tomorrow");
+  expect(dayLabel(at(3), now)).toBe("Sat 19 Dec");
+  const rows = groupByDay([{ id: "a", startsAt: at(0) }, { id: "b", startsAt: at(0) }, { id: "c", startsAt: at(3) }], now);
+  expect(rows.map((r) => (r.kind === "day" ? r.label : r.plan.id))).toEqual(["Today", "a", "b", "Sat 19 Dec", "c"]);
+  expect(spotsLabel(4, 4)).toBe("Full");
+  expect(spotsLabel(4, 3)).toBe("1 spot left");
+  expect(spotsLabel(10, 3)).toBe("7 spots left");
+  expect(costLabel(undefined)).toBe("Free");
+  expect(costLabel(40)).toBe("40 kr");
+  expect(friendsLabel(0)).toBeUndefined();
+  expect(friendsLabel(1)).toBe("1 friend going");
+  expect(friendsLabel(2)).toBe("2 friends going");
+});

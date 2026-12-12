@@ -11,7 +11,10 @@ import { topicIcon } from "./topicIcons";
 import { useMouseSwipe } from "./useMouseSwipe";
 
 /** Native paged photos, with a clearly labelled non-playing demo video thumbnail. */
-export function CardMedia({ community, onPress }: { community: Community; onPress?: () => void }) {
+/** What the photo swiper needs: a community, or a plan given in the same shape. */
+export type MediaOwner = Pick<Community, "id" | "name" | "photo" | "extraPhotos" | "videoThumbnail" | "areas">;
+
+export function CardMedia({ community, onPress }: { community: MediaOwner; onPress?: () => void }) {
   const colors = useThemeColors();
   const scroll = useRef<ScrollViewInstance>(null);
   const [width, setWidth] = useState(0);

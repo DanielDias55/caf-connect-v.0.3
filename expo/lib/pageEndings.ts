@@ -41,3 +41,7 @@ export function communityEnding(hostNote: string | undefined, hostFirstName: str
 export const plansEnding: PageEnding = { note: "That's what's on the calendar this time.", ask: "Got an idea of your own?", link: "Host a plan" };
 
 export const exploreEnding: PageEnding = { note: "Coming on your own is welcome everywhere on CaféConnect." };
+
+/** A plan page closes on who is behind it. */
+export const planEnding = (hostFirstName: string | undefined): PageEnding =>
+  ({ note: hostFirstName ? `Hosted with care by ${hostFirstName} in Aarhus.` : "Hosted with care in Aarhus." });

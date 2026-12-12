@@ -33,17 +33,19 @@ Sat 19 Dec
 
 ### Filter panel sections
 
-| Section | Choices |
-| --- | --- |
-| Activity type | the plan topics (Coffee, Board games, Hiking, Movies …) |
-| Date | Today, Tomorrow, This week, This weekend, Next week |
-| Location | Near me (within 2 km), Anywhere in Aarhus, plus neighbourhoods |
-| Joining | Open to join, Host approves |
-| Organiser | Community plans, Individual plans |
-| Group size | Small (up to 8), Big (more than 8) |
-| Friends going | on / off |
-| Cost | Free, Paid |
-| Setting | Indoor, Outdoor |
+
+| Section       | Choices                                                        |
+| ------------- | -------------------------------------------------------------- |
+| Activity type | the plan topics (Coffee, Board games, Hiking, Movies …)        |
+| Date          | Today, Tomorrow, This week, This weekend, Next week            |
+| Location      | Near me within 2 km, 5 km or 10 km (chosen here), Anywhere in Aarhus, plus neighbourhoods |
+| Joining       | Open to join, Host approves                                    |
+| Organiser     | Community plans, Individual plans                              |
+| Group size    | Small (1–4), Medium (5–10), Large (10+)                         |
+| Friends going | on / off                                                       |
+| Cost          | Free, Paid                                                     |
+| Setting       | Indoor, Outdoor                                                |
+
 
 Same logic as Communities: any-of inside a section, all sections must hold, and it works together with the search field and the quick row. Choices apply only on "Show N plans".
 
@@ -73,7 +75,7 @@ Shared by both kinds:
 Community plans add:
 
 - A "Community plan" label, and the community's name and logo as the organiser, opening the community's page.
-- "Your host" section: the community with its numbers (plans, members, attendees), a grid of its photos, and Follow and Message host buttons.
+- A compact "Your host" section: the community with its numbers (plans, members, attendees), a short row of its photos, and Follow and Message host buttons. It links to the community page instead of repeating it.
 
 Individual plans show the host's picture and first name as the organiser.
 
@@ -85,7 +87,9 @@ Individual plans show the host's picture and first name as the organiser.
 - A full plan shows "Plan is full" and cannot be joined.
 - Interested is a simple on/off with no pop-up. Save adds the plan to saved and shows a notification; saved becomes "Unsave".
 
-### Drawn but not working yet
+### Not working yet, and shown as such
+
+Each of these carries a small "Soon" mark or a quieter, dashed look, and its accessibility label says it is coming soon, so nothing unfinished looks operational.
 
 Saved plans and Host a plan icons, "Host a plan" link, Follow, Message host, the "[Show]" map link next to the address, and the chat itself. Nothing is paid for in the app: a price is only shown.
 
@@ -96,12 +100,17 @@ Saved plans and Host a plan icons, "Host a plan" link, Follow, Message host, the
 - A short list of the current member's friends, so "friends going" has something to show.
 - "Recommended" means the plan shares a topic with your interests.
 
-## My own choices to confirm
+## Decisions confirmed by you (2026-12-12)
 
-- The Upcoming / My plans switch and grouping by day were my proposal, not in your sketch.
-- Interested (quick "maybe") and Save (keep for later) stay two separate things, as in the wireframe.
-- Group size split at 8; "Near me" within 2 km.
-- Wording I wrote: "You're in", "Leave plan", "Plan is full", the notification descriptions.
+1. Keep the Upcoming / My plans switch and the date-grouped feed.
+2. Interested and Save stay separate actions.
+3. Group size: Small (1–4), Medium (5–10), Large (10+).
+4. Near me distance is configurable: 2 km, 5 km or 10 km.
+5. The community host section stays compact and does not duplicate the Community page.
+6. Unfinished functionality is clearly marked as unfinished.
+7. The approved light design comes first; existing CaféConnect components and tokens are reused. Plans differs from Communities through activity content, date hierarchy and card layouts, not a new visual system.
+8. The Communities page is not changed, except where a shared component is reused without altering its look.
+9. After building: a change report listing additions, adjustments and deviations.
 
 ## Technical details
 

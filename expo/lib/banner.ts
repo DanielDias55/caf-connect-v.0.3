@@ -43,6 +43,37 @@ export const sharingUnavailable: Banner = {
   body: "Sharing isn’t available here. Try again on your phone.",
 };
 
+/** Plans: joining an open plan, asking a host, taking either back, and saving. */
+export const planJoined: Banner = {
+  title: "You’re in",
+  body: "You’ve joined the plan. See you there.",
+};
+export const planRequestSent: Banner = {
+  title: "Request sent",
+  body: "Your request to join the plan has been sent and is now pending host approval.",
+};
+export const planRequestWithdrawn: Banner = {
+  title: "Request withdrawn",
+  body: "Your request to join the plan has been withdrawn. You can ask again any time.",
+};
+export const planLeft: Banner = {
+  title: "You’ve left the plan",
+  body: "Your spot is open again. You can join back while there is room.",
+};
+export const planSaved: Banner = {
+  title: "Plan saved",
+  body: "The plan has been added to your saved list.",
+};
+export const planUnsaved: Banner = {
+  title: "Plan unsaved",
+  body: "The plan has been removed from your saved list.",
+};
+/** Shown by the chat button until plan chats exist (the user's wording). */
+export const discussionSoon: Banner = {
+  title: "Plan discussion coming soon",
+  body: "Group chat for this plan will open closer to the meetup.",
+};
+
 let current: ShownBanner | null = null;
 let nextId = 1;
 const listeners = new Set<() => void>();

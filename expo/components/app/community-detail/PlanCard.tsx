@@ -1,5 +1,6 @@
 import { Image } from "expo-image";
-import { Text, View } from "react-native";
+import { useRouter } from "expo-router";
+import { Pressable, Text, View } from "react-native";
 
 import { CardIcon } from "@/components/app/communities/CardIcon";
 import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
@@ -16,10 +17,11 @@ const person = (id: string): Member | undefined => members.find((m) => m.id === 
 /**
  * One plan inside its own community: the photo with the day on it, who hosts, when and where, who is coming,
  * a short description and why it suits the reader. The community's name is left out because the page already says it.
- * Not tappable until plan pages exist.
+ * Tapping it opens the plan's page.
  */
 export function PlanCard({ plan, past, width }: { plan: Plan; past: boolean; width: number }) {
   const colors = useThemeColors();
+  const router = useRouter();
   const start = new Date(plan.startsAt);
   const day = start.toLocaleDateString("en-GB", { day: "2-digit" });
   const month = start.toLocaleDateString("en-GB", { month: "short" });
@@ -30,7 +32,8 @@ export function PlanCard({ plan, past, width }: { plan: Plan; past: boolean; wid
   const stack = attendeeStack(plan.attendeeIds);
   const shown = stack.shown.flatMap((id) => person(id) ?? []);
   const match = planMatch(plan.interests, person(currentMemberId)?.interests ?? []);
-  return <View testID={`plan-${plan.id}`} className="overflow-hidden rounded-[16px] border-[1px] bg-low-card" style={{ width, borderColor: colors.lowOutline }}>
+  return <Pressable testID={`plan-${plan.id}`} accessibilityRole="button" accessibilityLabel={`Open ${plan.title}`} onPress={() => router.push(`/plan/${plan.id}`)}
+    className="overflow-hidden rounded-[16px] border-[1px] bg-low-card active:opacity-90" style={{ width, borderColor: colors.lowOutline }}>
     <View className="bg-low-media" style={{ aspectRatio: 16 / 9 }}>
       {plan.photo === undefined
         ? <View className="flex-1 items-center justify-center"><CardIcon name="calendar" size={32} tone="muted" /></View>
@@ -80,5 +83,5 @@ export function PlanCard({ plan, past, width }: { plan: Plan; past: boolean; wid
         <Text className={cn(type.chip, "flex-1 text-brand-deep")}>Matches your interest in {match.toLowerCase()}</Text>
       </View>}
     </View>
-  </View>;
+  </Pressable>;
 }
