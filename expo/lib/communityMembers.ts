@@ -141,7 +141,7 @@ export function memberSections<E extends MemberEntry>(entries: readonly E[]): { 
 /** Small communities get roomier rows with the whole personal line; large ones get compact rows. */
 export const rowDensity = (memberCount: number): "personal" | "compact" => (memberCount <= SMALL_COMMUNITY ? "personal" : "compact");
 
-/** The line under the page title. It never claims more people than the page lists. */
+/** The line under the page title: the community's member count and nothing else. */
 export function membersSummary(total: number): string {
   return total === 1 ? "1 member" : `${total} members`;
 }
