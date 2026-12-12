@@ -87,10 +87,10 @@ export function activitySections<P extends ActivityItem>(posts: readonly P[]): {
   return { pinned: posts.filter((post) => post.pinned), rest: posts.filter((post) => !post.pinned) };
 }
 
-/** The line under the page title. People who are not members are told that more is shared with members. */
-export function activitySummary(listed: number, membersOnly: boolean): string {
-  const count = listed === 1 ? "1 post" : `${listed} posts`;
-  return membersOnly ? `${count} · more are shared with members only` : count;
+/** The line under the page title: how many of the community's posts are public and how many are private (members only), and nothing else. */
+export function activitySummary(publicCount: number, privateCount: number): string {
+  const posts = (count: number, kind: string) => `${count} ${kind} ${count === 1 ? "post" : "posts"}`;
+  return `${posts(publicCount, "public")} · ${posts(privateCount, "private")}`;
 }
 
 /** The heading over the list while a search or filter is active. */

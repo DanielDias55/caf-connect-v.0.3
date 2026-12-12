@@ -5,9 +5,11 @@ import { hasMemberOnlyPosts, joinStatus, type Participation, visiblePosts } from
 export type ActivityEntry = ActivityItem & { post: CommunityPost };
 
 /** The posts of a community this person may see, as the Activity page lists them, for the page and its filter panel alike. */
-export function activityFor(communityId: string | undefined, participation: Participation): { entries: ActivityEntry[]; membersOnly: boolean } {
+export function activityFor(communityId: string | undefined, participation: Participation): { entries: ActivityEntry[]; membersOnly: boolean; publicCount: number; privateCount: number } {
   const community = communities.find((c) => c.id === communityId);
-  if (!community) return { entries: [], membersOnly: false };
+  if (!community) return { entries: [], membersOnly: false, publicCount: 0, privateCount: 0 };
+  const own = posts.filter((post) => post.communityId === community.id);
+  const publicCount = own.filter((post) => post.public).length;
   const member = joinStatus(community, currentMemberId, participation) === "member";
   return {
     entries: visiblePosts(posts, community.id, member).map((post) => ({
@@ -16,5 +18,7 @@ export function activityFor(communityId: string | undefined, participation: Part
       post,
     })),
     membersOnly: hasMemberOnlyPosts(posts, community.id, member),
+    publicCount,
+    privateCount: own.length - publicCount,
   };
 }

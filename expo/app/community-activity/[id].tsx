@@ -82,7 +82,7 @@ export default function CommunityActivityScreen() {
     </View>;
   }
 
-  const { entries: all, membersOnly } = activityFor(community.id, participation);
+  const { entries: all, membersOnly, publicCount, privateCount } = activityFor(community.id, participation);
   const filters = search.filters;
   const active = own ? countActivityFilters(filters) : 0;
   const searching = query.trim() !== "" || active > 0;
@@ -109,7 +109,7 @@ export default function CommunityActivityScreen() {
   const tools = (
     <View>
       <Text testID="activity-summary" className={type.supporting} style={{ color: colors.lowMuted }}>
-        {activitySummary(all.length, membersOnly)}
+        {activitySummary(publicCount, privateCount)}
       </Text>
       <View className="mt-3 min-h-[48px] flex-row rounded-[14px] border-[1px] bg-low-field" style={{ borderColor: colors.lowOutline }}>
         <View className="flex-1 flex-row items-center gap-3 pl-4">

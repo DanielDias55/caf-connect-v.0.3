@@ -56,8 +56,9 @@ test("pinned posts come apart from the rest, each in the order given", () => {
 });
 
 test("the summary and result wording count what is listed", () => {
-  expect(activitySummary(6, false)).toBe("6 posts");
-  expect(activitySummary(1, true)).toBe("1 post · more are shared with members only");
+  expect(activitySummary(7, 2)).toBe("7 public posts · 2 private posts");
+  expect(activitySummary(1, 1)).toBe("1 public post · 1 private post");
+  expect(activitySummary(6, 0)).toBe("6 public posts · 0 private posts");
   expect(postResultsTitle(0)).toBe("No posts found");
   expect(postResultsTitle(2)).toBe("2 posts found");
   expect(postResultsLabel(1)).toBe("Show 1 post");
