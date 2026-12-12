@@ -22,3 +22,9 @@ export function splitByMembership<T extends Joinable>(list: readonly T[], member
 /** A community's location is shown only to its members. */
 export const HIDDEN_LOCATION = "Hidden until accepted";
 export const locationLabel = (neighbourhood: string, member: boolean): string => (member ? neighbourhood : HIDDEN_LOCATION);
+
+/** The whole list with the picked communities first, in pick order; the rest keep their order and nothing is dropped or repeated. */
+export function picksFirst<T extends { id: string }>(all: readonly T[], pickIds: readonly string[]): T[] {
+  const picked = [...new Set(pickIds)].flatMap((id) => all.find((item) => item.id === id) ?? []);
+  return [...picked, ...all.filter((item) => !picked.includes(item))];
+}

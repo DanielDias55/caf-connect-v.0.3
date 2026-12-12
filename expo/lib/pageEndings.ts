@@ -27,7 +27,7 @@ const SUGGEST = { ask: "Don't see your crowd?", ...NEXT } as const;
 export function communitiesEnding(view: { mine: boolean; searching: boolean }): PageEnding {
   if (view.mine) return { note: "Those are all the communities you belong to.", ask: "Room for one more?", ...NEXT };
   if (view.searching) return { note: "You've seen every community in Aarhus that matches.", ...SUGGEST };
-  return { note: "You've seen all your picks in Aarhus.", ...SUGGEST };
+  return { note: "You've seen every community in Aarhus.", ...SUGGEST };
 }
 
 /** A community page: the host's own words when they wrote some, otherwise a line naming the host. */

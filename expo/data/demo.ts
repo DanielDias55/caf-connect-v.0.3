@@ -379,10 +379,10 @@ export const communities: Community[] = [
   },
 ];
 
-/** "Communities for you" for the current member, in the order shown. */
 /** Communities the current member belongs to, and the ones they can still join; Discover reads only the second. */
 export const { joined: myCommunities, discover: discoverCommunities } = splitByMembership(communities, currentMemberId);
 
+/** The current member's picks, in the order shown; they lead the Communities list with their reason. */
 export const communityPicks: CommunityPick[] = [
   { communityId: "c2", reason: "Matches your interest in Coffee" },
   { communityId: "c6", reason: "Matches your interest in Movies" },

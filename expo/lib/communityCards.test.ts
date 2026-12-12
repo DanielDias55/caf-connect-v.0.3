@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { cardBadges, locationLabel, splitByMembership, upcomingPlan } from "./communityCards";
+import { cardBadges, locationLabel, picksFirst, splitByMembership, upcomingPlan } from "./communityCards";
 
 test("the card shows the earliest future plan for its community, not past or unrelated plans", () => {
   const plans = [
@@ -25,4 +25,12 @@ test("joined communities are listed under My communities only, never in Discover
 test("the location is hidden until the member is accepted into the community", () => {
   expect(locationLabel("Midtbyen", false)).toBe("Hidden until accepted");
   expect(locationLabel("Midtbyen", true)).toBe("Midtbyen");
+});
+
+test("the Communities list shows every community, the picks first in pick order", () => {
+  const all = [{ id: "c1" }, { id: "c2" }, { id: "c3" }, { id: "c4" }];
+  expect(picksFirst(all, ["c3", "c2"]).map((c) => c.id)).toEqual(["c3", "c2", "c1", "c4"]);
+  // A pick that is not listed (already joined) is skipped, and nothing is repeated.
+  expect(picksFirst(all, ["c9", "c1", "c1"]).map((c) => c.id)).toEqual(["c1", "c2", "c3", "c4"]);
+  expect(picksFirst(all, []).map((c) => c.id)).toEqual(["c1", "c2", "c3", "c4"]);
 });

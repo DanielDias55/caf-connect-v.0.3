@@ -240,7 +240,7 @@ export function CommunitiesHeader({
       {/* The list adds 20 below the header; -8 brings the first card to 12 under its heading. */}
       <View className="-mb-2 mt-6">
         {results === undefined ? (
-          <SectionHeading title="Communities for you" link="All communities" />
+          <SectionHeading title="Communities in Aarhus" />
         ) : (
           <SectionHeading title={resultsTitle(results)} />
         )}

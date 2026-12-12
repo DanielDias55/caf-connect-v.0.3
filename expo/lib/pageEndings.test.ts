@@ -22,7 +22,7 @@ test("a community page always offers to send a message", () => {
 });
 
 test("the Communities list only claims what it listed", () => {
-  expect(communitiesEnding({ mine: false, searching: false }).note).toContain("your picks");
+  expect(communitiesEnding({ mine: false, searching: false }).note).toBe("You've seen every community in Aarhus.");
   expect(communitiesEnding({ mine: false, searching: true }).note).toContain("matches");
   expect(communitiesEnding({ mine: true, searching: false }).note).toContain("you belong to");
 });

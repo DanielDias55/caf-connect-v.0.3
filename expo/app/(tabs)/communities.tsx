@@ -9,6 +9,7 @@ import { CommunityCard } from "@/components/app/communities/CommunityCard";
 import type { CommunitiesView } from "@/components/app/communities/ViewToggle";
 import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { communityPicks, discoverCommunities, myCommunities, type Community } from "@/data/demo";
+import { picksFirst } from "@/lib/communityCards";
 import { countActiveFilters, filterCommunities, relaxations } from "@/lib/communityFilters";
 import { communitySearch, useCommunitySearch } from "@/lib/communitySearch";
 import { communitiesEnding } from "@/lib/pageEndings";
@@ -25,10 +26,11 @@ interface Row {
 
 const reasonFor = (id: string) => communityPicks.find((pick) => pick.communityId === id)?.reason;
 
-const picks: Row[] = communityPicks.flatMap((pick) => {
-  const community = discoverCommunities.find((c) => c.id === pick.communityId);
-  return community ? [{ community, reason: pick.reason }] : [];
-});
+// With nothing applied the page lists every community, the member's picks first with their reason.
+const everyone: Row[] = picksFirst(discoverCommunities, communityPicks.map((pick) => pick.communityId)).map((community) => ({
+  community,
+  reason: reasonFor(community.id),
+}));
 
 function NoResults() {
   const colors = useThemeColors();
@@ -106,14 +108,14 @@ export default function CommunitiesScreen() {
   const mine = view === "mine";
   // Each time the page comes into view the quick topics are put back in order of use; never while they are being tapped.
   useFocusEffect(useCallback(() => topicUsage.refresh(communitySearch.get().filters.areas), []));
-  // Without a search or a filter the page shows the member's picks; with one it searches every community.
+  // Without a search or a filter the page lists every community, picks first; with one it narrows them.
   const searching = query.trim() !== "" || countActiveFilters(filters) > 0;
   // Discover never lists a community the member already belongs to; those are under My communities.
   const rows: Row[] = mine
     ? joinedRows
     : searching
     ? filterCommunities(discoverCommunities, query, filters).map((community) => ({ community, reason: reasonFor(community.id) }))
-    : picks;
+    : everyone;
   // iOS native tabs inset the scroll view themselves.
   const top = Platform.OS === "ios" ? 0 : insets.top;
   return (
