@@ -25,3 +25,4 @@
 - Plans follows the Communities pattern; rules in `expo/components/app/plans/AGENTS.md`. Why: one pattern per page.
 - The Communities search suggestions and quick topic row rules are in `expo/components/app/communities/AGENTS.md`.
 - A community's Members page follows the Communities pattern; rules in `expo/components/app/community-members/AGENTS.md`. Why: one pattern per page.
+- A community's Activity page follows the Members pattern; rules in `expo/components/app/community-activity/AGENTS.md`. Why: one pattern per page.

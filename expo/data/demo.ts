@@ -107,6 +107,8 @@ export interface CommunityPost {
   text: string;
   tag?: string;
   photo?: number;
+  /** Kept at the top of the community's Activity page by its organisers. */
+  pinned?: boolean;
   /** How many people had viewed the post before this visit; everyone can see the number. */
   views: number;
   /** ISO date-time. */
@@ -774,6 +776,7 @@ export const posts: CommunityPost[] = [
     public: true,
     text: "Welcome week starts Monday. Come and say hi at the info desk in Stakladen.",
     tag: "#welcomeweek",
+    pinned: true,
     photo: require("@/assets/communities/photos/posts/po2.jpg"),
     views: 342,
     postedAt: inDays(-2, 12),
@@ -881,5 +884,37 @@ export const posts: CommunityPost[] = [
     photo: require("@/assets/communities/photos/posts/po11.jpg"),
     views: 203,
     postedAt: inDays(-10, 11),
+  },
+  {
+    id: "po12",
+    communityId: "c1",
+    authorId: "m4",
+    kind: "announcement",
+    public: true,
+    pinned: true,
+    text: "How we do things here: come as you are, speak whichever language you can, and say hello to anyone standing on their own.",
+    tag: "#housekeeping",
+    views: 388,
+    postedAt: inDays(-45, 18),
+  },
+  {
+    id: "po13",
+    communityId: "c1",
+    authorId: "m3",
+    kind: "memberPost",
+    public: false,
+    text: "Is anyone else taking the Danish evening class at Lærdansk? I’d love someone to walk there with.",
+    views: 64,
+    postedAt: inDays(-5, 19),
+  },
+  {
+    id: "po14",
+    communityId: "c1",
+    authorId: "m11",
+    kind: "memberPost",
+    public: false,
+    text: "I have a spare desk lamp and a duvet to give away before I move rooms. Message me if you need either.",
+    views: 47,
+    postedAt: inDays(-38, 14),
   },
 ];

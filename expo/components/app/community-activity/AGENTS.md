@@ -1,0 +1,7 @@
+# Community activity page
+
+- Follows the Members page pattern: search, filters, order and the pinned split are pure tested rules in `expo/lib/communityActivity.ts`; the applied state is the in-memory store `communityActivitySearch.ts`, reset when another community's activity is opened; the filter panel and sort pop-up are their own routes (`community-activity-filters`, `community-activity-sort`). Why: one pattern per page, and the page and its pop-ups must agree.
+- The page lists only what the reader may see (`activityFor` in `entries.ts`, built on `visiblePosts`), and the summary and ending say when more is members-only. Why: non-members see public announcements only, and the page must not claim more than it lists.
+- Filters are two single-choice sections: who shared it (all, organisers = announcements, members = member posts) and when (any time, past 7 days, this calendar month, older). Orders are newest first (default), most viewed, oldest first. Why: the user picked exactly these from a longer list.
+- Posts marked `pinned` in `expo/data/demo.ts` sit under "Pinned" above "Posts", both in the chosen order; the sort control is across from "Posts". While searching or filtering the list is flat and a pinned post carries a small "Pinned" mark instead. Why: the user asked for pinned and posts sections with the sort beside "Posts".
+- Posts are drawn with `TrackedPost` from the community page, so views count here by the same rule. Why: a post is one thing wherever it appears.

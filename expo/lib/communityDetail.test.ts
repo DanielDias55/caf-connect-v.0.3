@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { fullyInFrame, VIEW_DWELL_MS, viewCount, viewsLabel, invitesNotices, attendeeStack, planCardWidth, planMatch, planPreview, offersNotices, hasMemberOnlyPosts, joinStatus, latestPost, visiblePosts, postPreview, morePostsLabel, POST_PREVIEW, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest, joinConfirm, joinLabel, saveLabel, joinWelcome, removeSaved, withdrawRequest, undoConfirm, isUndoKind, pinnedFacts } from "./communityDetail";
+import { fullyInFrame, VIEW_DWELL_MS, viewCount, viewsLabel, invitesNotices, attendeeStack, planCardWidth, planMatch, planPreview, offersNotices, hasMemberOnlyPosts, joinStatus, latestPost, visiblePosts, postPreview, allPostsLabel, POST_PREVIEW, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest, joinConfirm, joinLabel, saveLabel, joinWelcome, removeSaved, withdrawRequest, undoConfirm, isUndoKind, pinnedFacts } from "./communityDetail";
 
 const open = { id: "a", memberIds: ["other"] };
 const mine = { id: "b", memberIds: ["me"] };
@@ -32,14 +32,12 @@ test("people who are not members see public announcements only", () => {
   expect(hasMemberOnlyPosts(posts, "a", true)).toBe(false);
   expect(latestPost(posts, "none", true)).toBeUndefined();
 });
-test("activity opens with the newest three posts and a button shows the rest", () => {
+test("activity opens with the newest three posts and a button leads to all of them", () => {
   expect(POST_PREVIEW).toBe(3);
   const six = ["a", "b", "c", "d", "e", "f"];
-  expect(postPreview(six, false)).toEqual({ shown: ["a", "b", "c"], hidden: 3 });
-  expect(postPreview(six, true)).toEqual({ shown: six, hidden: 0 });
-  expect(postPreview(["a", "b"], false)).toEqual({ shown: ["a", "b"], hidden: 0 });
-  expect(morePostsLabel(3)).toBe("Show 3 more posts");
-  expect(morePostsLabel(1)).toBe("Show 1 more post");
+  expect(postPreview(six)).toEqual({ shown: ["a", "b", "c"], hidden: 3 });
+  expect(postPreview(["a", "b"])).toEqual({ shown: ["a", "b"], hidden: 0 });
+  expect(allPostsLabel(6)).toBe("View all 6 posts");
 });
 test("activity lists every post the person may see, newest first", () => {
   const posts = [

@@ -94,7 +94,8 @@ export function toggle<T>(list: readonly T[], value: T): T[] {
   return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
 }
 
-const fold = (text: string): string => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ø/g, "o").replace(/æ/g, "ae").trim();
+/** Lower-cased, without accents, with Danish letters as people type them on other keyboards. */
+export const fold = (text: string): string => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ø/g, "o").replace(/æ/g, "ae").trim();
 
 /** Search looks at the name and interests. Choices inside one filter section are any-of; every section must hold. */
 export function matchesMember(entry: MemberEntry, query: string, filters: MemberFilters): boolean {

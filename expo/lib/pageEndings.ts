@@ -55,3 +55,13 @@ export function membersEnding(view: { name: string; listed: number; total: numbe
       : `That's everyone in ${view.name}.`;
   return view.canJoin ? { note, ask: "Like the look of this crowd?", button: "Request to join" } : { note };
 }
+
+/** A community's Activity page: the line names what was listed; people who see public posts only are told so and offered the step. */
+export function activityEnding(view: { name: string; searching: boolean; publicOnly: boolean; canJoin: boolean }): PageEnding {
+  const note = view.searching
+    ? "Those are all the posts that match."
+    : view.publicOnly
+      ? `That's every public post from ${view.name}.`
+      : `That's everything shared in ${view.name} so far.`;
+  return view.canJoin ? { note, ask: "Want to see what members share?", button: "Request to join" } : { note };
+}

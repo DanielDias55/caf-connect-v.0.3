@@ -51,3 +51,13 @@ test("the Members page names only the people it listed, and offers joining only 
   expect(membersEnding({ ...base, searching: true }).note).toBe("Those are all the members that match.");
   expect(membersEnding({ ...base, canJoin: true }).button).toBe("Request to join");
 });
+
+import { activityEnding } from "./pageEndings";
+
+test("the Activity page names only the posts it listed, and offers joining only to those who can ask", () => {
+  const base = { name: "Erasmus Aarhus", searching: false, publicOnly: false, canJoin: false };
+  expect(activityEnding(base)).toEqual({ note: "That's everything shared in Erasmus Aarhus so far." });
+  expect(activityEnding({ ...base, publicOnly: true }).note).toBe("That's every public post from Erasmus Aarhus.");
+  expect(activityEnding({ ...base, searching: true, publicOnly: true }).note).toBe("Those are all the posts that match.");
+  expect(activityEnding({ ...base, canJoin: true }).button).toBe("Request to join");
+});

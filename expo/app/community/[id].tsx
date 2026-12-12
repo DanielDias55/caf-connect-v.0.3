@@ -19,7 +19,7 @@ import { banner, reportSent } from "@/lib/banner";
 import { usePostChecks } from "@/lib/activityViews";
 import { communities, currentMemberId, members, plans, posts } from "@/data/demo";
 import { cardBadges, locationLabel } from "@/lib/communityCards";
-import { firstName, hasMemberOnlyPosts, joinStatus, visiblePosts, postPreview, morePostsLabel, offersNotices, pinnedFacts, planCardWidth, planPreview, splitPlans } from "@/lib/communityDetail";
+import { firstName, hasMemberOnlyPosts, joinStatus, visiblePosts, postPreview, allPostsLabel, offersNotices, pinnedFacts, planCardWidth, planPreview, splitPlans } from "@/lib/communityDetail";
 import { useCommunityMembership } from "@/lib/communityMembership";
 import { communityEnding } from "@/lib/pageEndings";
 import { readable } from "@/lib/layout";
@@ -65,8 +65,9 @@ export default function CommunityDetailScreen() {
   const community = communities.find((c) => c.id === id);
   const status = community ? joinStatus(community, currentMemberId, participation) : "none";
   const member = status === "member";
-  const [allPosts, setAllPosts] = useState(false);
-  const { shown: shownPosts, hidden: hiddenPosts } = postPreview(community ? visiblePosts(posts, community.id, member) : [], allPosts);
+  const seenPosts = community ? visiblePosts(posts, community.id, member) : [];
+  const { shown: shownPosts, hidden: hiddenPosts } = postPreview(seenPosts);
+  const openActivity = () => { if (community) router.push({ pathname: "/community-activity/[id]", params: { id: community.id } }); };
   // Members have nothing left to request, so the bar is for people who can still join.
   const bar = !member && passed;
   // A post is viewed once all of it has stayed between the bar holding Back and the Join bar (or the screen's end).
@@ -184,17 +185,17 @@ export default function CommunityDetailScreen() {
         <View className="mt-8"><Heading testID="members-view-all" title="Members" link="View all" onLink={() => router.push({ pathname: "/community-members/[id]", params: { id: community.id } })} /></View>
         <View className="mt-3"><MembersCard community={community} status={status} /></View>
 
-        <View className="mt-8"><Heading title="Activity" link="View all" /></View>
+        <View className="mt-8"><Heading testID="activity-view-all" title="Activity" link="View all" onLink={openActivity} /></View>
         <View className="mt-3">
-          {/* The newest three posts the reader may see, with a hairline between two posts; the button under them shows the rest. */}
+          {/* The newest three posts the reader may see, with a hairline between two posts; the button under them opens the Activity page. */}
           {shownPosts.length > 0 ? shownPosts.map((post, index) => <View key={post.id} className={index === 0 ? undefined : "mt-6 border-t-[1px] pt-6"} style={{ borderColor: colors.lowOutline }}>
             <TrackedPost post={post} frame={postFrame} register={postChecks.register} />
           </View>) : <Quiet testID="activity-empty"
             text={hasMemberOnlyPosts(posts, community.id, member) ? "Posts here are shared with members only." : "No activity yet. Announcements will appear here."} />}
-          {hiddenPosts > 0 ? <Pressable testID="activity-show-more" accessibilityRole="button" accessibilityLabel={morePostsLabel(hiddenPosts)}
-            onPress={() => { tick(); setAllPosts(true); }}
+          {hiddenPosts > 0 ? <Pressable testID="activity-show-more" accessibilityRole="button" accessibilityLabel={allPostsLabel(seenPosts.length)}
+            onPress={() => { tick(); openActivity(); }}
             className="mt-6 min-h-[48px] flex-row items-center justify-center rounded-[14px] border-[1px] border-low-outline bg-low-card px-6 active:opacity-80">
-            <Text className={cn(type.supportingStrong, "text-ink")}>{morePostsLabel(hiddenPosts)}</Text>
+            <Text className={cn(type.supportingStrong, "text-ink")}>{allPostsLabel(seenPosts.length)}</Text>
           </Pressable> : null}
         </View>
         <PageEnding icon="send" ending={communityEnding(community.hostNote, organiser ? firstName(organiser.name) : undefined)} />

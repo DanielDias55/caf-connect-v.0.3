@@ -126,13 +126,14 @@ export function visiblePosts<T extends DetailPost>(posts: readonly T[], communit
 /** The newest post the person may see. */
 export const latestPost = <T extends DetailPost>(posts: readonly T[], communityId: string, member: boolean): T | undefined =>
   visiblePosts(posts, communityId, member)[0];
-/** Activity opens with the newest three posts; a button under them shows the rest. */
+/** Activity opens with the newest three posts; the rest are on the community's Activity page. */
 export const POST_PREVIEW = 3;
-export function postPreview<T>(posts: readonly T[], expanded: boolean): { shown: T[]; hidden: number } {
-  const shown = expanded ? [...posts] : posts.slice(0, POST_PREVIEW);
+export function postPreview<T>(posts: readonly T[]): { shown: T[]; hidden: number } {
+  const shown = posts.slice(0, POST_PREVIEW);
   return { shown, hidden: posts.length - shown.length };
 }
-export const morePostsLabel = (hidden: number): string => (hidden === 1 ? "Show 1 more post" : `Show ${hidden} more posts`);
+/** The button under the preview, which opens the Activity page. */
+export const allPostsLabel = (total: number): string => `View all ${total} posts`;
 /** Whether the community has posts this person cannot see yet. */
 export function hasMemberOnlyPosts(posts: readonly DetailPost[], communityId: string, member: boolean): boolean {
   return !member && posts.some((post) => post.communityId === communityId && !post.public);
