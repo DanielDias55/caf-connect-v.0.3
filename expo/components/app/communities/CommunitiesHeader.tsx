@@ -6,6 +6,7 @@ import Svg, { Path } from "react-native-svg";
 import { discoverCommunities } from "@/data/demo";
 import { countPreferences, interestAreas, removableFilters, toggleArea } from "@/lib/communityFilters";
 import { communitySearch, useCommunitySearch } from "@/lib/communitySearch";
+import { sortLabel } from "@/lib/communitySort";
 import { suggestCommunities } from "@/lib/communitySuggestions";
 import { useThemeColors } from "@/lib/theme";
 import { withChosen } from "@/lib/topicRanking";
@@ -51,6 +52,27 @@ function SectionHeading({ title, link, onLink }: { title: string; link?: string;
   );
 }
 
+/** The list's current order beside its heading; a tap opens the choices. Quiet, so the heading still leads. */
+function SortControl({ label, onPress }: { label: string; onPress: () => void }) {
+  const colors = useThemeColors();
+  return (
+    <Pressable
+      testID="communities-sort"
+      accessibilityRole="button"
+      accessibilityLabel={`Sort communities, ${label}`}
+      onPress={onPress}
+      className="-my-[9px] min-h-[44px] flex-row items-center gap-1 pl-2 active:opacity-60"
+    >
+      <Text className={type.chip} style={{ color: colors.lowBody }}>
+        {label}
+      </Text>
+      <Svg width={16} height={16} viewBox="0 0 20 20" fill="none">
+        <Path d="M5.5 8l4.5 4.5L14.5 8" stroke={colors.lowBody} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
+      </Svg>
+    </Pressable>
+  );
+}
+
 function resultsTitle(count: number): string {
   if (count === 0) return "No communities found";
   return count === 1 ? "1 community found" : `${count} communities found`;
@@ -74,7 +96,7 @@ export function CommunitiesHeader({
 }) {
   const colors = useThemeColors();
   const router = useRouter();
-  const { query, filters } = useCommunitySearch();
+  const { query, filters, sort } = useCommunitySearch();
   // The filter button counts only its own panel; topics are chosen under "Explore all".
   const activeCount = countPreferences(filters);
   // The quick topics follow what the member chooses most, and always hold every chosen topic.
@@ -238,12 +260,12 @@ export function CommunitiesHeader({
       <View className="mt-5 h-[1px]" style={{ backgroundColor: colors.lowOutline }} />
 
       {/* The list adds 20 below the header; -8 brings the first card to 12 under its heading. */}
-      <View className="-mb-2 mt-6">
-        {results === undefined ? (
-          <SectionHeading title="Communities in Aarhus" />
-        ) : (
-          <SectionHeading title={resultsTitle(results)} />
-        )}
+      <View className="-mb-2 mt-6 flex-row items-center justify-between gap-2">
+        <Text accessibilityRole="header" className={cn(type.sectionHeading, "flex-1 text-ink")}>
+          {results === undefined ? "Communities in Aarhus" : resultsTitle(results)}
+        </Text>
+        {/* Nothing to put in order when a search finds no community. */}
+        {results === 0 ? null : <SortControl label={sortLabel(sort)} onPress={() => router.push("/community-sort")} />}
       </View>
       </>
       )}

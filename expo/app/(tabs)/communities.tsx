@@ -8,10 +8,10 @@ import { CommunitiesHeader, COMMUNITIES_MARGIN } from "@/components/app/communit
 import { CommunityCard } from "@/components/app/communities/CommunityCard";
 import type { CommunitiesView } from "@/components/app/communities/ViewToggle";
 import { useTabBarClearance } from "@/components/floating-tab-bar";
-import { communityPicks, discoverCommunities, myCommunities, type Community } from "@/data/demo";
-import { picksFirst } from "@/lib/communityCards";
+import { communityPicks, discoverCommunities, myCommunities, plans, type Community } from "@/data/demo";
 import { countActiveFilters, filterCommunities, relaxations } from "@/lib/communityFilters";
 import { communitySearch, useCommunitySearch } from "@/lib/communitySearch";
+import { sortCommunities } from "@/lib/communitySort";
 import { communitiesEnding } from "@/lib/pageEndings";
 import { readable } from "@/lib/layout";
 import { useThemeColors } from "@/lib/theme";
@@ -26,11 +26,7 @@ interface Row {
 
 const reasonFor = (id: string) => communityPicks.find((pick) => pick.communityId === id)?.reason;
 
-// With nothing applied the page lists every community, the member's picks first with their reason.
-const everyone: Row[] = picksFirst(discoverCommunities, communityPicks.map((pick) => pick.communityId)).map((community) => ({
-  community,
-  reason: reasonFor(community.id),
-}));
+const pickIds = communityPicks.map((pick) => pick.communityId);
 
 function NoResults() {
   const colors = useThemeColors();
@@ -103,7 +99,7 @@ function NoneJoined({ onDiscover }: { onDiscover: () => void }) {
 export default function CommunitiesScreen() {
   const insets = useSafeAreaInsets();
   const clearance = useTabBarClearance();
-  const { query, filters } = useCommunitySearch();
+  const { query, filters, sort } = useCommunitySearch();
   const [view, setView] = useState<CommunitiesView>("discover");
   const mine = view === "mine";
   // Each time the page comes into view the quick topics are put back in order of use; never while they are being tapped.
@@ -113,9 +109,9 @@ export default function CommunitiesScreen() {
   // Discover never lists a community the member already belongs to; those are under My communities.
   const rows: Row[] = mine
     ? joinedRows
-    : searching
-    ? filterCommunities(discoverCommunities, query, filters).map((community) => ({ community, reason: reasonFor(community.id) }))
-    : everyone;
+    : // The chosen order applies to the whole list and to a narrowed one alike; a pick keeps its reason in any order.
+      sortCommunities(searching ? filterCommunities(discoverCommunities, query, filters) : discoverCommunities, sort, { pickIds, plans, now: Date.now() })
+        .map((community) => ({ community, reason: reasonFor(community.id) }));
   // iOS native tabs inset the scroll view themselves.
   const top = Platform.OS === "ios" ? 0 : insets.top;
   return (
