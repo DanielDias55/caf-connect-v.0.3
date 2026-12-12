@@ -103,7 +103,7 @@ export default function CommunityMembersScreen() {
   const tools = (
     <View>
       <Text testID="members-summary" className={type.supporting} style={{ color: colors.lowMuted }}>
-        {membersSummary(all.length, community.memberCount)}
+        {membersSummary(community.memberCount)}
       </Text>
       <View className="mt-3 min-h-[48px] flex-row rounded-[14px] border-[1px] bg-low-field" style={{ borderColor: colors.lowOutline }}>
         <View className="flex-1 flex-row items-center gap-3 pl-4">

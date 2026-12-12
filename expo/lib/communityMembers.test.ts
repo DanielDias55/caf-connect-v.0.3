@@ -84,8 +84,8 @@ test("sections: host, organisers, welcomers lead; the rest follow", () => {
 test("the page adapts at the size threshold and never claims more than it lists", () => {
   expect(rowDensity(SMALL_COMMUNITY)).toBe("personal");
   expect(rowDensity(SMALL_COMMUNITY + 1)).toBe("compact");
-  expect(membersSummary(12, 12)).toBe("12 members · small enough to meet everyone");
-  expect(membersSummary(86, 86)).toBe("86 members");
-  expect(membersSummary(16, 412)).toBe("Showing 16 of 412 members");
+  expect(membersSummary(12)).toBe("12 members");
+  expect(membersSummary(412)).toBe("412 members");
+  expect(membersSummary(1)).toBe("1 member");
   expect(memberResultsLabel(1)).toBe("Show 1 member");
 });

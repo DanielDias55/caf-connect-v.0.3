@@ -142,10 +142,8 @@ export function memberSections<E extends MemberEntry>(entries: readonly E[]): { 
 export const rowDensity = (memberCount: number): "personal" | "compact" => (memberCount <= SMALL_COMMUNITY ? "personal" : "compact");
 
 /** The line under the page title. It never claims more people than the page lists. */
-export function membersSummary(listed: number, total: number): string {
-  if (listed < total) return `Showing ${listed} of ${total} members`;
-  const count = total === 1 ? "1 member" : `${total} members`;
-  return rowDensity(total) === "personal" ? `${count} · small enough to meet everyone` : count;
+export function membersSummary(total: number): string {
+  return total === 1 ? "1 member" : `${total} members`;
 }
 
 /** The heading over the list while a search or filter is active. */
