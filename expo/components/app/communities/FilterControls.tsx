@@ -96,14 +96,17 @@ export function ChoicePill({
         borderColor: selected ? colors.lowSelectedOutline : colors.lowOutline,
       }}
     >
-      {icon === undefined ? null : (
-        <View style={{ flexShrink: 0 }}>
-          <FigmaIcon name={icon} width={20} tone={selected ? "selected" : "brand"} />
-        </View>
-      )}
-      <Text className={cn("font-jakarta-medium text-[14px] leading-[20px]", tile ? "flex-1" : "")} style={{ color: selected ? colors.lowSelectedText : colors.iconTint }}>
-        {label}
-      </Text>
+      {/* In a tile the icon and label share an inner row, so the icon stays level with the first line of a label that wraps. */}
+      <View className={cn("flex-row", tile ? "flex-1 items-start gap-[6px]" : "items-center gap-2")}>
+        {icon === undefined ? null : (
+          <View testID={tile ? "choice-icon" : undefined} style={{ flexShrink: 0 }}>
+            <FigmaIcon name={icon} width={20} tone={selected ? "selected" : "brand"} />
+          </View>
+        )}
+        <Text className={cn("font-jakarta-medium text-[14px] leading-[20px]", tile ? "flex-1" : "")} style={{ color: selected ? colors.lowSelectedText : colors.iconTint }}>
+          {label}
+        </Text>
+      </View>
     </Pressable>
   );
 }
