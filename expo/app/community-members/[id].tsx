@@ -60,7 +60,7 @@ export default function CommunityMembersScreen() {
         <CardIcon name="back" size={22} />
       </Pressable>
       <View className="flex-1">
-        <Text accessibilityRole="header" className={cn(type.pageTitle, "text-ink")}>Members</Text>
+        <Text accessibilityRole="header" className={cn(type.cardTitle, "text-ink")}>Members</Text>
         {community ? <Text numberOfLines={1} className={type.meta} style={{ color: colors.lowMuted }}>{community.name}</Text> : null}
       </View>
     </View>

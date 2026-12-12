@@ -28,7 +28,7 @@ import { cn } from "@/lib/utils";
 
 const MARGIN = 18;
 // Height of the bar holding Back and the title, below the top inset, until it has been measured.
-const BAR = 68;
+const BAR = 64;
 
 type Row =
   | { kind: "heading"; key: string; title: string; sortable: boolean; pin: boolean }
@@ -67,7 +67,7 @@ export default function CommunityActivityScreen() {
         <CardIcon name="back" size={22} />
       </Pressable>
       <View className="flex-1">
-        <Text accessibilityRole="header" className={cn(type.pageTitle, "text-ink")}>Activity</Text>
+        <Text accessibilityRole="header" className={cn(type.cardTitle, "text-ink")}>Activity</Text>
         {community ? <Text numberOfLines={1} className={type.meta} style={{ color: colors.lowMuted }}>{community.name}</Text> : null}
       </View>
     </View>
