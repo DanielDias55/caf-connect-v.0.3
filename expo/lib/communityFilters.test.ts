@@ -1,7 +1,10 @@
 import { describe, expect, test } from "bun:test";
 
 import {
+  accessibilityOptions,
   activeFilters,
+  atmosphereChoices,
+  communityTypes,
   clearPreferences,
   clearTopics,
   countPreferences,
@@ -22,7 +25,7 @@ const base: FilterableCommunity = {
   neighbourhood: "Midtbyen",
   tags: [],
   areas: ["Social"],
-  types: ["Hobby clubs"],
+  types: ["Hobbies"],
   atmosphere: ["Relaxed & casual"],
   distanceKm: 1,
   openToJoin: true,
@@ -32,6 +35,9 @@ const base: FilterableCommunity = {
   languages: ["English"],
   stepFree: true,
   lowSensory: true,
+  accessibleToilets: true,
+  wheelchairFriendly: true,
+  seating: true,
 };
 
 const hiking: FilterableCommunity = {
@@ -40,8 +46,8 @@ const hiking: FilterableCommunity = {
   about: "Weekend hikes",
   tags: ["Outdoor", "#introverts"],
   areas: ["Outdoors", "Sports"],
-  types: ["Student communities", "Hobby clubs"],
-  atmosphere: ["Small groups", "Beginner-friendly"],
+  types: ["Students", "Hobbies"],
+  atmosphere: ["Small groups", "Beginners"],
   distanceKm: 4.6,
   commitment: "signUp",
   rhythm: "biweekly",
@@ -52,7 +58,7 @@ const movies: FilterableCommunity = {
   name: "Indie Movie Club",
   about: "Indie scene downtown",
   areas: ["Arts & Culture"],
-  types: ["Creative collectives"],
+  types: ["Creative"],
   atmosphere: ["Small groups", "Relaxed & casual"],
   distanceKm: 0.7,
   openToJoin: false,
@@ -66,8 +72,8 @@ const dip: FilterableCommunity = {
   name: "Risskov Morning Dip",
   neighbourhood: "Risskov",
   areas: ["Outdoors", "Wellness"],
-  types: ["Sports clubs", "Neighbourhood groups"],
-  atmosphere: ["Structured activities"],
+  types: ["Sports", "Wellbeing"],
+  atmosphere: ["Guided"],
   distanceKm: 5.8,
   commitment: "regular",
   languages: ["Danish", "English"],
@@ -90,8 +96,8 @@ describe("community search and filters", () => {
 
   test("selections inside one category are OR: any one of them is enough", () => {
     expect(names("", { ...defaultFilters, areas: ["Arts & Culture", "Wellness"] })).toEqual(["Indie Movie Club", "Risskov Morning Dip"]);
-    expect(names("", { ...defaultFilters, types: ["Student communities", "Sports clubs"] })).toEqual(["Student Hiking club", "Risskov Morning Dip"]);
-    expect(names("", { ...defaultFilters, atmosphere: ["Beginner-friendly", "Structured activities"] })).toEqual(["Student Hiking club", "Risskov Morning Dip"]);
+    expect(names("", { ...defaultFilters, types: ["Students", "Sports"] })).toEqual(["Student Hiking club", "Risskov Morning Dip"]);
+    expect(names("", { ...defaultFilters, atmosphere: ["Beginners", "Guided"] })).toEqual(["Student Hiking club", "Risskov Morning Dip"]);
     expect(names("", { ...defaultFilters, commitment: ["regular", "dropIn"] })).toEqual(["Risskov Morning Dip"]);
     expect(names("", { ...defaultFilters, rhythm: ["biweekly", "monthly"] })).toEqual(["Student Hiking club", "Indie Movie Club"]);
     expect(names("", { ...defaultFilters, languages: ["Danish"] })).toEqual(["Risskov Morning Dip"]);
@@ -99,9 +105,9 @@ describe("community search and filters", () => {
   });
 
   test("categories are AND: a community must fit every category that has a selection", () => {
-    expect(names("", { ...defaultFilters, areas: ["Outdoors"], types: ["Student communities"] })).toEqual(["Student Hiking club"]);
+    expect(names("", { ...defaultFilters, areas: ["Outdoors"], types: ["Students"] })).toEqual(["Student Hiking club"]);
     expect(names("", { ...defaultFilters, areas: ["Outdoors"], atmosphere: ["Small groups"] })).toEqual(["Student Hiking club"]);
-    expect(names("", { ...defaultFilters, areas: ["Outdoors"], types: ["Creative collectives"] })).toEqual([]);
+    expect(names("", { ...defaultFilters, areas: ["Outdoors"], types: ["Creative"] })).toEqual([]);
     expect(names("", { ...defaultFilters, atmosphere: ["Small groups"], rhythm: ["monthly"] })).toEqual(["Indie Movie Club"]);
   });
 
@@ -128,6 +134,33 @@ describe("community search and filters", () => {
     expect(names("", { ...defaultFilters, stepFree: true, lowSensory: true })).toEqual(["Risskov Morning Dip"]);
   });
 
+  test("accessible toilets, wheelchair-friendly and seating are each a need that must be met", () => {
+    const venues = [
+      { ...base, name: "All three" },
+      { ...base, name: "No toilets", accessibleToilets: false },
+      { ...base, name: "No wheelchair", wheelchairFriendly: false },
+      { ...base, name: "No seating", seating: false },
+    ];
+    const found = (filters: typeof defaultFilters) => filterCommunities(venues, "", filters).map((c) => c.name);
+    expect(found({ ...defaultFilters, accessibleToilets: true })).toEqual(["All three", "No wheelchair", "No seating"]);
+    expect(found({ ...defaultFilters, wheelchairFriendly: true })).toEqual(["All three", "No toilets", "No seating"]);
+    expect(found({ ...defaultFilters, seating: true })).toEqual(["All three", "No toilets", "No wheelchair"]);
+    expect(found({ ...defaultFilters, accessibleToilets: true, wheelchairFriendly: true, seating: true })).toEqual(["All three"]);
+    expect(accessibilityOptions.map((option) => option.label)).toEqual([
+      "Step-free access",
+      "Low sensory",
+      "Accessible toilets",
+      "Wheelchair-friendly",
+      "Seating available",
+    ]);
+    expect(activeFilters({ ...defaultFilters, seating: true }).map((f) => f.label)).toEqual(["Seating available"]);
+  });
+
+  test("the filter panel offers the approved community types and atmospheres", () => {
+    expect([...communityTypes]).toEqual(["Volunteering", "Hobbies", "Students", "Internationals", "Creative", "Languages", "Sports", "Wellbeing", "Networking", "Start-Up"]);
+    expect(atmosphereChoices).toEqual(["Small groups", "Big groups", "Relaxed & casual", "Lively & outgoing", "Quiet spaces", "Guided", "Beginners"]);
+  });
+
   test("there is no cost filter: every community is free to join", () => {
     expect("free" in defaultFilters).toBe(false);
     expect(joiningOptions.map((option) => option.label)).toEqual(["Open to join", "Exchange-friendly"]);
@@ -137,7 +170,7 @@ describe("community search and filters", () => {
     const chosen = {
       ...defaultFilters,
       areas: ["Outdoors" as const, "Music" as const],
-      types: ["Hobby clubs" as const],
+      types: ["Hobbies" as const],
       atmosphere: ["Quiet spaces" as const],
       languages: ["English" as const],
       commitment: ["dropIn" as const],
@@ -148,7 +181,7 @@ describe("community search and filters", () => {
     expect(activeFilters(chosen).map((f) => f.label)).toEqual([
       "Outdoors",
       "Music",
-      "Hobby clubs",
+      "Hobbies",
       "Quiet spaces",
       "English",
       "Open to join",
@@ -161,19 +194,19 @@ describe("community search and filters", () => {
   });
 
   test("switching one choice leaves every other choice as it was", () => {
-    const chosen = { ...defaultFilters, areas: ["Music" as const], types: ["Hobby clubs" as const] };
-    expect(toggleChoice(chosen, "types", "Sports clubs")).toEqual({ ...chosen, types: ["Hobby clubs", "Sports clubs"] });
-    expect(toggleChoice(chosen, "types", "Hobby clubs")).toEqual({ ...chosen, types: [] });
+    const chosen = { ...defaultFilters, areas: ["Music" as const], types: ["Hobbies" as const] };
+    expect(toggleChoice(chosen, "types", "Sports")).toEqual({ ...chosen, types: ["Hobbies", "Sports"] });
+    expect(toggleChoice(chosen, "types", "Hobbies")).toEqual({ ...chosen, types: [] });
   });
 });
 
 describe("ways out when nothing matches", () => {
   test("offers the single removals that bring results back, the most results first", () => {
-    const filters = { ...defaultFilters, areas: ["Outdoors" as const], types: ["Creative collectives" as const], distance: "within5" as const };
+    const filters = { ...defaultFilters, areas: ["Outdoors" as const], types: ["Creative" as const], distance: "within5" as const };
     expect(names("", filters)).toEqual([]);
     expect(relaxations(all, "", filters).map((r) => [r.label, r.count])).toEqual([
       ["Remove “Outdoors”", 1],
-      ["Remove “Creative collectives”", 1],
+      ["Remove “Creative”", 1],
     ]);
     expect(names("", relaxations(all, "", filters)[0].filters)).toEqual(["Indie Movie Club"]);
   });
@@ -213,7 +246,7 @@ describe("quick category filters", () => {
 });
 
 describe("topics and the other filters live in separate panels", () => {
-  const chosen = { ...defaultFilters, areas: ["Music", "Books"] as const, types: ["Hobby clubs"] as const, openToJoin: true, distance: "walking" as const };
+  const chosen = { ...defaultFilters, areas: ["Music", "Books"] as const, types: ["Hobbies"] as const, openToJoin: true, distance: "walking" as const };
   const filters = { ...chosen, areas: [...chosen.areas], types: [...chosen.types] };
 
   test("clearing the topics panel removes only the topics", () => {

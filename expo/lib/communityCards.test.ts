@@ -13,7 +13,7 @@ test("the card shows the earliest future plan for its community, not past or unr
 });
 test("membership replaces Open to join and first-timer reassurance uses organiser data", () => {
   expect(cardBadges(["Open to join", "Recurring plans"], ["First-timer friendly"], true)).toEqual(["Member", "First-timer friendly"]);
-  expect(cardBadges(["New!", "Private community"], ["Beginner-friendly"], false)).toEqual(["New!", "Private community"]);
+  expect(cardBadges(["New!", "Private community"], ["Beginners"], false)).toEqual(["New!", "Private community"]);
   expect(cardBadges(["Open to join", "Recurring plans", "New!"], [], false)).toHaveLength(2);
 });
 test("joined communities are listed under My communities only, never in Discover", () => {

@@ -22,26 +22,28 @@ export type InterestArea = (typeof interestAreas)[number];
 
 /** How a community is organised and who runs it. */
 export const communityTypes = [
-  "Volunteer-led",
-  "Hobby clubs",
-  "Student communities",
-  "Cultural groups",
-  "Creative collectives",
-  "Language exchange",
-  "Sports clubs",
-  "Neighbourhood groups",
-  "Support circles",
+  "Volunteering",
+  "Hobbies",
+  "Students",
+  "Internationals",
+  "Creative",
+  "Languages",
+  "Sports",
+  "Wellbeing",
+  "Networking",
+  "Start-Up",
 ] as const;
 export type CommunityType = (typeof communityTypes)[number];
 
 /** What a meetup feels like, as the organiser describes it. */
 export const atmospheres = [
   "Small groups",
+  "Big groups",
   "Relaxed & casual",
-  "Quiet spaces",
   "Lively & outgoing",
-  "Structured activities",
-  "Beginner-friendly",
+  "Quiet spaces",
+  "Guided",
+  "Beginners",
   "First-timer friendly",
 ] as const;
 export type Atmosphere = (typeof atmospheres)[number];
@@ -72,6 +74,9 @@ export interface FilterableCommunity {
   languages: CommunityLanguage[];
   stepFree: boolean;
   lowSensory: boolean;
+  accessibleToilets: boolean;
+  wheelchairFriendly: boolean;
+  seating: boolean;
 }
 
 export type DistanceChoice = "anywhere" | "within5" | "walking";
@@ -88,6 +93,9 @@ export interface CommunityFilters {
   rhythm: MeetingRhythm[];
   stepFree: boolean;
   lowSensory: boolean;
+  accessibleToilets: boolean;
+  wheelchairFriendly: boolean;
+  seating: boolean;
 }
 
 export const defaultFilters: CommunityFilters = {
@@ -102,6 +110,9 @@ export const defaultFilters: CommunityFilters = {
   rhythm: [],
   stepFree: false,
   lowSensory: false,
+  accessibleToilets: false,
+  wheelchairFriendly: false,
+  seating: false,
 };
 
 /** The furthest a community can be and still count as "Walking distance". */
@@ -137,7 +148,14 @@ export const rhythmOptions: Option<MeetingRhythm>[] = [
   { value: "flexible", label: "Flexible" },
 ];
 
-export type ToggleKey = "openToJoin" | "exchangeFriendly" | "stepFree" | "lowSensory";
+export type ToggleKey =
+  | "openToJoin"
+  | "exchangeFriendly"
+  | "stepFree"
+  | "lowSensory"
+  | "accessibleToilets"
+  | "wheelchairFriendly"
+  | "seating";
 
 export const joiningOptions: Option<ToggleKey>[] = [
   { value: "openToJoin", label: "Open to join" },
@@ -147,6 +165,9 @@ export const joiningOptions: Option<ToggleKey>[] = [
 export const accessibilityOptions: Option<ToggleKey>[] = [
   { value: "stepFree", label: "Step-free access" },
   { value: "lowSensory", label: "Low sensory" },
+  { value: "accessibleToilets", label: "Accessible toilets" },
+  { value: "wheelchairFriendly", label: "Wheelchair-friendly" },
+  { value: "seating", label: "Seating available" },
 ];
 
 /** The filter sections where several choices can be made and any one of them is enough. */
@@ -180,7 +201,7 @@ function anyOf<T>(chosen: readonly T[], has: readonly T[]): boolean {
 
 /**
  * True when the community fits the search text and every filter section. Inside a section any one chosen value is
- * enough. The yes/no requirements (open to join, exchange-friendly and both accessibility needs) must each hold:
+ * enough. The yes/no requirements (open to join, exchange-friendly and every accessibility need) must each hold:
  * someone who needs step-free access and low sensory needs both.
  */
 export function matchesCommunity(community: FilterableCommunity, query: string, filters: CommunityFilters): boolean {
@@ -195,8 +216,9 @@ export function matchesCommunity(community: FilterableCommunity, query: string, 
   if (filters.exchangeFriendly && !community.exchangeFriendly) return false;
   if (!anyOf(filters.commitment, [community.commitment])) return false;
   if (!anyOf(filters.rhythm, [community.rhythm])) return false;
-  if (filters.stepFree && !community.stepFree) return false;
-  if (filters.lowSensory && !community.lowSensory) return false;
+  for (const { value } of accessibilityOptions) {
+    if (filters[value] && !community[value]) return false;
+  }
   return true;
 }
 

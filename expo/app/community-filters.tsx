@@ -1,11 +1,10 @@
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { Text } from "react-native";
 
-import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
 import { atmosphereIcon, communityTypeIcon } from "@/components/app/communities/filterIcons";
 import { ChoicePill, ChoiceRow, FilterSection, MarkRow, SubLabel } from "@/components/app/communities/FilterControls";
 import { FilterPanel, resultsLabel } from "@/components/app/communities/FilterPanel";
-import { city, discoverCommunities } from "@/data/demo";
+import { discoverCommunities } from "@/data/demo";
 import {
   accessibilityOptions,
   atmosphereChoices,
@@ -76,10 +75,6 @@ export default function CommunityFiltersScreen() {
 
       <FilterSection title="Practical preferences">
         <SubLabel title="Location" first />
-        <View className="mb-1 flex-row items-center gap-2">
-          <FigmaIcon name="location" width={20} height={19} />
-          <Text className="font-jakarta-medium text-[14px] leading-[20px] text-ink">{city}</Text>
-        </View>
         {distanceOptions.map((option) => (
           <MarkRow
             key={option.value}

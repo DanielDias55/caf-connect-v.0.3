@@ -5,25 +5,27 @@ import type { CommunityIconName } from "./icons";
 
 /** The icon of each Community type choice in the filter panel. */
 export const communityTypeIcon: Record<CommunityType, CommunityIconName> = {
-  "Volunteer-led": "volunteer",
-  "Hobby clubs": "hobby",
-  "Student communities": "student",
-  "Cultural groups": "cultural",
-  "Creative collectives": "creative",
-  "Language exchange": "language",
-  "Sports clubs": "trophy",
-  "Neighbourhood groups": "neighbourhood",
-  "Support circles": "support",
+  Volunteering: "volunteer",
+  Hobbies: "hobby",
+  Students: "student",
+  Internationals: "cultural",
+  Creative: "creative",
+  Languages: "language",
+  Sports: "trophy",
+  Wellbeing: "support",
+  Networking: "networking",
+  "Start-Up": "startup",
 };
 
 /** The icon of each Atmosphere choice in the filter panel. */
 export const atmosphereIcon: Record<Atmosphere, CommunityIconName> = {
   "Small groups": "smallGroup",
+  "Big groups": "bigGroup",
   "Relaxed & casual": "relaxed",
-  "Quiet spaces": "quiet",
   "Lively & outgoing": "lively",
-  "Structured activities": "structured",
-  "Beginner-friendly": "beginner",
+  "Quiet spaces": "quiet",
+  Guided: "guided",
+  Beginners: "beginner",
   "First-timer friendly": "firstTimer",
 };
 
