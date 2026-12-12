@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Text, View } from "react-native";
 
 import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
+import { atmosphereIcon, communityTypeIcon } from "@/components/app/communities/filterIcons";
 import { ChoicePill, ChoiceRow, FilterSection, MarkRow, SubLabel } from "@/components/app/communities/FilterControls";
 import { FilterPanel, resultsLabel } from "@/components/app/communities/FilterPanel";
 import { city, discoverCommunities } from "@/data/demo";
@@ -48,6 +49,7 @@ export default function CommunityFiltersScreen() {
               key={type}
               kind="checkbox"
               label={type}
+              icon={communityTypeIcon[type]}
               selected={draft.types.includes(type)}
               onPress={() => setDraft((current) => toggleChoice(current, "types", type))}
             />
@@ -62,6 +64,7 @@ export default function CommunityFiltersScreen() {
               key={mood}
               kind="checkbox"
               label={mood}
+              icon={atmosphereIcon[mood]}
               selected={draft.atmosphere.includes(mood)}
               onPress={() => setDraft((current) => toggleChoice(current, "atmosphere", mood))}
             />
