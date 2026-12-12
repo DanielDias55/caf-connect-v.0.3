@@ -45,6 +45,8 @@ export const atmospheres = [
   "First-timer friendly",
 ] as const;
 export type Atmosphere = (typeof atmospheres)[number];
+/** The atmospheres offered as filter choices. "First-timer friendly" stays a card label only, not a filter. */
+export const atmosphereChoices = atmospheres.filter((mood) => mood !== "First-timer friendly");
 
 export type MeetingRhythm = "weekly" | "biweekly" | "monthly" | "flexible";
 export type CommunityLanguage = "English" | "Danish";

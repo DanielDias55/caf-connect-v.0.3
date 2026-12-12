@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Children, type ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 
@@ -37,8 +37,14 @@ export function FilterSection({ title, first, children }: { title: string; first
   );
 }
 
-export function ChoiceRow({ children }: { children: ReactNode }) {
-  return <View className="flex-row flex-wrap gap-2">{children}</View>;
+/** A wrapping row of choices. With `columns`, the choices sit in two equal columns instead of wrapping by their own width. */
+export function ChoiceRow({ children, columns }: { children: ReactNode; columns?: boolean }) {
+  if (!columns) return <View className="flex-row flex-wrap gap-2">{children}</View>;
+  return (
+    <View className="flex-row flex-wrap" style={{ margin: -4 }}>
+      {Children.map(children, (child) => (child == null ? null : <View style={{ width: "50%", padding: 4 }}>{child}</View>))}
+    </View>
+  );
 }
 
 /** A smaller label for one group of choices inside a section. */
@@ -62,11 +68,14 @@ export function ChoicePill({
   onPress,
   kind,
   icon,
+  tile,
 }: {
   label: string;
   selected: boolean;
   onPress: () => void;
   kind: "radio" | "checkbox";
+  /** Fills its column in a `<ChoiceRow columns>`: the content starts at the left and a long label runs onto a second line. */
+  tile?: boolean;
   /** A line icon in front of the label: the accent when not chosen, the text colour when chosen. */
   icon?: CommunityIconName;
 }) {
@@ -78,16 +87,21 @@ export function ChoicePill({
       accessibilityState={kind === "radio" ? { selected } : { checked: selected }}
       onPress={onPress}
       className={cn(
-        "min-h-[44px] flex-row items-center justify-center gap-2 rounded-full border-[1px] pr-4 active:opacity-80",
-        icon === undefined ? "pl-4" : "pl-3",
+        "min-h-[44px] flex-row items-center border-[1px] active:opacity-80",
+        tile ? "flex-1 justify-start gap-[6px] rounded-[22px] py-[6px] pl-3 pr-3" : "justify-center gap-2 rounded-full pr-4",
+        tile ? "" : icon === undefined ? "pl-4" : "pl-3",
       )}
       style={{
         backgroundColor: selected ? colors.lowSelected : colors.lowCard,
         borderColor: selected ? colors.lowSelectedOutline : colors.lowOutline,
       }}
     >
-      {icon === undefined ? null : <FigmaIcon name={icon} width={20} tone={selected ? "selected" : "brand"} />}
-      <Text className="font-jakarta-medium text-[14px] leading-[20px]" style={{ color: selected ? colors.lowSelectedText : colors.iconTint }}>
+      {icon === undefined ? null : (
+        <View style={{ flexShrink: 0 }}>
+          <FigmaIcon name={icon} width={20} tone={selected ? "selected" : "brand"} />
+        </View>
+      )}
+      <Text className={cn("font-jakarta-medium text-[14px] leading-[20px]", tile ? "flex-1" : "")} style={{ color: selected ? colors.lowSelectedText : colors.iconTint }}>
         {label}
       </Text>
     </Pressable>

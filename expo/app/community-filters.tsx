@@ -8,7 +8,7 @@ import { FilterPanel, resultsLabel } from "@/components/app/communities/FilterPa
 import { city, discoverCommunities } from "@/data/demo";
 import {
   accessibilityOptions,
-  atmospheres,
+  atmosphereChoices,
   clearPreferences,
   commitmentOptions,
   type CommunityFilters,
@@ -43,11 +43,12 @@ export default function CommunityFiltersScreen() {
       onConfirm={() => communitySearch.setFilters(draft)}
     >
       <FilterSection title="Community type" first>
-        <ChoiceRow>
+        <ChoiceRow columns>
           {communityTypes.map((type) => (
             <ChoicePill
               key={type}
               kind="checkbox"
+              tile
               label={type}
               icon={communityTypeIcon[type]}
               selected={draft.types.includes(type)}
@@ -58,11 +59,12 @@ export default function CommunityFiltersScreen() {
       </FilterSection>
 
       <FilterSection title="Atmosphere">
-        <ChoiceRow>
-          {atmospheres.map((mood) => (
+        <ChoiceRow columns>
+          {atmosphereChoices.map((mood) => (
             <ChoicePill
               key={mood}
               kind="checkbox"
+              tile
               label={mood}
               icon={atmosphereIcon[mood]}
               selected={draft.atmosphere.includes(mood)}
