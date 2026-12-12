@@ -1,4 +1,5 @@
 import type { Atmosphere, CommunityType } from "@/lib/communityFilters";
+import type { CommunitySort } from "@/lib/communitySort";
 
 import type { CommunityIconName } from "./icons";
 
@@ -24,4 +25,12 @@ export const atmosphereIcon: Record<Atmosphere, CommunityIconName> = {
   "Structured activities": "structured",
   "Beginner-friendly": "beginner",
   "First-timer friendly": "firstTimer",
+};
+
+/** The icon of each order in the sort pop-up. */
+export const sortIcon: Record<CommunitySort, CommunityIconName> = {
+  picks: "bestMatch",
+  nearest: "nearby",
+  nextPlan: "soonest",
+  members: "mostMembers",
 };

@@ -2,10 +2,10 @@ import { isUpcoming, picksFirst } from "./communityCards";
 
 /** The orders the Communities list can be put in. The first is the default. */
 export const communitySorts = [
-  { value: "picks", label: "Picks first", hint: "Communities that match your interests lead" },
-  { value: "nearest", label: "Nearest first", hint: "The shortest distance from you leads" },
-  { value: "nextPlan", label: "Next plan soonest", hint: "Communities meeting soonest lead" },
-  { value: "members", label: "Most members", hint: "The largest communities lead" },
+  { value: "picks", label: "Best match", hint: "Communities that match your interests and preferences." },
+  { value: "nearest", label: "Closest to you", hint: "Communities nearest to your location." },
+  { value: "nextPlan", label: "Meeting soonest", hint: "Communities with the nearest upcoming activity." },
+  { value: "members", label: "Most members", hint: "Communities with the largest memberships." },
 ] as const;
 
 export type CommunitySort = (typeof communitySorts)[number]["value"];
@@ -29,7 +29,7 @@ export interface SortContext {
 
 /**
  * Puts communities in the chosen order without changing the list it was given. Communities that tie keep the
- * order they came in, and under "Next plan soonest" a community with nothing coming up goes last.
+ * order they came in, and under "Meeting soonest" a community with nothing coming up goes last.
  */
 export function sortCommunities<T extends Sortable>(list: readonly T[], sort: CommunitySort, context: SortContext): T[] {
   if (sort === "picks") return picksFirst(list, context.pickIds);

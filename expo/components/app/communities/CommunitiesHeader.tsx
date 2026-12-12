@@ -63,11 +63,11 @@ function SortControl({ label, onPress }: { label: string; onPress: () => void })
       onPress={onPress}
       className="-my-[9px] min-h-[44px] flex-row items-center gap-1 pl-2 active:opacity-60"
     >
-      <Text className={type.chip} style={{ color: colors.lowBody }}>
+      <Text className={cn(type.chip, "text-brand-deep")}>
         {label}
       </Text>
       <Svg width={16} height={16} viewBox="0 0 20 20" fill="none">
-        <Path d="M5.5 8l4.5 4.5L14.5 8" stroke={colors.lowBody} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
+        <Path d="M5.5 8l4.5 4.5L14.5 8" stroke={colors.lowSelectedText} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
       </Svg>
     </Pressable>
   );

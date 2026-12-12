@@ -1,5 +1,8 @@
 import { Pressable, Text, View } from "react-native";
 
+import { CardIcon } from "@/components/app/communities/CardIcon";
+import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
+import { sortIcon } from "@/components/app/communities/filterIcons";
 import { Glyph } from "@/components/app/communities/FilterControls";
 import { PopUp } from "@/components/app/plans/PopUp";
 import { communitySearch, useCommunitySearch } from "@/lib/communitySearch";
@@ -20,9 +23,20 @@ export default function CommunitySortScreen() {
     <PopUp testID="sort" fallback="/communities">
       {(close) => (
         <View className="self-stretch pb-2" accessibilityRole="radiogroup">
-          <Text testID="sort-title" accessibilityRole="header" className={cn(type.sectionHeading, "mb-4 text-ink")}>
-            Sort communities
-          </Text>
+          <View className="mb-3 flex-row items-center justify-between">
+            <Text testID="sort-title" accessibilityRole="header" className={cn(type.sectionHeading, "flex-1 text-ink")}>
+              Sort by
+            </Text>
+            <Pressable
+              testID="sort-close"
+              accessibilityRole="button"
+              accessibilityLabel="Close"
+              onPress={close}
+              className="-mr-[10px] h-[44px] w-[44px] items-center justify-center active:opacity-60"
+            >
+              <CardIcon name="close" size={24} />
+            </Pressable>
+          </View>
           <View className="gap-2">
             {communitySorts.map((choice) => {
               const chosen = choice.value === sort;
@@ -45,6 +59,7 @@ export default function CommunitySortScreen() {
                     borderColor: chosen ? colors.lowSelectedOutline : colors.lowOutline,
                   }}
                 >
+                  <FigmaIcon name={sortIcon[choice.value]} width={24} tone={chosen ? "selected" : "brand"} />
                   <View className="flex-1">
                     <Text className={cn(type.supportingStrong, chosen ? undefined : "text-ink")} style={chosen ? { color: colors.lowSelectedText } : undefined}>
                       {choice.label}
