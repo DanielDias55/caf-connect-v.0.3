@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 
 import { costLabel, dayLabel, friendsLabel, groupByDay, spotsLabel } from "./planCards";
 import {
-  attendees, chatLabel, confirmJoin, hostStats, isMine, type JoinablePlan, leavePlan, noPlanParticipation as none, planJoinLabel, planStatus,
+  attendees, chatLabel, confirmJoin, hostStats, isMine, type JoinablePlan, leavePlan, noPlanParticipation as none, pinnedPlanLine, planJoinLabel, planStatus,
   savePlan, toggleInterested, unsavePlan, withdrawPlanRequest,
 } from "./planDetail";
 
@@ -82,4 +82,10 @@ test("cards: day headings, room left, cost and friends", () => {
   expect(friendsLabel(0)).toBeUndefined();
   expect(friendsLabel(1)).toBe("1 friend going");
   expect(friendsLabel(2)).toBe("2 friends going");
+});
+
+test("the bar that follows the reader names the community, else the host, then the time", () => {
+  expect(pinnedPlanLine("Indie Movie Club", "Sofia", "Wed 18:30")).toBe("Indie Movie Club · Wed 18:30");
+  expect(pinnedPlanLine(undefined, "Sofia", "Wed 18:30")).toBe("Hosted by Sofia · Wed 18:30");
+  expect(pinnedPlanLine(undefined, undefined, "Wed 18:30")).toBe("Wed 18:30");
 });

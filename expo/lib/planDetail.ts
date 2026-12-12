@@ -115,6 +115,12 @@ export const planUndoConfirm = {
   },
 } as const;
 
+/** The line under the plan's title in the bar that follows the reader: its community, or its host when it has none, then when it is. */
+export function pinnedPlanLine(communityName: string | undefined, hostName: string | undefined, when: string): string {
+  const owner = communityName ?? (hostName ? `Hosted by ${hostName}` : undefined);
+  return owner ? `${owner} · ${when}` : when;
+}
+
 /** The chat button's wording: individual plans go to their chat, community plans view the community's. */
 export const chatLabel = (communityPlan: boolean): string => (communityPlan ? "View chat" : "Go to chat");
 

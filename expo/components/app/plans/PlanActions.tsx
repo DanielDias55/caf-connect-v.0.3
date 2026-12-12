@@ -42,15 +42,16 @@ export function PlanSaveButton({ plan, testID }: { plan: Plan; testID: string })
   </Pressable>;
 }
 
+export async function sharePlan(plan: Plan) {
+  try {
+    await Share.share({ message: `${plan.title}, a plan in Aarhus on CaféConnect` });
+  } catch {
+    banner.show(sharingUnavailable);
+  }
+}
+
 export function PlanShareButton({ plan, testID }: { plan: Plan; testID: string }) {
-  const share = async () => {
-    try {
-      await Share.share({ message: `${plan.title}, a plan in Aarhus on CaféConnect` });
-    } catch {
-      banner.show(sharingUnavailable);
-    }
-  };
-  return <PhotoButton testID={testID} icon="share" label={`Share ${plan.title}`} onPress={share} />;
+  return <PhotoButton testID={testID} icon="share" label={`Share ${plan.title}`} onPress={() => sharePlan(plan)} />;
 }
 
 /** A quick "maybe": on or off at a tap, with no pop-up. It puts the plan under My plans. */

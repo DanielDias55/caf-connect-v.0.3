@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { fullyInFrame, VIEW_DWELL_MS, viewCount, viewsLabel, invitesNotices, attendeeStack, planCardWidth, planMatch, planPreview, offersNotices, hasMemberOnlyPosts, joinStatus, latestPost, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest, joinConfirm, joinLabel, saveLabel, joinWelcome, removeSaved, withdrawRequest, undoConfirm, isUndoKind } from "./communityDetail";
+import { fullyInFrame, VIEW_DWELL_MS, viewCount, viewsLabel, invitesNotices, attendeeStack, planCardWidth, planMatch, planPreview, offersNotices, hasMemberOnlyPosts, joinStatus, latestPost, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest, joinConfirm, joinLabel, saveLabel, joinWelcome, removeSaved, withdrawRequest, undoConfirm, isUndoKind, pinnedFacts } from "./communityDetail";
 
 const open = { id: "a", memberIds: ["other"] };
 const mine = { id: "b", memberIds: ["me"] };
@@ -148,4 +148,10 @@ describe("undoing a request or a save", () => {
     expect(isUndoKind("save")).toBe(true);
     expect(isUndoKind("leave")).toBe(false);
   });
+});
+
+test("the bar that follows the reader names the size, and the area only for members", () => {
+  expect(pinnedFacts(412, "Latinerkvarteret", true)).toBe("412 members · Latinerkvarteret");
+  expect(pinnedFacts(412, "Latinerkvarteret", false)).toBe("412 members");
+  expect(pinnedFacts(1, "", true)).toBe("1 member");
 });

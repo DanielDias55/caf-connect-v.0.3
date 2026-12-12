@@ -2,9 +2,9 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
-import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { PinnedHeader } from "@/components/app/PinnedHeader";
 import { PageEnding } from "@/components/app/PageEnding";
 import { CardIcon } from "@/components/app/communities/CardIcon";
 import { CardMedia } from "@/components/app/communities/CardMedia";
@@ -13,7 +13,7 @@ import { Pill } from "@/components/app/communities/Pill";
 import { Avatar } from "@/components/app/community-detail/Avatar";
 import { Heading } from "@/components/app/community-detail/Sections";
 import { HostSection } from "@/components/app/plans/HostSection";
-import { ChatButton, InterestedButton, PhotoButton, PlanJoinButton, PlanSaveButton, PlanShareButton } from "@/components/app/plans/PlanActions";
+import { ChatButton, InterestedButton, PhotoButton, PlanJoinButton, PlanSaveButton, PlanShareButton, sharePlan } from "@/components/app/plans/PlanActions";
 import { SoonTag } from "@/components/app/plans/Soon";
 import { currentMemberId, friendIds } from "@/data/demo";
 import { firstName } from "@/lib/communityDetail";
@@ -21,7 +21,7 @@ import { readable } from "@/lib/layout";
 import { planEnding } from "@/lib/pageEndings";
 import { costLabel, dateParts, friendsLabel, goingLabel, spotsLabel, timeOfDay } from "@/lib/planCards";
 import { communityOf, person, planById } from "@/lib/planData";
-import { attendees, planStatus } from "@/lib/planDetail";
+import { attendees, pinnedPlanLine, planStatus } from "@/lib/planDetail";
 import { friendsGoingCount } from "@/lib/planFilters";
 import { usePlanParticipation } from "@/lib/planParticipation";
 import { useStatusBarTone } from "@/lib/statusBarTone";
@@ -172,8 +172,9 @@ export default function PlanDetailScreen() {
     </ScrollView>
 
     <View pointerEvents="box-none" className="absolute left-0 right-0 top-0">
-      {pastHead ? <Animated.View testID="plan-bar" entering={FadeIn.duration(150)} exiting={FadeOut.duration(150)} pointerEvents="none"
-        style={{ position: "absolute", left: 0, right: 0, top: 0, borderBottomWidth: 1, height: insets.top + BAR, backgroundColor: colors.lowBackground, borderColor: colors.lowOutline }} /> : null}
+      {pastHead ? <PinnedHeader testID="plan-bar" minHeight={BAR} title={plan.title}
+        subtitle={pinnedPlanLine(community?.name, hostName, `${weekday} ${time}`)}
+        shareLabel={`Share ${plan.title}`} onShare={() => sharePlan(plan)} /> : null}
       <View pointerEvents="box-none" className="flex-row" style={{ paddingTop: insets.top + 8, paddingHorizontal: MARGIN }}>
         <PhotoButton testID="plan-back" icon="back" label="Back" onPress={back} />
       </View>

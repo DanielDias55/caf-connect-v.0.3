@@ -2,13 +2,14 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
-import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from "react-native-reanimated";
+import Animated, { SlideInDown, SlideOutDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { CardIcon, type CardIconName } from "@/components/app/communities/CardIcon";
 import { CardMedia } from "@/components/app/communities/CardMedia";
-import { JoinButton, SaveButton, ShareButton } from "@/components/app/communities/CommunityActions";
+import { JoinButton, SaveButton, ShareButton, shareCommunity } from "@/components/app/communities/CommunityActions";
 import { Pill } from "@/components/app/communities/Pill";
+import { PinnedHeader } from "@/components/app/PinnedHeader";
 import { PageEnding } from "@/components/app/PageEnding";
 import { Avatar } from "@/components/app/community-detail/Avatar";
 import { FactLine } from "@/components/app/community-detail/FactLine";
@@ -18,7 +19,7 @@ import { banner, reportSent } from "@/lib/banner";
 import { usePostView } from "@/lib/activityViews";
 import { communities, currentMemberId, members, plans, posts } from "@/data/demo";
 import { cardBadges, locationLabel } from "@/lib/communityCards";
-import { firstName, hasMemberOnlyPosts, joinStatus, latestPost, offersNotices, planCardWidth, planPreview, splitPlans } from "@/lib/communityDetail";
+import { firstName, hasMemberOnlyPosts, joinStatus, latestPost, offersNotices, pinnedFacts, planCardWidth, planPreview, splitPlans } from "@/lib/communityDetail";
 import { useCommunityMembership } from "@/lib/communityMembership";
 import { communityEnding } from "@/lib/pageEndings";
 import { readable } from "@/lib/layout";
@@ -74,10 +75,12 @@ export default function CommunityDetailScreen() {
   // Light status text while the photo is under it; the usual tone once the page surface takes over.
   useStatusBarTone(community && !pastPhoto ? "onPhoto" : "auto");
 
-  // Back follows the reader down the page; Report stays on the photo and scrolls away with it.
+  // Back follows the reader down the page; Report stays on the photo and scrolls away with it. Once the photo is gone
+  // the bar says which community this is and offers Share.
   const topBar = <View pointerEvents="box-none" className="absolute left-0 right-0 top-0">
-    {pastPhoto ? <Animated.View testID="detail-bar" entering={FadeIn.duration(150)} exiting={FadeOut.duration(150)} pointerEvents="none"
-      style={{ position: "absolute", left: 0, right: 0, top: 0, borderBottomWidth: 1, height: insets.top + BAR, backgroundColor: colors.lowBackground, borderColor: colors.lowOutline }} /> : null}
+    {pastPhoto && community ? <PinnedHeader testID="detail-bar" minHeight={BAR} title={community.name}
+      subtitle={pinnedFacts(community.memberCount, community.neighbourhood, member)}
+      shareLabel={`Share ${community.name}`} onShare={() => shareCommunity(community)} /> : null}
     <View pointerEvents="box-none" className="flex-row" style={{ paddingTop: insets.top + 8, paddingHorizontal: MARGIN }}>
       <RoundButton testID="detail-back" icon="back" label="Back to communities" onPress={back} />
     </View>

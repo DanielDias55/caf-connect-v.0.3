@@ -15,16 +15,18 @@ import { FigmaIcon } from "./FigmaIcon";
 const shape = "min-h-[44px] flex-row items-center justify-center gap-2 rounded-[12px] border-[1px] px-3 active:opacity-70";
 
 /** Opens the phone's share sheet for a community; says so where sharing is not available. */
+export async function shareCommunity(community: Community) {
+  try {
+    await Share.share({ message: `${community.name}, a community in Aarhus on CaféConnect` });
+  } catch {
+    banner.show(sharingUnavailable);
+  }
+}
+
+/** The Share button beside Join and Save. */
 export function ShareButton({ community, testID }: { community: Community; testID?: string }) {
   const colors = useThemeColors();
-  const share = async () => {
-    try {
-      await Share.share({ message: `${community.name}, a community in Aarhus on CaféConnect` });
-    } catch {
-      banner.show(sharingUnavailable);
-    }
-  };
-  return <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={`Share ${community.name}`} onPress={share}
+  return <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={`Share ${community.name}`} onPress={() => shareCommunity(community)}
     className={cn(shape, "flex-1")} style={{ backgroundColor: colors.lowChip, borderColor: colors.lowChip }}>
     <CardIcon name="share" size={20} />
     <Text className={type.chip} style={{ color: colors.lowBody }}>Share</Text>

@@ -135,6 +135,12 @@ export function relativeDay(iso: string, now: Date): string {
   return days <= 0 ? "Today" : days === 1 ? "Yesterday" : `${days} days ago`;
 }
 
+/** The line under the community's name in the bar that follows the reader: its size, and the area once it may be shown. */
+export function pinnedFacts(memberCount: number, neighbourhood: string, member: boolean): string {
+  const size = memberCount === 1 ? "1 member" : `${memberCount.toLocaleString("en-GB")} members`;
+  return member && neighbourhood ? `${size} · ${neighbourhood}` : size;
+}
+
 export const firstName = (name: string): string => name.trim().split(/\s+/)[0] ?? "";
 export const initials = (name: string): string =>
   name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase() ?? "").join("");
