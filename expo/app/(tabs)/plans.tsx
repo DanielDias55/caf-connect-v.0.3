@@ -1,10 +1,12 @@
-import { useState } from "react";
-import { FlatList, KeyboardAvoidingView, Platform, Pressable, Text, View } from "react-native";
+import { useEffect, useState } from "react";
+import { KeyboardAvoidingView, Platform, Pressable, Text, View } from "react-native";
+import Animated, { useAnimatedScrollHandler, useSharedValue, withDelay, withSpring, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { PageEnding } from "@/components/app/PageEnding";
 import { PlanFeedCard } from "@/components/app/plans/PlanFeedCard";
 import { PLANS_MARGIN, PlansHeader, type PlansView } from "@/components/app/plans/PlansHeader";
+import { RevealBar } from "@/components/app/plans/RevealBar";
 import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { currentMemberId, type Plan, plans } from "@/data/demo";
 import { soonestFirst } from "@/lib/communityCards";
@@ -12,6 +14,7 @@ import { readable } from "@/lib/layout";
 import { plansEnding } from "@/lib/pageEndings";
 import { type FeedRow, groupByDay } from "@/lib/planCards";
 import { planContext } from "@/lib/planData";
+import { restingReveal, revealed } from "@/lib/planReveal";
 import { isMine } from "@/lib/planDetail";
 import { filterPlans, isSearching } from "@/lib/planFilters";
 import { usePlanParticipation } from "@/lib/planParticipation";
@@ -44,8 +47,13 @@ function DayHeading({ label, date, first }: { label: string; date?: string; firs
   );
 }
 
+// Space between the top of the feed and the header, and how long scrolling must rest before a half-shown bar settles.
+const TOP_GAP = 13;
+const SETTLE_MS = 140;
+
 export default function PlansScreen() {
   const insets = useSafeAreaInsets();
+  const colors = useThemeColors();
   const clearance = useTabBarClearance();
   const { query, filters } = usePlanSearch();
   const participation = usePlanParticipation();
@@ -58,18 +66,46 @@ export default function PlansScreen() {
   const rows: FeedRow<Plan>[] = groupByDay(own ? mine : upcoming, ctx.now);
   // iOS native tabs inset the scroll view themselves.
   const top = Platform.OS === "ios" ? 0 : insets.top;
+
+  // The sliding search bar: how much of it is out, its height, and where the page's own search has scrolled away.
+  const shown = useSharedValue(0);
+  const barHeight = useSharedValue(0);
+  const hideUntil = useSharedValue(Number.MAX_SAFE_INTEGER);
+  const lastY = useSharedValue(0);
+  const resting = useSharedValue(0);
+  // iOS reports the top of the feed as minus the inset it adds itself.
+  const inset = Platform.OS === "ios" ? insets.top : 0;
+  const onScroll = useAnimatedScrollHandler((event) => {
+    const y = event.contentOffset.y + inset;
+    const dy = y - lastY.value;
+    lastY.value = y;
+    const bar = { height: barHeight.value, hideUntil: hideUntil.value, maxY: event.contentSize.height - event.layoutMeasurement.height + inset };
+    shown.value = revealed(shown.value, dy, y, bar);
+    // Each scroll restarts the wait; once scrolling rests, a half-shown bar settles fully out or away.
+    resting.value = 0;
+    resting.value = withDelay(SETTLE_MS, withTiming(1, { duration: 1 }, (finished) => {
+      if (finished) shown.value = withSpring(restingReveal(shown.value, y, bar), { dampingRatio: 1, duration: 240 });
+    }));
+  });
+  // The bar belongs to Upcoming; leaving it puts the bar away.
+  useEffect(() => {
+    if (own) shown.value = 0;
+  }, [own, shown]);
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
-      <FlatList
+      <Animated.FlatList
         testID="plans-list"
-        className="flex-1 bg-low-background"
+        style={{ flex: 1, backgroundColor: colors.lowBackground }}
+        onScroll={onScroll}
+        scrollEventThrottle={16}
         contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         data={rows}
         keyExtractor={(row) => row.key}
-        ListHeaderComponent={<PlansHeader view={view} onView={setView} mine={mine.length} results={searching && !own ? upcoming.length : undefined} />}
+        ListHeaderComponent={<PlansHeader view={view} onView={setView} mine={mine.length} results={searching && !own ? upcoming.length : undefined}
+          onLayout={(height) => { hideUntil.value = TOP_GAP + height; }} />}
         ListEmptyComponent={own
           ? <Empty testID="plans-none-mine" title="No plans yet" text="Plans you join, ask to join or mark Interested are kept here." action="Browse upcoming plans" onAction={() => setView("upcoming")} />
           : searching
@@ -78,8 +114,9 @@ export default function PlansScreen() {
         // The sign-off follows the last card; an empty list has its own message instead.
         ListFooterComponent={rows.length > 0 ? <PageEnding icon="cup" ending={plansEnding} /> : undefined}
         renderItem={({ item, index }) => item.kind === "day" ? <DayHeading label={item.label} date={item.date} first={index === 0} /> : <PlanFeedCard plan={item.plan} />}
-        contentContainerStyle={{ ...readable, paddingTop: top + 13, paddingBottom: clearance + 20, paddingHorizontal: PLANS_MARGIN, gap: 12 }}
+        contentContainerStyle={{ ...readable, paddingTop: top + TOP_GAP, paddingBottom: clearance + 20, paddingHorizontal: PLANS_MARGIN, gap: 12 }}
       />
+      {own ? null : <RevealBar shown={shown} height={barHeight} />}
     </KeyboardAvoidingView>
   );
 }
