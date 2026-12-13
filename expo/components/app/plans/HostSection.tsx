@@ -19,8 +19,8 @@ function Stat({ value, label }: { value: number; label: string }) {
 }
 
 /**
- * "Your host" on a community plan, kept compact: the community with three numbers, six of its photos from edge to edge and
- * a way to its own page, which holds everything else.
+ * "Your host" on a community plan, kept compact: the community with three numbers, six of its photos from edge to edge, and
+ * the name row opens its own page, which holds everything else.
  */
 export function HostSection({ community }: { community: Community }) {
   const colors = useThemeColors();
@@ -30,6 +30,7 @@ export function HostSection({ community }: { community: Community }) {
   const rows = hostPhotoRows([
     community.photo, ...(community.extraPhotos ?? []), ...ownPlans.flatMap((p) => [p.photo, ...(p.extraPhotos ?? [])]),
     ...posts.filter((post) => post.communityId === community.id && post.public).map((post) => post.photo),
+    community.videoThumbnail, ...(community.hostPhotos ?? []),
   ]);
   return <View testID="plan-host" className="overflow-hidden rounded-[16px] border-[1px] bg-low-card p-4" style={{ borderColor: colors.lowOutline }}>
     <Pressable testID="plan-host-open" accessibilityRole="button" accessibilityLabel={`Open ${community.name}`} onPress={() => router.push(`/community/${community.id}`)}
@@ -37,7 +38,6 @@ export function HostSection({ community }: { community: Community }) {
       <Avatar name={community.name} photo={community.photo} size={56} />
       <View className="flex-1">
         <Text numberOfLines={2} className={cn(type.cardTitle, "text-ink")}>{community.name}</Text>
-        <Text className={cn(type.chip, "text-brand-deep underline")}>View community</Text>
       </View>
       <View style={{ transform: [{ scaleX: -1 }] }}><CardIcon name="back" size={20} tone="muted" /></View>
     </Pressable>

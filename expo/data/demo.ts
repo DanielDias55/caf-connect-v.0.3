@@ -49,6 +49,8 @@ export interface Community extends FilterableCommunity {
   /** Extra bundled demo photographs and a non-playing video preview. */
   extraPhotos?: number[];
   videoThumbnail?: number;
+  /** More bundled demo photographs, shown only in "Your host" on a plan so it always has six. */
+  hostPhotos?: number[];
   /** Demo membership, separate from who attends a plan. */
   memberIds?: string[];
   /** Parts given by the host to members other than the host. */
@@ -231,6 +233,7 @@ export const communities: Community[] = [
     photo: require("@/assets/communities/photos/tandem-tuesdays.jpg"),
     extraPhotos: [require("@/assets/communities/photos/c2-extra.jpg")],
     videoThumbnail: require("@/assets/communities/photos/video/c2.jpg"),
+    hostPhotos: [require("@/assets/communities/photos/host/c2-host.jpg")],
   },
   {
     id: "c3",
@@ -294,6 +297,7 @@ export const communities: Community[] = [
     photo: require("@/assets/communities/photos/dice-kanelsnegle.jpg"),
     extraPhotos: [require("@/assets/communities/photos/c4-extra.jpg")],
     videoThumbnail: require("@/assets/communities/photos/video/c4.jpg"),
+    hostPhotos: [require("@/assets/communities/photos/host/c4-host.jpg")],
   },
   {
     id: "c5",
@@ -357,6 +361,7 @@ export const communities: Community[] = [
     photo: require("@/assets/communities/photos/indie-movie-club.jpg"),
     extraPhotos: [require("@/assets/communities/photos/c6-extra.jpg")],
     videoThumbnail: require("@/assets/communities/photos/video/c6.jpg"),
+    hostPhotos: [require("@/assets/communities/photos/host/c6-host-1.jpg"), require("@/assets/communities/photos/host/c6-host-2.jpg")],
   },
   {
     id: "c7",
