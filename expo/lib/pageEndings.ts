@@ -42,10 +42,6 @@ export const plansEnding: PageEnding = { note: "That's what's on the calendar th
 
 export const exploreEnding: PageEnding = { note: "Coming on your own is welcome everywhere on CaféConnect." };
 
-/** A plan page closes on who is behind it. */
-export const planEnding = (hostFirstName: string | undefined): PageEnding =>
-  ({ note: hostFirstName ? `Hosted with care by ${hostFirstName} in Aarhus.` : "Hosted with care in Aarhus." });
-
 /** A community's Members page: the line names how many people were actually listed; people who can still ask to join get the step. */
 export function membersEnding(view: { name: string; listed: number; total: number; searching: boolean; canJoin: boolean }): PageEnding {
   const note = view.searching

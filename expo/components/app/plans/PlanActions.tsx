@@ -12,7 +12,7 @@ import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
 import { cn } from "@/lib/utils";
 
-import { DashedOutline, SoonTag } from "./Soon";
+import { DashedOutline } from "./Soon";
 
 const round = "h-[44px] w-[44px] items-center justify-center rounded-full border-[1px] border-charcoal/10 bg-paper active:opacity-70";
 
@@ -97,7 +97,7 @@ export function PlanJoinButton({ plan, testID }: { plan: Plan; testID: string })
   </Pressable>;
 }
 
-/** The chat does not exist yet: the button is marked "Soon" and only says the discussion is coming. */
+/** The chat does not exist yet: the button keeps a dashed outline and only says the discussion is coming. */
 export function ChatButton({ communityPlan, testID }: { communityPlan: boolean; testID: string }) {
   const colors = useThemeColors();
   const label = chatLabel(communityPlan);
@@ -107,6 +107,5 @@ export function ChatButton({ communityPlan, testID }: { communityPlan: boolean; 
     <DashedOutline radius={14} color={colors.lowOutline} />
     <FigmaIcon name="send" width={18} />
     <Text className={type.action} style={{ color: colors.lowBody }}>{label}</Text>
-    <SoonTag />
   </Pressable>;
 }

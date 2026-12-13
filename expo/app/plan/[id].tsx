@@ -5,7 +5,6 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { PinnedHeader } from "@/components/app/PinnedHeader";
-import { PageEnding } from "@/components/app/PageEnding";
 import { CardIcon } from "@/components/app/communities/CardIcon";
 import { CardMedia } from "@/components/app/communities/CardMedia";
 import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
@@ -14,11 +13,9 @@ import { Avatar } from "@/components/app/community-detail/Avatar";
 import { Heading } from "@/components/app/community-detail/Sections";
 import { HostSection } from "@/components/app/plans/HostSection";
 import { ChatButton, InterestedButton, PhotoButton, PlanJoinButton, PlanSaveButton, PlanShareButton, sharePlan } from "@/components/app/plans/PlanActions";
-import { SoonTag } from "@/components/app/plans/Soon";
 import { currentMemberId, friendIds } from "@/data/demo";
 import { firstName } from "@/lib/communityDetail";
 import { readable } from "@/lib/layout";
-import { planEnding } from "@/lib/pageEndings";
 import { costLabel, dateParts, friendsLabel, goingLabel, spotsLabel, timeOfDay } from "@/lib/planCards";
 import { communityOf, person, planById } from "@/lib/planData";
 import { attendees, pinnedPlanLine, planStatus } from "@/lib/planDetail";
@@ -34,11 +31,12 @@ const MARGIN = 18;
 const BAR = 60;
 // Height of the bottom bar above the bottom inset, until the bar has been measured.
 const JOIN_BAR = 76;
-const END_GAP = 8;
+// Room between the last section and the bottom bar: the page has no closing line.
+const END_GAP = 28;
 
 /**
  * One page for every plan. An individual plan shows its host; a community plan shows its community, links to it and
- * adds the compact "Your host" section. Joining, Interested, Save and Share work; what is not built yet is marked "Soon".
+ * adds the compact "Your host" section. Joining, Interested, Save and Share work; what is not built yet keeps a dashed outline.
  */
 export default function PlanDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -104,7 +102,8 @@ export default function PlanDetailScreen() {
       </View>
 
       <View style={{ paddingHorizontal: MARGIN }} className="pt-4">
-        <View className="flex-row items-center gap-3">
+        {/* The organiser's picture starts level with the labels; the title runs under the labels, beside it. */}
+        <View testID="plan-title-area" className="flex-row items-start gap-3">
           <View className="flex-1 gap-3">
             <View testID="plan-labels" className="flex-row flex-wrap gap-2">
               {community ? <Pill label="Community plan" tone="accent" /> : null}
@@ -115,7 +114,7 @@ export default function PlanDetailScreen() {
           </View>
           {community
             ? <Pressable testID="plan-organiser" accessibilityRole="button" accessibilityLabel={`Organised by ${community.name}, open community`}
-              onPress={() => router.push(`/community/${community.id}`)} className="min-h-[44px] max-w-[96px] items-center gap-1 active:opacity-70">
+              onPress={() => router.push(`/community/${community.id}`)} className="min-h-[44px] max-w-[80px] items-center gap-1 active:opacity-70">
               <Avatar name={community.name} photo={community.photo} />
               <Text numberOfLines={2} className={cn(type.badge, "text-center")} style={{ color: colors.lowBody }}>{community.name}</Text>
             </Pressable>
@@ -125,19 +124,14 @@ export default function PlanDetailScreen() {
             </View> : null}
         </View>
 
-        <View testID="plan-facts" className="mt-3 gap-2">
+        <View testID="plan-facts" className="mt-5 gap-3">
           <View accessible accessibilityLabel={`${longDay} at ${time}`} className="min-h-[22px] flex-row items-center gap-2">
             <CardIcon name="calendar" size={18} />
             <Text className={cn(type.supportingStrong, "flex-1 text-ink")}>{longDay} · {time}</Text>
           </View>
           <View className="min-h-[22px] flex-row items-center gap-2">
             <FigmaIcon name="location" width={18} />
-            <Text className={cn(type.supportingStrong, "flex-1 text-ink")}>{plan.place}, {plan.neighbourhood}</Text>
-            {/* The map is not built yet. */}
-            <View testID="plan-show-map" accessible accessibilityLabel="Show on map, coming soon" accessibilityState={{ disabled: true }} className="flex-row items-center gap-1">
-              <Text className={type.chip} style={{ color: colors.lowMuted }}>Show</Text>
-              <SoonTag />
-            </View>
+            <Text testID="plan-place" className={cn(type.supportingStrong, "flex-1 text-ink")}>{plan.place}, {plan.neighbourhood}</Text>
           </View>
           <View className="min-h-[22px] flex-row items-center gap-2">
             <CardIcon name="members" size={18} />
@@ -145,7 +139,11 @@ export default function PlanDetailScreen() {
           </View>
         </View>
 
-        <Text className={cn(type.body, "mt-4")} style={{ color: colors.lowBody }}>{plan.about}</Text>
+      </View>
+
+      <View style={{ paddingHorizontal: MARGIN }} className="mt-8">
+        <Heading testID="plan-about-heading" title="About this plan" />
+        <Text testID="plan-about" className={cn(type.body, "mt-2")} style={{ color: colors.lowBody }}>{plan.about}</Text>
       </View>
 
       <View style={{ paddingHorizontal: MARGIN }} className="mt-8">
@@ -167,7 +165,6 @@ export default function PlanDetailScreen() {
           <View className="mt-8"><Heading title="Your host" /></View>
           <View className="mt-3"><HostSection community={community} /></View>
         </> : null}
-        <PageEnding icon="cup" ending={planEnding(hostName)} />
       </View>
     </ScrollView>
 
