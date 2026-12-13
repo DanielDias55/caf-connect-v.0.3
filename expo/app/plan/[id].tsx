@@ -16,7 +16,7 @@ import { ChatButton, InterestedButton, PhotoButton, PlanJoinButton, PlanSaveButt
 import { currentMemberId, friendIds } from "@/data/demo";
 import { firstName } from "@/lib/communityDetail";
 import { readable } from "@/lib/layout";
-import { costLabel, dateParts, friendsLabel, spotsLabel, timeOfDay } from "@/lib/planCards";
+import { costLabel, dateParts, friendsLabel, goingLabel, timeOfDay } from "@/lib/planCards";
 import { communityOf, person, planById } from "@/lib/planData";
 import { attendeeRow, attendees, capacityLabel, chatNote, pinnedPlanLine, planStatus } from "@/lib/planDetail";
 import { friendsGoingCount } from "@/lib/planFilters";
@@ -139,7 +139,7 @@ export default function PlanDetailScreen() {
           </View>
           <View className="min-h-[22px] flex-row items-center gap-2">
             <CardIcon name="members" size={18} />
-            <Text testID="plan-spots" className={cn(type.supporting, "flex-1")} style={{ color: colors.lowBody }}>{spotsLabel(plan.spots, going.length)} · room for {plan.spots}</Text>
+            <Text testID="plan-going-count" className={cn(type.supportingStrong, "flex-1 text-ink")}>{goingLabel(going.length)}</Text>
           </View>
         </View>
 

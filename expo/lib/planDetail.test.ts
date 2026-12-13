@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-import { costLabel, dayLabel, friendsLabel, groupByDay, spotsLabel } from "./planCards";
+import { costLabel, dayLabel, friendsLabel, goingLabel, groupByDay, spotsLabel } from "./planCards";
 import {
   attendeeRow, attendees, capacityLabel, chatLabel, chatNote, confirmJoin, hostStats, isMine, type JoinablePlan, leavePlan, noPlanParticipation as none, pinnedPlanLine, planJoinLabel, planStatus,
   savePlan, toggleInterested, unsavePlan, withdrawPlanRequest,
@@ -118,4 +118,10 @@ test("the share pop-up opens two seconds after the slide, and only while the per
   expect(offersShare("p1", { ...noPlanParticipation, joined: ["p1"] })).toBe(true);
   expect(offersShare("p1", { ...noPlanParticipation, requested: ["p1"] })).toBe(true);
   expect(offersShare("p1", noPlanParticipation)).toBe(false);
+});
+
+test("the plan page's third fact counts the people going", () => {
+  expect(goingLabel(0)).toBe("Be the first to join");
+  expect(goingLabel(1)).toBe("1 person going");
+  expect(goingLabel(6)).toBe("6 people going");
 });
