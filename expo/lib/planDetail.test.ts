@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 
 import { costLabel, dayLabel, friendsLabel, groupByDay, spotsLabel } from "./planCards";
 import {
-  attendeeRow, attendees, capacityLabel, chatLabel, confirmJoin, hostStats, isMine, type JoinablePlan, leavePlan, noPlanParticipation as none, pinnedPlanLine, planJoinLabel, planStatus,
+  attendeeRow, attendees, capacityLabel, chatLabel, chatNote, confirmJoin, hostStats, isMine, type JoinablePlan, leavePlan, noPlanParticipation as none, pinnedPlanLine, planJoinLabel, planStatus,
   savePlan, toggleInterested, unsavePlan, withdrawPlanRequest,
 } from "./planDetail";
 
@@ -64,6 +64,9 @@ test("Interested and Save are separate, and only Interested puts a plan under My
 test("the chat button names the kind of plan, and the host numbers count the community's own plans", () => {
   expect(chatLabel(false)).toBe("Go to chat");
   expect(chatLabel(true)).toBe("View chat");
+  expect(chatNote("none")).toBe("Join the plan to join the plan chat.");
+  expect(chatNote("requested")).toBe("Join the plan to join the plan chat.");
+  expect(chatNote("going")).toBeUndefined();
   const all = [{ communityId: "c", attendeeIds: ["a", "b"] }, { communityId: "c", attendeeIds: ["a"] }, { attendeeIds: ["z"] }];
   expect(hostStats(all, "c")).toEqual({ plans: 2, attendees: 3 });
 });

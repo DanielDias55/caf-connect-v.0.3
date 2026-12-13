@@ -18,7 +18,7 @@ import { firstName } from "@/lib/communityDetail";
 import { readable } from "@/lib/layout";
 import { costLabel, dateParts, friendsLabel, spotsLabel, timeOfDay } from "@/lib/planCards";
 import { communityOf, person, planById } from "@/lib/planData";
-import { attendeeRow, attendees, capacityLabel, pinnedPlanLine, planStatus } from "@/lib/planDetail";
+import { attendeeRow, attendees, capacityLabel, chatNote, pinnedPlanLine, planStatus } from "@/lib/planDetail";
 import { friendsGoingCount } from "@/lib/planFilters";
 import { usePlanParticipation } from "@/lib/planParticipation";
 import { useStatusBarTone } from "@/lib/statusBarTone";
@@ -74,6 +74,7 @@ export default function PlanDetailScreen() {
   const status = planStatus(plan, currentMemberId, participation, Date.now());
   const row = attendeeRow(going, plan.hostId, friendIds, currentMemberId);
   const faces = row.shown.flatMap((face) => { const member = person(face.id); return member ? [{ ...face, member }] : []; });
+  const chatHint = chatNote(status);
   const friends = friendsLabel(friendsGoingCount(going, friendIds));
   const start = new Date(plan.startsAt);
   const longDay = start.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
@@ -150,15 +151,15 @@ export default function PlanDetailScreen() {
       </View>
 
       <View style={{ paddingHorizontal: MARGIN }} className="mt-8">
-        <View className="flex-row items-center gap-2">
-          <View className="flex-1"><Heading title="Who’s going" /></View>
-          <View testID="plan-capacity" accessible accessibilityLabel={`${going.length} of ${plan.spots} spots taken`}><Pill label={capacityLabel(going.length, plan.spots)} /></View>
+        {/* One line: the title, how many friends (the small ring explains the ring around a friend's picture), and the spots pill at the far end. It wraps at large text sizes. */}
+        <View className="flex-row flex-wrap items-center gap-x-2 gap-y-1">
+          <Text accessibilityRole="header" className={cn(type.sectionHeading, "text-ink")}>Who’s going</Text>
+          {friends ? <View testID="plan-friends" accessible accessibilityLabel={friends} className="flex-row items-center gap-[6px]">
+            <View className="h-[12px] w-[12px] rounded-full border-[2px] border-brand" />
+            <Text className={type.meta} style={{ color: colors.lowBody }}>{friends}</Text>
+          </View> : null}
+          <View testID="plan-capacity" accessible accessibilityLabel={`${going.length} of ${plan.spots} spots taken`} className="ml-auto"><Pill label={capacityLabel(going.length, plan.spots)} /></View>
         </View>
-        {/* The small ring beside the words explains the ring around a friend's picture. */}
-        {friends ? <View testID="plan-friends" className="mt-1 flex-row items-center gap-2">
-          <View className="h-[12px] w-[12px] rounded-full border-[2px] border-brand" />
-          <Text className={cn(type.meta, "flex-1")} style={{ color: colors.lowBody }}>{friends}</Text>
-        </View> : null}
         {faces.length === 0 ? <Text testID="plan-going" className={cn(type.meta, "mt-1")} style={{ color: colors.lowMuted }}>Be the first to join</Text>
           // One sideways row that runs to the screen edges: the host first, then friends, then everyone else.
           : <FlatList testID="plan-attendees" horizontal data={faces} keyExtractor={(face) => face.id} showsHorizontalScrollIndicator={false}
@@ -171,7 +172,8 @@ export default function PlanDetailScreen() {
                   <Avatar name={item.member.name} photo={item.member.photo} size={FACE} ring={item.friend} />
                 </View>
                 <Text numberOfLines={1} className={cn(type.badge, "text-center")} style={{ color: colors.lowBody }}>{name}</Text>
-                {item.host ? <Text className={cn(type.badge, "text-center")} style={{ color: colors.lowMuted }}>Host</Text> : null}
+                {/* A role is a small label, never a second line of plain text, so it cannot read as a surname. */}
+                {item.host ? <Pill label="Host" small /> : null}
               </View>;
             }}
             ListFooterComponent={row.hidden > 0 ? <View testID="plan-attendees-more" accessible accessibilityLabel={`${row.hidden} more going`} className="w-[64px] items-center gap-1">
@@ -183,6 +185,7 @@ export default function PlanDetailScreen() {
               <Text className={type.badge} style={{ color: colors.lowBody }}>more</Text>
             </View> : undefined} />}
         <View className="mt-4"><ChatButton testID="plan-chat" communityPlan={community !== undefined} /></View>
+        {chatHint ? <Text testID="plan-chat-note" className={cn(type.meta, "mt-2 text-center")} style={{ color: colors.lowMuted }}>{chatHint}</Text> : null}
 
         {community ? <>
           <View className="mt-8"><Heading title="Your host" /></View>

@@ -139,6 +139,9 @@ export function pinnedPlanLine(communityName: string | undefined, hostName: stri
 
 /** The chat button's wording: individual plans go to their chat, community plans view the community's. */
 export const chatLabel = (communityPlan: boolean): string => (communityPlan ? "View chat" : "Go to chat");
+/** The line under the chat button: the chat is for people who are going, so everyone else is told to join first. */
+export const chatNote = (status: PlanStatus): string | undefined =>
+  status === "going" || status === "ended" ? undefined : "Join the plan to join the plan chat.";
 
 /** The compact "Your host" numbers of a community: how many plans it has held, and how many places were taken in them. */
 export function hostStats(plans: readonly { communityId?: string; attendeeIds: readonly string[] }[], communityId: string): { plans: number; attendees: number } {
