@@ -208,7 +208,7 @@ export default function CommunityDetailScreen() {
     {bar ? <Animated.View testID="join-bar" entering={SlideInDown} exiting={SlideOutDown} className="border-t-[1px]"
       onLayout={({ nativeEvent }) => setBarHeight(Math.ceil(nativeEvent.layout.height))}
       style={{ position: "absolute", left: 0, right: 0, bottom: 0, backgroundColor: colors.tabBar, borderColor: colors.lowOutline, paddingTop: 12, paddingBottom: insets.bottom + 12, paddingHorizontal: MARGIN }}>
-      <View className="flex-row gap-2" style={readable}>
+      <View className="flex-row justify-end gap-2" style={readable}>
         <JoinButton testID="join-bar-button" community={community} />
         <SaveButton testID="save-bar-button" community={community} compact />
       </View>
