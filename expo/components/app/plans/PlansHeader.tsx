@@ -7,14 +7,11 @@ import { SEARCH_PATH } from "@/components/app/communities/CommunitiesHeader";
 import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
 import { Glyph } from "@/components/app/communities/FilterControls";
 import { SegmentToggle } from "@/components/app/communities/ViewToggle";
-import { city } from "@/data/demo";
 import { countPlanFilters, quickActive, quickFilters, quickLabel, toggleQuick } from "@/lib/planFilters";
 import { planSearch, usePlanSearch } from "@/lib/planSearch";
 import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
 import { cn } from "@/lib/utils";
-
-import { DashedOutline, SoonTag } from "./Soon";
 
 /** Side margin of the Plans page; the quick filter row scrolls out to the screen edge through it. */
 export const PLANS_MARGIN = 18;
@@ -26,7 +23,7 @@ export function plansFound(count: number): string {
 }
 
 /**
- * Everything above the plan cards: the city, the switch between upcoming plans and the member's own, the search box
+ * Everything above the plan cards: the title, the switch between upcoming plans and the member's own, the search box
  * with the filter button, and the quick filters. Search and filters belong to Upcoming.
  */
 export function PlansHeader({ view, onView, mine, results }: {
@@ -45,17 +42,18 @@ export function PlansHeader({ view, onView, mine, results }: {
   return (
     <View>
       <View className="flex-row items-center justify-between">
-        <Text accessibilityRole="header" className={cn(type.pageTitle, "flex-1 text-ink")}>{city}</Text>
-        {/* Saved plans and Host a plan are not built yet: quieter icons inside a dashed outline, marked "Soon". */}
-        <View testID="plans-header-soon" accessible accessibilityLabel="Saved plans and Host a plan, coming soon" accessibilityState={{ disabled: true }}
-          className="min-h-[40px] flex-row items-center gap-3 pl-3 pr-2">
-          <DashedOutline radius={999} color={colors.lowOutline} />
-          <View testID="header-saved-plans" className="opacity-60"><FigmaIcon name="savedCommunities" width={22} /></View>
-          <View testID="header-host-plan" className="opacity-60"><CardIcon name="plus" size={22} /></View>
-          <SoonTag />
+        <Text accessibilityRole="header" className={cn(type.pageTitle, "flex-1 text-ink")}>Plans</Text>
+        {/* The same two icons as the Communities header; Saved plans and Create a plan are not built yet, so they are plain views. */}
+        <View className="flex-row items-center gap-3 pl-3">
+          <View accessible accessibilityLabel="Saved plans" testID="header-saved-plans">
+            <FigmaIcon name="savedCommunities" width={24} />
+          </View>
+          <View accessible accessibilityLabel="Create a plan" testID="header-create-plan">
+            <CardIcon name="plus" size={24} />
+          </View>
         </View>
       </View>
-      <Text className={cn(type.supporting, "mt-1")} style={{ color: colors.lowMuted }}>{own ? "Plans you’re part of" : "Upcoming plans"}</Text>
+      <Text className={cn(type.supporting, "mt-1")} style={{ color: colors.lowMuted }}>{own ? "Plans you’re part of" : "Explore what others are doing"}</Text>
 
       <SegmentToggle view={view} onChange={onView} options={[{ id: "upcoming", label: "Upcoming" }, { id: "mine", label: "My plans", count: mine }]} />
 
@@ -71,7 +69,7 @@ export function PlansHeader({ view, onView, mine, results }: {
                 accessibilityLabel="Search plans"
                 value={query}
                 onChangeText={planSearch.setQuery}
-                placeholder="Search plans, places, friends going, etc…"
+                placeholder="Search plans..."
                 placeholderTextColor={colors.lowMuted}
                 returnKeyType="search"
                 autoCorrect={false}

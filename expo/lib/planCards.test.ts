@@ -1,0 +1,13 @@
+import { expect, test } from "bun:test";
+
+import { cardWhen } from "./planCards";
+
+const tuesday = new Date(2026, 11, 15, 17, 0).toISOString();
+
+test("a card without a picture gives the whole date and the time beside the calendar icon", () => {
+  expect(cardWhen(tuesday, false)).toBe("Tuesday 15 Dec · 17:00");
+});
+
+test("a card with a picture, which already carries the day, gives the weekday and the time", () => {
+  expect(cardWhen(tuesday, true)).toBe("Tuesday · 17:00");
+});

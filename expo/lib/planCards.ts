@@ -14,7 +14,17 @@ export function dayLabel(iso: string, now: Date): string {
 export const shortDate = (iso: string): string =>
   new Date(iso).toLocaleDateString(DATE, { weekday: "short", day: "numeric", month: "short" }).replace(",", "");
 export const timeOfDay = (iso: string): string => new Date(iso).toLocaleTimeString(DATE, { hour: "2-digit", minute: "2-digit" });
-/** The three parts of the date block on a card without a picture. */
+/**
+ * The line beside a card's calendar icon. A card with a picture already carries the day on it, so the line gives the
+ * weekday and time; a card without one gives the whole date.
+ */
+export function cardWhen(iso: string, hasPicture: boolean): string {
+  const date = new Date(iso);
+  const weekday = date.toLocaleDateString(DATE, { weekday: "long" });
+  if (hasPicture) return `${weekday} · ${timeOfDay(iso)}`;
+  return `${weekday} ${date.toLocaleDateString(DATE, { day: "numeric" })} ${date.toLocaleDateString(DATE, { month: "short" })} · ${timeOfDay(iso)}`;
+}
+/** The day and month shown on a card's picture. */
 export function dateParts(iso: string): { weekday: string; day: string; month: string } {
   const date = new Date(iso);
   return {

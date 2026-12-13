@@ -8,7 +8,7 @@ import { Pill } from "@/components/app/communities/Pill";
 import { Avatar } from "@/components/app/community-detail/Avatar";
 import { currentMemberId, friendIds, type Plan } from "@/data/demo";
 import { attendeeStack, firstName } from "@/lib/communityDetail";
-import { costLabel, dateParts, friendsLabel, spotsLabel, timeOfDay } from "@/lib/planCards";
+import { cardWhen, costLabel, dateParts, friendsLabel, spotsLabel } from "@/lib/planCards";
 import { communityOf, person } from "@/lib/planData";
 import { attendees, planStatus } from "@/lib/planDetail";
 import { friendsGoingCount } from "@/lib/planFilters";
@@ -16,18 +16,6 @@ import { usePlanParticipation } from "@/lib/planParticipation";
 import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
 import { cn } from "@/lib/utils";
-
-/** The day as a block: the left edge of a card that has no picture, so the date leads instead of an empty picture area. */
-export function DateBlock({ iso }: { iso: string }) {
-  const colors = useThemeColors();
-  const { weekday, day, month } = dateParts(iso);
-  return <View testID="date-block" accessible accessibilityLabel={`${weekday} ${day} ${month}`} className="min-h-[84px] w-[64px] items-center justify-center self-start rounded-[14px] py-2"
-    style={{ backgroundColor: colors.lowChip }}>
-    <Text className={type.badge} style={{ color: colors.lowBody }}>{weekday}</Text>
-    <Text className="font-jakarta-semibold text-[26px] leading-[32px] text-ink">{day}</Text>
-    <Text className={type.badge} style={{ color: colors.lowBody }}>{month}</Text>
-  </View>;
-}
 
 /** Up to four people who are going, overlapping, with a plus when more are coming. */
 export function AttendeeStack({ ids }: { ids: readonly string[] }) {
@@ -46,8 +34,8 @@ export function AttendeeStack({ ids }: { ids: readonly string[] }) {
 const statusWord = { going: "You’re going", requested: "Requested" } as const;
 
 /**
- * A plan in the Plans list. With a picture, the picture leads and carries the day; without one, a date block takes
- * the left edge. Either way the card says who organises, when, where, who is coming, how much room is left and the cost.
+ * A plan in the Plans list. With a picture, the picture leads and carries the day; without one, the full date sits
+ * beside the calendar icon under the title. Either way the card says who organises, when, where, who is coming, how much room is left and the cost.
  * The whole card opens the plan.
  */
 export function PlanFeedCard({ plan }: { plan: Plan }) {
@@ -77,7 +65,6 @@ export function PlanFeedCard({ plan }: { plan: Plan }) {
         </View>
       </View>}
       <View className="flex-row gap-3 p-4">
-        {plan.photo === undefined ? <DateBlock iso={plan.startsAt} /> : null}
         <View className="flex-1 gap-2">
           <View className="flex-row items-center gap-2">
             {community ? <Avatar name={community.name} photo={community.photo} size={28} /> : host ? <Avatar name={host.name} photo={host.photo} size={28} /> : null}
@@ -87,7 +74,7 @@ export function PlanFeedCard({ plan }: { plan: Plan }) {
           <View className="gap-1">
             <View className="flex-row items-center gap-2">
               <CardIcon name="calendar" size={16} />
-              <Text className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>{weekday} · {timeOfDay(plan.startsAt)}</Text>
+              <Text testID={`plan-when-${plan.id}`} className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>{cardWhen(plan.startsAt, plan.photo !== undefined)}</Text>
             </View>
             <View className="flex-row items-center gap-2">
               <FigmaIcon name="location" width={16} />
