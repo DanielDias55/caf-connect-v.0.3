@@ -34,6 +34,8 @@ export const palette = {
     // White for the label and icon of a button filled with the accent; the same in both appearances.
     onAccent: "#ffffff",
     iconOnPhoto: "#1c1c1e",
+    // Fixed paper, for an icon on a charcoal label over a photo.
+    iconOnCharcoal: "#f3f4f5",
     // Soft lift under the white cards.
     cardShadow: "rgba(0, 0, 0, 0.07)",
     // Fixed colours for anything over a photo's top edge: light status text and the fade behind it.
@@ -86,6 +88,8 @@ export const palette = {
     // White for the label and icon of a button filled with the accent; the same in both appearances.
     onAccent: "#ffffff",
     iconOnPhoto: "#1c1c1e",
+    // Fixed paper, for an icon on a charcoal label over a photo.
+    iconOnCharcoal: "#f3f4f5",
     cardShadow: "rgba(0, 0, 0, 0.5)",
     // Fixed colours for anything over a photo's top edge: light status text and the fade behind it.
     photoText: "#f3f4f5",

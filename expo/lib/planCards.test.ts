@@ -11,3 +11,12 @@ test("a card without a picture gives the whole date and the time beside the cale
 test("a card with a picture, which already carries the day, gives the weekday and the time", () => {
   expect(cardWhen(tuesday, true)).toBe("Tuesday · 17:00");
 });
+
+test("the reader's own status is one badge: going, then requested, then interested", () => {
+  const { ownStatus } = require("./planCards");
+  expect(ownStatus("going", true)).toEqual({ label: "Going", icon: "check", strong: true });
+  expect(ownStatus("requested", true)?.label).toBe("Requested");
+  expect(ownStatus("none", true)?.label).toBe("Interested");
+  expect(ownStatus("full", true)?.label).toBe("Interested");
+  expect(ownStatus("none", false)).toBeUndefined();
+});

@@ -67,3 +67,14 @@ export function goingLabel(count: number): string {
   if (count === 0) return "Be the first to join";
   return count === 1 ? "1 person going" : `${count} people going`;
 }
+
+/**
+ * The reader's own relation to a plan, shown as one badge in the card's top corner and never among the topic labels.
+ * Going outranks a request, which outranks Interested; nothing is shown otherwise.
+ */
+export interface OwnStatus { label: "Going" | "Requested" | "Interested"; icon: "check" | "clock" | "star"; strong: boolean }
+export function ownStatus(status: string, interested: boolean): OwnStatus | undefined {
+  if (status === "going") return { label: "Going", icon: "check", strong: true };
+  if (status === "requested") return { label: "Requested", icon: "clock", strong: false };
+  return interested ? { label: "Interested", icon: "star", strong: false } : undefined;
+}

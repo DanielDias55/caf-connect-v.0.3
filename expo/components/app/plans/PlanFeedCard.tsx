@@ -8,10 +8,11 @@ import { Pill } from "@/components/app/communities/Pill";
 import { Avatar } from "@/components/app/community-detail/Avatar";
 import { currentMemberId, friendIds, type Plan } from "@/data/demo";
 import { attendeeStack, firstName } from "@/lib/communityDetail";
-import { cardWhen, costLabel, dateParts, friendsLabel, spotsLabel } from "@/lib/planCards";
+import { cardWhen, costLabel, dateParts, friendsLabel, ownStatus, spotsLabel } from "@/lib/planCards";
 import { communityOf, person } from "@/lib/planData";
 import { attendees, planStatus } from "@/lib/planDetail";
 import { friendsGoingCount } from "@/lib/planFilters";
+import { StatusBadge } from "@/components/app/StatusBadge";
 import { FriendsMark } from "./FriendsMark";
 import { usePlanParticipation } from "@/lib/planParticipation";
 import { useThemeColors } from "@/lib/theme";
@@ -32,8 +33,6 @@ export function AttendeeStack({ ids }: { ids: readonly string[] }) {
   </View>;
 }
 
-const statusWord = { going: "You’re going", requested: "Requested" } as const;
-
 /**
  * A plan in the Plans list. With a picture, the picture leads and carries the day; without one, the full date sits
  * beside the calendar icon under the title. Either way the card says who organises, when, where, who is coming, how much room is left and the cost.
@@ -51,7 +50,7 @@ export function PlanFeedCard({ plan }: { plan: Plan }) {
   const start = new Date(plan.startsAt);
   const weekday = start.toLocaleDateString("en-GB", { weekday: "long" });
   const { day, month } = dateParts(plan.startsAt);
-  const mark = status === "going" || status === "requested" ? statusWord[status] : state.interested.includes(plan.id) ? "Interested" : undefined;
+  const own = ownStatus(status, state.interested.includes(plan.id));
   const organiser = community ? community.name : host ? `Hosted by ${firstName(host.name)}` : undefined;
 
   return <Pressable testID={`plan-card-${plan.id}`} accessibilityRole="button" accessibilityLabel={`Open ${plan.title}`}
@@ -59,6 +58,7 @@ export function PlanFeedCard({ plan }: { plan: Plan }) {
     <View className="overflow-hidden rounded-[20px] border-[1px]" style={{ borderColor: colors.lowOutline }}>
       {plan.photo === undefined ? null : <View testID={`plan-photo-${plan.id}`} className="bg-low-media" style={{ aspectRatio: 16 / 9 }}>
         <Image source={plan.photo} style={{ width: "100%", height: "100%" }} contentFit="cover" accessibilityLabel={`Photo for ${plan.title}`} />
+        {own ? <View className="absolute left-3 top-3"><StatusBadge testID={`plan-status-${plan.id}`} {...own} onPhoto /></View> : null}
         {/* Fixed paper and charcoal: the photo under the date stays bright in dark appearance too. */}
         <View accessible accessibilityLabel={`${weekday} ${day} ${month}`} className="absolute bottom-3 right-3 min-w-[52px] items-center rounded-[14px] bg-paper px-3 py-1">
           <Text className={cn(type.cardTitle, "text-charcoal")}>{day}</Text>
@@ -70,6 +70,7 @@ export function PlanFeedCard({ plan }: { plan: Plan }) {
           <View className="flex-row items-center gap-2">
             {community ? <Avatar name={community.name} photo={community.photo} size={28} /> : host ? <Avatar name={host.name} photo={host.photo} size={28} /> : null}
             <Text numberOfLines={1} className={cn(type.meta, "flex-1")} style={{ color: colors.lowMuted }}>{organiser}</Text>
+            {own && plan.photo === undefined ? <StatusBadge testID={`plan-status-${plan.id}`} {...own} /> : null}
           </View>
           <Text accessibilityRole="header" numberOfLines={2} className={cn(type.cardTitle, "text-ink")}>{plan.title}</Text>
           <View className="gap-1">
@@ -84,8 +85,6 @@ export function PlanFeedCard({ plan }: { plan: Plan }) {
           </View>
           <Text numberOfLines={2} className={type.supporting} style={{ color: colors.lowBody }}>{plan.about}</Text>
           <View className="flex-row flex-wrap gap-2">
-            {/* The reader's own state leads the labels, so it never squeezes the organiser's name. */}
-            {mark ? <Pill label={mark} tone={status === "going" ? "accent" : "tag"} /> : null}
             {plan.joinMode === "approval" ? <Pill label="Host approves" /> : null}
             {plan.interests.map((interest) => <Pill key={interest} label={interest} />)}
           </View>

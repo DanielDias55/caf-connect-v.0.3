@@ -2,12 +2,12 @@ import Svg, { Circle, Path } from "react-native-svg";
 import { useThemeColors } from "@/lib/theme";
 
 export type CardIconName =
-  | "members" | "calendar" | "play" | "share" | "back" | "flag" | "bell" | "plus" | "check" | "close" | "unsave" | "repeat" | "person" | "info" | "more" | "eye" | "pin" | "clock" | "history";
+  | "members" | "calendar" | "play" | "share" | "back" | "flag" | "bell" | "plus" | "check" | "close" | "unsave" | "repeat" | "person" | "info" | "more" | "eye" | "pin" | "clock" | "history" | "star";
 
 /** Small line icons, matching the rounded outlines of the card's topic marks. `tone` follows the text the icon sits beside. */
-export function CardIcon({ name, onPhoto = false, size = 18, tone = "ink" }: { name: CardIconName; onPhoto?: boolean; size?: number; tone?: "ink" | "muted" | "selected" | "inverse" | "brand" | "onAccent" }) {
+export function CardIcon({ name, onPhoto = false, onCharcoal = false, size = 18, tone = "ink" }: { name: CardIconName; onPhoto?: boolean; onCharcoal?: boolean; size?: number; tone?: "ink" | "muted" | "selected" | "inverse" | "brand" | "onAccent" }) {
   const colors = useThemeColors();
-  const color = onPhoto ? colors.iconOnPhoto : tone === "onAccent" ? colors.onAccent : tone === "brand" ? colors.iconBrand : tone === "selected" ? colors.lowSelectedText : tone === "inverse" ? colors.lowCard : tone === "muted" ? colors.lowMuted : colors.iconTint;
+  const color = onCharcoal ? colors.iconOnCharcoal : onPhoto ? colors.iconOnPhoto : tone === "onAccent" ? colors.onAccent : tone === "brand" ? colors.iconBrand : tone === "selected" ? colors.lowSelectedText : tone === "inverse" ? colors.lowCard : tone === "muted" ? colors.lowMuted : colors.iconTint;
   return <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
     {name === "members" ? <><Circle cx={9} cy={7} r={3} /><Path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 4v2" /></> : null}
     {name === "calendar" ? <><Path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2" /></> : null}
@@ -27,6 +27,7 @@ export function CardIcon({ name, onPhoto = false, size = 18, tone = "ink" }: { n
     {name === "pin" ? <Path d="M9 4h6l-1 6 3 3v2H7v-2l3-3-1-6Zm3 11v6" /> : null}
     {name === "clock" ? <><Circle cx={12} cy={12} r={9} /><Path d="M12 7v5l3.5 2" /></> : null}
     {name === "history" ? <Path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5m0-4.5v4.5H8M12 7.5V12l3 2" /> : null}
+    {name === "star" ? <Path d="m12 4 2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8Z" /> : null}
     {name === "info" ? <><Circle cx={12} cy={12} r={9} /><Path d="M12 11v5m0-8.2v.2" /></> : null}
     {name === "more" ? <><Circle cx={12} cy={5} r={0.9} /><Circle cx={12} cy={12} r={0.9} /><Circle cx={12} cy={19} r={0.9} /></> : null}
   </Svg>;

@@ -7,6 +7,7 @@ import { cardBadges, isMember, locationLabel, upcomingPlan } from "@/lib/communi
 import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
 import { cn } from "@/lib/utils";
+import { StatusBadge } from "@/components/app/StatusBadge";
 import { CardIcon } from "./CardIcon";
 import { CardMedia } from "./CardMedia";
 import { SaveButton, ShareButton } from "./CommunityActions";
@@ -30,7 +31,9 @@ export function CommunityCard({ community, reason }: { community: Community; rea
       <View className="bg-low-media" style={{ aspectRatio: 366 / 414 }}>
         <CardMedia community={community} onPress={open} />
         <View className="absolute left-3 right-3 top-3 flex-row flex-wrap gap-1" pointerEvents="none">
-          {badges.map((badge) => <Pill key={badge} label={badge} tone={badge === "New!" || badge === "Member" ? "accent" : "badge"} />)}
+          {badges.map((badge) => badge === "Member"
+            ? <StatusBadge key={badge} testID={`member-badge-${community.id}`} label="Member" icon="check" strong onPhoto />
+            : <Pill key={badge} label={badge} tone={badge === "New!" ? "accent" : "badge"} />)}
         </View>
       </View>
       <View className="p-4">
