@@ -70,7 +70,7 @@ export function PlansHeader({ view, onView, mine, results }: {
                 accessibilityLabel="Search plans"
                 value={query}
                 onChangeText={planSearch.setQuery}
-                placeholder="Search plans, places, activities, friends going, etc…"
+                placeholder="Search plans, places, friends going, etc…"
                 placeholderTextColor={colors.lowMuted}
                 returnKeyType="search"
                 autoCorrect={false}
