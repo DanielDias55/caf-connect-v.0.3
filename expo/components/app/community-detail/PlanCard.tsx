@@ -60,11 +60,11 @@ export function PlanCard({ plan, past, width }: { plan: Plan; past: boolean; wid
       <Text numberOfLines={2} className={cn(type.cardTitle, "text-ink")}>{plan.title}</Text>
       <View className="gap-1">
         <View className="flex-row items-center gap-2">
-          <CardIcon name="calendar" size={16} />
+          <CardIcon name="calendar" size={16} tone="brand" />
           <Text className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>{weekday} · {time}</Text>
         </View>
         <View className="flex-row items-center gap-2">
-          <FigmaIcon name="location" width={16} />
+          <FigmaIcon name="location" width={16} tone="brand" />
           <Text numberOfLines={1} className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>{plan.place}</Text>
         </View>
       </View>

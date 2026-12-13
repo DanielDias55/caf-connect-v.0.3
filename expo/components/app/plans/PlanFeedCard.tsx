@@ -74,11 +74,11 @@ export function PlanFeedCard({ plan }: { plan: Plan }) {
           {organiser === undefined ? null : <HostLine testID={`plan-host-${plan.id}`} name={(community ?? host)?.name ?? ""} photo={(community ?? host)?.photo} label={organiser} />}
           <View className="gap-1">
             <View className="flex-row items-center gap-2">
-              <CardIcon name="calendar" size={16} />
+              <CardIcon name="calendar" size={16} tone="brand" />
               <Text testID={`plan-when-${plan.id}`} className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>{cardWhen(plan.startsAt, plan.photo !== undefined)}</Text>
             </View>
             <View className="flex-row items-center gap-2">
-              <FigmaIcon name="location" width={16} />
+              <FigmaIcon name="location" width={16} tone="brand" />
               <Text numberOfLines={1} className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>{plan.place} · {plan.neighbourhood}</Text>
             </View>
           </View>
