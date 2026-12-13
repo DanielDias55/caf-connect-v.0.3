@@ -46,7 +46,7 @@ export function CommunityCard({ community, reason }: { community: Community; rea
         <Text accessibilityRole="header" numberOfLines={2} className={cn(type.cardTitle, "mt-3 text-ink")}>{community.name}</Text>
         {organiser ? <View className="mt-2"><HostLine testID={`host-${community.id}`} name={organiser.name} photo={organiser.photo} label={`Hosted by ${firstName(organiser.name)}`} /></View> : null}
         <View testID={`members-${community.id}`} className="mt-2 min-h-[22px] flex-row items-center gap-2">
-          <CardIcon name="members" size={16} />
+          <CardIcon name="members" size={16} tone="brand" />
           <Text className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>{community.memberCount} members</Text>
         </View>
         <Text numberOfLines={3} ellipsizeMode="tail" className={cn(type.body, "mt-3")} style={{ color: colors.lowBody }}>{community.about}</Text>
