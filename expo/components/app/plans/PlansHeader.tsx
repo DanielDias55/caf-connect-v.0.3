@@ -14,7 +14,7 @@ import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
 import { cn } from "@/lib/utils";
 
-import { SoonTag } from "./Soon";
+import { DashedOutline, SoonTag } from "./Soon";
 
 /** Side margin of the Plans page; the quick filter row scrolls out to the screen edge through it. */
 export const PLANS_MARGIN = 18;
@@ -48,7 +48,8 @@ export function PlansHeader({ view, onView, mine, results }: {
         <Text accessibilityRole="header" className={cn(type.pageTitle, "flex-1 text-ink")}>{city}</Text>
         {/* Saved plans and Host a plan are not built yet: quieter icons inside a dashed outline, marked "Soon". */}
         <View testID="plans-header-soon" accessible accessibilityLabel="Saved plans and Host a plan, coming soon" accessibilityState={{ disabled: true }}
-          className="min-h-[40px] flex-row items-center gap-3 rounded-full border-[1px] border-dashed pl-3 pr-2" style={{ borderColor: colors.lowOutline }}>
+          className="min-h-[40px] flex-row items-center gap-3 pl-3 pr-2">
+          <DashedOutline radius={999} color={colors.lowOutline} />
           <View testID="header-saved-plans" className="opacity-60"><FigmaIcon name="savedCommunities" width={22} /></View>
           <View testID="header-host-plan" className="opacity-60"><CardIcon name="plus" size={22} /></View>
           <SoonTag />

@@ -12,7 +12,7 @@ import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
 import { cn } from "@/lib/utils";
 
-import { SoonTag } from "./Soon";
+import { DashedOutline, SoonTag } from "./Soon";
 
 const round = "h-[44px] w-[44px] items-center justify-center rounded-full border-[1px] border-charcoal/10 bg-paper active:opacity-70";
 
@@ -103,7 +103,8 @@ export function ChatButton({ communityPlan, testID }: { communityPlan: boolean; 
   const label = chatLabel(communityPlan);
   return <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={`${label}, coming soon`}
     onPress={() => { tick(); banner.show(discussionSoon); }}
-    className="min-h-[48px] flex-row items-center justify-center gap-2 rounded-[14px] border-[1px] border-dashed px-4 active:opacity-70" style={{ borderColor: colors.lowOutline }}>
+    className="min-h-[48px] flex-row items-center justify-center gap-2 px-4 active:opacity-70">
+    <DashedOutline radius={14} color={colors.lowOutline} />
     <FigmaIcon name="send" width={18} />
     <Text className={type.action} style={{ color: colors.lowBody }}>{label}</Text>
     <SoonTag />
