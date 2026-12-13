@@ -36,3 +36,13 @@ test("plan notifications: the chat button says the discussion is coming soon, in
     expect(item.body.length).toBeGreaterThan(0);
   }
 });
+
+test("Interested tells the person their friends will see it, and tells friends to check the plan or write", () => {
+  const { interestedMarked, friendInterested } = require("./banner");
+  expect(interestedMarked("Board games").body).toBe("Your friends will see that you’re interested in Board games.");
+  const toFriend = friendInterested("Sofia", "Board games");
+  expect(toFriend.title).toBe("Sofia is interested");
+  expect(toFriend.body).toContain("Board games");
+  expect(toFriend.body).toContain("Check out the plan");
+  expect(toFriend.body).toContain("message");
+});

@@ -148,3 +148,17 @@ export function hostStats(plans: readonly { communityId?: string; attendeeIds: r
   const own = plans.filter((plan) => plan.communityId === communityId);
   return { plans: own.length, attendees: own.reduce((sum, plan) => sum + plan.attendeeIds.length, 0) };
 }
+
+/** How long after the slide to join the share pop-up opens (the user's value). */
+export const SHARE_PROMPT_MS = 2000;
+/** The pop-up that follows joining: tell friends on CaféConnect, or send a link outside the app. */
+export const planShareWords = {
+  title: "Share this plan",
+  body: "Going with others is always more fun. Invite your friends or send a link.",
+  friends: "Share with friends",
+  link: "Send link",
+  skip: "Maybe later",
+} as const;
+/** The share pop-up is only offered while the person is still going or still waiting for the host. */
+export const offersShare = (planId: string, state: PlanParticipation): boolean =>
+  state.joined.includes(planId) || state.requested.includes(planId);

@@ -1,4 +1,4 @@
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 
@@ -11,7 +11,7 @@ import { firstName } from "@/lib/communityDetail";
 import { success } from "@/lib/haptics";
 import { shortDate, timeOfDay } from "@/lib/planCards";
 import { person, planById } from "@/lib/planData";
-import { planJoinConfirm } from "@/lib/planDetail";
+import { offersShare, planJoinConfirm, SHARE_PROMPT_MS } from "@/lib/planDetail";
 import { planParticipation } from "@/lib/planParticipation";
 import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 /**
  * Opened by a plan's Join button: the host, the plan with its day, and a track to slide. Sliding joins an open plan
  * at once and sends a request for a plan whose host approves; Cancel or a tap outside does nothing.
- * The notification drops in once the panel has left.
+ * The notification drops in once the panel has left, and two seconds after the slide the share pop-up opens.
  */
 export default function PlanJoinScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -46,6 +46,11 @@ export default function PlanJoinScreen() {
     sent.current = true;
     success();
     setDone(true);
+    // Outlives this panel: by then it has left and its notification is up.
+    const planId = plan.id;
+    setTimeout(() => {
+      if (offersShare(planId, planParticipation.get())) router.push({ pathname: "/plan-share", params: { id: planId } });
+    }, SHARE_PROMPT_MS);
   }, [plan]);
 
   return <PopUp testID="plan-join" fallback="/plans" locked={done}

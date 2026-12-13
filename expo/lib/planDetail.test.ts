@@ -111,3 +111,11 @@ test("faces past the row's limit are only counted", () => {
 test("the capacity pill reads places taken out of the room", () => {
   expect(capacityLabel(6, 10)).toBe("6 / 10 spots");
 });
+
+test("the share pop-up opens two seconds after the slide, and only while the person is still in or waiting", () => {
+  const { SHARE_PROMPT_MS, offersShare, noPlanParticipation } = require("./planDetail");
+  expect(SHARE_PROMPT_MS).toBe(2000);
+  expect(offersShare("p1", { ...noPlanParticipation, joined: ["p1"] })).toBe(true);
+  expect(offersShare("p1", { ...noPlanParticipation, requested: ["p1"] })).toBe(true);
+  expect(offersShare("p1", noPlanParticipation)).toBe(false);
+});
