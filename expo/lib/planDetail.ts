@@ -30,6 +30,22 @@ export function attendees(plan: JoinablePlan, memberId: string, state: PlanParti
   return state.joined.includes(plan.id) ? withId(listed, memberId) : listed;
 }
 
+/** How many faces the "Who's going" row shows before it counts the rest. */
+export const ATTENDEE_ROW = 8;
+export interface AttendeeFace { id: string; host: boolean; friend: boolean; me: boolean }
+/**
+ * The "Who's going" row: the host leads, then the reader's friends, then the reader, then everyone else in listed order.
+ * Past `limit` faces the rest are only counted.
+ */
+export function attendeeRow(going: readonly string[], hostId: string, friendIds: readonly string[], memberId: string, limit = ATTENDEE_ROW): { shown: AttendeeFace[]; hidden: number } {
+  const faces = [...new Set(going)].map((id) => ({ id, host: id === hostId, me: id === memberId, friend: id !== memberId && friendIds.includes(id) }));
+  const rank = (face: AttendeeFace): number => (face.host ? 0 : face.friend ? 1 : face.me ? 2 : 3);
+  const ordered = faces.map((face, index) => ({ face, index })).sort((a, b) => rank(a.face) - rank(b.face) || a.index - b.index).map(({ face }) => face);
+  return { shown: ordered.slice(0, limit), hidden: Math.max(0, ordered.length - limit) };
+}
+/** The pill beside "Who's going": places taken out of the plan's room. */
+export const capacityLabel = (going: number, spots: number): string => `${going} / ${spots} spots`;
+
 export type PlanStatus = "none" | "requested" | "going" | "full" | "ended";
 export function planStatus(plan: JoinablePlan, memberId: string, state: PlanParticipation, now: number): PlanStatus {
   if (!isUpcoming(plan, now)) return "ended";

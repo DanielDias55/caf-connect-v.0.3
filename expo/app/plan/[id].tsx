@@ -1,7 +1,7 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { FlatList, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { PinnedHeader } from "@/components/app/PinnedHeader";
@@ -9,16 +9,16 @@ import { CardIcon } from "@/components/app/communities/CardIcon";
 import { CardMedia } from "@/components/app/communities/CardMedia";
 import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
 import { Pill } from "@/components/app/communities/Pill";
-import { Avatar } from "@/components/app/community-detail/Avatar";
+import { Avatar, RING_ROOM } from "@/components/app/community-detail/Avatar";
 import { Heading } from "@/components/app/community-detail/Sections";
 import { HostSection } from "@/components/app/plans/HostSection";
 import { ChatButton, InterestedButton, PhotoButton, PlanJoinButton, PlanSaveButton, PlanShareButton, sharePlan } from "@/components/app/plans/PlanActions";
 import { currentMemberId, friendIds } from "@/data/demo";
 import { firstName } from "@/lib/communityDetail";
 import { readable } from "@/lib/layout";
-import { costLabel, dateParts, friendsLabel, goingLabel, spotsLabel, timeOfDay } from "@/lib/planCards";
+import { costLabel, dateParts, friendsLabel, spotsLabel, timeOfDay } from "@/lib/planCards";
 import { communityOf, person, planById } from "@/lib/planData";
-import { attendees, pinnedPlanLine, planStatus } from "@/lib/planDetail";
+import { attendeeRow, attendees, capacityLabel, pinnedPlanLine, planStatus } from "@/lib/planDetail";
 import { friendsGoingCount } from "@/lib/planFilters";
 import { usePlanParticipation } from "@/lib/planParticipation";
 import { useStatusBarTone } from "@/lib/statusBarTone";
@@ -33,6 +33,8 @@ const BAR = 60;
 const JOIN_BAR = 76;
 // Room between the last section and the bottom bar: the page has no closing line.
 const END_GAP = 28;
+// A face in the "Who's going" row; every face keeps room for the friend ring so the pictures stay level.
+const FACE = 48;
 
 /**
  * One page for every plan. An individual plan shows its host; a community plan shows its community, links to it and
@@ -70,7 +72,8 @@ export default function PlanDetailScreen() {
   const hostName = host ? firstName(host.name) : undefined;
   const going = attendees(plan, currentMemberId, participation);
   const status = planStatus(plan, currentMemberId, participation, Date.now());
-  const people = going.flatMap((memberId) => person(memberId) ?? []);
+  const row = attendeeRow(going, plan.hostId, friendIds, currentMemberId);
+  const faces = row.shown.flatMap((face) => { const member = person(face.id); return member ? [{ ...face, member }] : []; });
   const friends = friendsLabel(friendsGoingCount(going, friendIds));
   const start = new Date(plan.startsAt);
   const longDay = start.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
@@ -147,18 +150,38 @@ export default function PlanDetailScreen() {
       </View>
 
       <View style={{ paddingHorizontal: MARGIN }} className="mt-8">
-        <Heading title="Who’s going" />
-        <Text testID="plan-going" className={cn(type.meta, "mt-1")} style={{ color: colors.lowMuted }}>{goingLabel(going.length)}</Text>
-        {people.length > 0 ? <View testID="plan-attendees" className="mt-3 flex-row flex-wrap gap-3">
-          {people.map((m) => <View key={m.id} className="w-[56px] items-center gap-1">
-            <Avatar name={m.name} photo={m.photo} />
-            <Text numberOfLines={1} className={type.badge} style={{ color: colors.lowBody }}>{m.id === currentMemberId ? "You" : firstName(m.name)}</Text>
-          </View>)}
+        <View className="flex-row items-center gap-2">
+          <View className="flex-1"><Heading title="Who’s going" /></View>
+          <View testID="plan-capacity" accessible accessibilityLabel={`${going.length} of ${plan.spots} spots taken`}><Pill label={capacityLabel(going.length, plan.spots)} /></View>
+        </View>
+        {/* The small ring beside the words explains the ring around a friend's picture. */}
+        {friends ? <View testID="plan-friends" className="mt-1 flex-row items-center gap-2">
+          <View className="h-[12px] w-[12px] rounded-full border-[2px] border-brand" />
+          <Text className={cn(type.meta, "flex-1")} style={{ color: colors.lowBody }}>{friends}</Text>
         </View> : null}
-        {friends ? <View testID="plan-friends" className="mt-3 flex-row items-center gap-2">
-          <CardIcon name="members" size={16} tone="brand" />
-          <Text className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>{friends}</Text>
-        </View> : null}
+        {faces.length === 0 ? <Text testID="plan-going" className={cn(type.meta, "mt-1")} style={{ color: colors.lowMuted }}>Be the first to join</Text>
+          // One sideways row that runs to the screen edges: the host first, then friends, then everyone else.
+          : <FlatList testID="plan-attendees" horizontal data={faces} keyExtractor={(face) => face.id} showsHorizontalScrollIndicator={false}
+            style={{ marginHorizontal: -MARGIN, marginTop: 12 }} contentContainerStyle={{ paddingHorizontal: MARGIN, gap: 8 }}
+            renderItem={({ item }) => {
+              const name = item.me ? "You" : firstName(item.member.name);
+              return <View testID={`plan-attendee-${item.id}`} accessible accessibilityLabel={[name, item.host ? "host" : undefined, item.friend ? "your friend" : undefined].filter(Boolean).join(", ")}
+                className="w-[64px] items-center gap-1">
+                <View className="items-center justify-center" style={{ width: FACE + RING_ROOM, height: FACE + RING_ROOM }}>
+                  <Avatar name={item.member.name} photo={item.member.photo} size={FACE} ring={item.friend} />
+                </View>
+                <Text numberOfLines={1} className={cn(type.badge, "text-center")} style={{ color: colors.lowBody }}>{name}</Text>
+                {item.host ? <Text className={cn(type.badge, "text-center")} style={{ color: colors.lowMuted }}>Host</Text> : null}
+              </View>;
+            }}
+            ListFooterComponent={row.hidden > 0 ? <View testID="plan-attendees-more" accessible accessibilityLabel={`${row.hidden} more going`} className="w-[64px] items-center gap-1">
+              <View className="items-center justify-center" style={{ width: FACE + RING_ROOM, height: FACE + RING_ROOM }}>
+                <View className="items-center justify-center rounded-full" style={{ width: FACE, height: FACE, backgroundColor: colors.lowChip }}>
+                  <Text className={type.badge} style={{ color: colors.lowBody }}>+{row.hidden}</Text>
+                </View>
+              </View>
+              <Text className={type.badge} style={{ color: colors.lowBody }}>more</Text>
+            </View> : undefined} />}
         <View className="mt-4"><ChatButton testID="plan-chat" communityPlan={community !== undefined} /></View>
 
         {community ? <>
@@ -181,7 +204,7 @@ export default function PlanDetailScreen() {
     <View testID="plan-join-bar" className="border-t-[1px]" onLayout={({ nativeEvent }) => setBarHeight(Math.ceil(nativeEvent.layout.height))}
       style={{ position: "absolute", left: 0, right: 0, bottom: 0, backgroundColor: colors.tabBar, borderColor: colors.lowOutline, paddingTop: 12, paddingBottom: insets.bottom + 12, paddingHorizontal: MARGIN }}>
       <View className="flex-row items-center gap-2" style={readable}>
-        <View accessible accessibilityLabel={plan.price ? `${cost} per person` : "Free to join"} className="pr-1">
+        <View accessible accessibilityLabel={plan.price ? `${cost} per person` : "Free to join"} className="flex-1 pr-1">
           <Text testID="plan-cost" className={cn(type.cardTitle, "text-ink")}>{cost}</Text>
           {plan.price ? <Text className={type.badge} style={{ color: colors.lowBody }}>per person</Text> : null}
         </View>

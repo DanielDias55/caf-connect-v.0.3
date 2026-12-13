@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 
 import { costLabel, dayLabel, friendsLabel, groupByDay, spotsLabel } from "./planCards";
 import {
-  attendees, chatLabel, confirmJoin, hostStats, isMine, type JoinablePlan, leavePlan, noPlanParticipation as none, pinnedPlanLine, planJoinLabel, planStatus,
+  attendeeRow, attendees, capacityLabel, chatLabel, confirmJoin, hostStats, isMine, type JoinablePlan, leavePlan, noPlanParticipation as none, pinnedPlanLine, planJoinLabel, planStatus,
   savePlan, toggleInterested, unsavePlan, withdrawPlanRequest,
 } from "./planDetail";
 
@@ -88,4 +88,23 @@ test("the bar that follows the reader names the community, else the host, then t
   expect(pinnedPlanLine("Indie Movie Club", "Sofia", "Wed 18:30")).toBe("Indie Movie Club · Wed 18:30");
   expect(pinnedPlanLine(undefined, "Sofia", "Wed 18:30")).toBe("Hosted by Sofia · Wed 18:30");
   expect(pinnedPlanLine(undefined, undefined, "Wed 18:30")).toBe("Wed 18:30");
+});
+
+test("who's going leads with the host, then friends, then the reader, then the rest", () => {
+  const row = attendeeRow(["a", "me", "f", "h", "b"], "h", ["f", "me"], "me");
+  expect(row.shown.map((face) => face.id)).toEqual(["h", "f", "me", "a", "b"]);
+  expect(row.shown.filter((face) => face.friend).map((face) => face.id)).toEqual(["f"]);
+  expect(row.hidden).toBe(0);
+});
+test("a host who is also a friend stays first and is still marked as a friend", () => {
+  const [first] = attendeeRow(["a", "h"], "h", ["h"], "me").shown;
+  expect(first).toEqual({ id: "h", host: true, friend: true, me: false });
+});
+test("faces past the row's limit are only counted", () => {
+  const row = attendeeRow(["a", "b", "c", "d", "e"], "x", [], "me", 3);
+  expect(row.shown.map((face) => face.id)).toEqual(["a", "b", "c"]);
+  expect(row.hidden).toBe(2);
+});
+test("the capacity pill reads places taken out of the room", () => {
+  expect(capacityLabel(6, 10)).toBe("6 / 10 spots");
 });

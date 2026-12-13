@@ -79,7 +79,7 @@ export function PlanJoinButton({ plan, testID }: { plan: Plan; testID: string })
   const label = planJoinLabel(status, plan.joinMode);
   if (status === "full" || status === "ended") {
     return <View testID={testID} accessible accessibilityLabel={label} accessibilityState={{ disabled: true }}
-      className="min-h-[48px] flex-1 items-center justify-center rounded-[14px] px-4" style={{ backgroundColor: colors.lowChip }}>
+      className="min-h-[48px] items-center justify-center rounded-[14px] px-5" style={{ backgroundColor: colors.lowChip }}>
       <Text className={type.action} style={{ color: colors.lowBody }}>{label}</Text>
     </View>;
   }
@@ -90,8 +90,8 @@ export function PlanJoinButton({ plan, testID }: { plan: Plan; testID: string })
       if (undo) router.push({ pathname: "/plan-undo", params: { id: plan.id, kind: status === "going" ? "leave" : "request" } });
       else router.push({ pathname: "/plan-join", params: { id: plan.id } });
     }}
-    // The same roles as the community Join button: accent fill with a white label to join, a quiet outline to take it back.
-    className={cn("min-h-[48px] flex-1 flex-row items-center justify-center gap-2 rounded-[14px] border-[1px] px-3 active:opacity-80", undo ? "border-low-outline bg-low-card" : "border-brand bg-brand")}>
+    // The button is only as wide as its words. The same roles as the community Join button: accent fill with a white label to join, a quiet outline to take it back.
+    className={cn("min-h-[48px] flex-row items-center justify-center gap-2 rounded-[14px] border-[1px] px-5 active:opacity-80", undo ? "border-low-outline bg-low-card" : "border-brand bg-brand")}>
     <CardIcon name={undo ? "close" : "plus"} size={20} tone={undo ? "ink" : "onAccent"} />
     <Text className={cn(type.action, undo ? "text-ink" : "text-white")}>{label}</Text>
   </Pressable>;
