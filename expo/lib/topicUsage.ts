@@ -8,7 +8,7 @@ import { addCounts, countPicks, newlyChosen, parseCounts, quickTopics, type Topi
  * How often the member has chosen each topic on the Communities page, and the row of quick topics that follows from
  * it. The counts are kept on the device so the row is the same the next time the app opens.
  *
- * The row is only rebuilt when the member is not touching it (the topics panel is confirmed, or the page comes back
+ * The row is only rebuilt when the member is not touching it (the filter panel is confirmed, or the page comes back
  * into view); tapping a quick button never moves the buttons.
  */
 interface TopicUsage {
@@ -47,7 +47,7 @@ export const topicUsage = {
     set({ counts: count([area]), row: state.row });
     save();
   },
-  /** The topics panel was confirmed: count what was added there and rebuild the row around the chosen topics. */
+  /** The filter panel was confirmed: count what was added there and rebuild the row around the chosen topics. */
   apply(before: readonly InterestArea[], after: readonly InterestArea[]) {
     const counts = count(newlyChosen(before, after));
     set({ counts, row: quickTopics(counts, after) });

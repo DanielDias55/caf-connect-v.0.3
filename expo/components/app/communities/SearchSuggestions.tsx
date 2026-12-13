@@ -6,7 +6,7 @@ import type { Community } from "@/data/demo";
 import type { Suggestion } from "@/lib/communitySuggestions";
 import { useThemeColors } from "@/lib/theme";
 
-import { SEARCH_PATH } from "./CommunitiesHeader";
+import { SEARCH_PATH } from "./SearchControls";
 import { Pill } from "./Pill";
 
 // In Quick view a press would take the focus from the search box and close the list before the press lands.

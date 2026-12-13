@@ -1,10 +1,13 @@
 import { router, useFocusEffect } from "expo-router";
-import { useCallback, useState } from "react";
-import { FlatList, KeyboardAvoidingView, Platform, Pressable, Text, View } from "react-native";
+import { useCallback, useEffect, useState } from "react";
+import { KeyboardAvoidingView, Platform, Pressable, Text, View } from "react-native";
+import Animated from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { PageEnding } from "@/components/app/PageEnding";
+import { RevealBar, useScrollReveal } from "@/components/app/RevealBar";
 import { CommunitiesHeader, COMMUNITIES_MARGIN } from "@/components/app/communities/CommunitiesHeader";
+import { PinnedSearchControls, SearchDropdown, useSearchField } from "@/components/app/communities/SearchControls";
 import { CommunityCard } from "@/components/app/communities/CommunityCard";
 import type { CommunitiesView } from "@/components/app/communities/ViewToggle";
 import { useTabBarClearance } from "@/components/floating-tab-bar";
@@ -96,8 +99,14 @@ function NoneJoined({ onDiscover }: { onDiscover: () => void }) {
   );
 }
 
+// Space between the top of the list and the header.
+const TOP_GAP = 13;
+// Where the sliding bar's search box ends: the bar's 8 of padding and the box's 48.
+const PINNED_SEARCH_BOTTOM = 56;
+
 export default function CommunitiesScreen() {
   const insets = useSafeAreaInsets();
+  const colors = useThemeColors();
   const clearance = useTabBarClearance();
   const { query, filters, sort } = useCommunitySearch();
   const [view, setView] = useState<CommunitiesView>("discover");
@@ -114,17 +123,28 @@ export default function CommunitiesScreen() {
         .map((community) => ({ community, reason: reasonFor(community.id) }));
   // iOS native tabs inset the scroll view themselves.
   const top = Platform.OS === "ios" ? 0 : insets.top;
+  // The search bar and quick topics that slide down on scrolling up. They belong to Discover.
+  const { shown, height: barHeight, hideUntil, onScroll } = useScrollReveal();
+  const pinned = useSearchField(!mine);
+  const [searchBottom, setSearchBottom] = useState(PINNED_SEARCH_BOTTOM);
+  useEffect(() => {
+    if (mine) shown.value = 0;
+  }, [mine, shown]);
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
-    <FlatList
-      className="flex-1 bg-low-background"
+    <Animated.FlatList
+      testID="communities-list"
+      style={{ flex: 1, backgroundColor: colors.lowBackground }}
+      onScroll={onScroll}
+      scrollEventThrottle={16}
       contentInsetAdjustmentBehavior="automatic"
       showsVerticalScrollIndicator={false}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
       data={rows}
       keyExtractor={(item) => item.community.id}
-      ListHeaderComponent={<CommunitiesHeader results={searching && !mine ? rows.length : undefined} view={view} onView={setView} joined={myCommunities.length} />}
+      ListHeaderComponent={<CommunitiesHeader results={searching && !mine ? rows.length : undefined} view={view} onView={setView} joined={myCommunities.length}
+        onControlsEnd={(y) => { hideUntil.value = TOP_GAP + y; }} />}
       // The suggestions under the search box hang out of the header, over the first cards.
       ListHeaderComponentStyle={{ zIndex: 1 }}
       ListEmptyComponent={mine ? <NoneJoined onDiscover={() => setView("discover")} /> : <NoResults />}
@@ -133,12 +153,18 @@ export default function CommunitiesScreen() {
       renderItem={({ item }) => <CommunityCard community={item.community} reason={item.reason} />}
       contentContainerStyle={{
         ...readable,
-        paddingTop: top + 13,
+        paddingTop: top + TOP_GAP,
         paddingBottom: clearance + 20,
         paddingHorizontal: COMMUNITIES_MARGIN,
         gap: 20,
       }}
     />
+    {mine ? null : (
+      <RevealBar shown={shown} height={barHeight} margin={COMMUNITIES_MARGIN} testID="communities-reveal-bar"
+        dropdown={pinned.open ? <SearchDropdown field={pinned} top={searchBottom} /> : undefined}>
+        <PinnedSearchControls field={pinned} onSearchLayout={(bottom) => setSearchBottom(8 + bottom)} />
+      </RevealBar>
+    )}
     </KeyboardAvoidingView>
   );
 }

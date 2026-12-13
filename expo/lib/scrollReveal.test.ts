@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-import { restingReveal, revealed } from "./planReveal";
+import { restingReveal, revealed } from "./scrollReveal";
 
 // A 100-point bar; the page's own search leaves the screen at 300 and the feed ends at 2000.
 const bar = { height: 100, hideUntil: 300, maxY: 2000 };

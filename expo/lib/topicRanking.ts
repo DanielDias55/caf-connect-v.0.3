@@ -1,5 +1,5 @@
 /**
- * Which topics the "What are you looking for?" row offers on the Communities page. Pure logic: no React or React
+ * Which topics the quick row under the search bar offers on the Communities page. Pure logic: no React or React
  * Native imports, so it can be tested with `bun test`.
  */
 import { type InterestArea, interestAreas } from "./communityFilters";
@@ -8,12 +8,14 @@ import { type InterestArea, interestAreas } from "./communityFilters";
 export type TopicCounts = Partial<Record<InterestArea, number>>;
 
 /** How many topics the row offers when no more than that are chosen. */
-export const QUICK_TOPIC_COUNT = 4;
+export const QUICK_TOPIC_COUNT = 9;
 
 /** The topics offered before the member has chosen anything, in the order shown. */
-export const starterTopics: readonly InterestArea[] = ["Social", "Music", "Volunteering", "Arts & Culture"];
+export const starterTopics: readonly InterestArea[] = [
+  "Social", "Music", "Volunteering", "Arts & Culture", "Outdoors", "Sports", "Food & Cooking", "Gaming", "Books",
+];
 
-// Topics that were chosen equally often keep this order: the starter topics, then the rest as the topics panel lists them.
+// Topics that were chosen equally often keep this order: the starter topics, then the rest as the filter panel lists them.
 const baseOrder: readonly InterestArea[] = [...starterTopics, ...interestAreas.filter((area) => !starterTopics.includes(area))];
 
 /** The topics in `after` that were not in `before`: the ones the member just chose. */

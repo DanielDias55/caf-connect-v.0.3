@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, Text, View } from "react-native";
-import Animated, { useAnimatedScrollHandler, useSharedValue, withDelay, withSpring, withTiming } from "react-native-reanimated";
+import Animated from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { PageEnding } from "@/components/app/PageEnding";
+import { RevealBar, useScrollReveal } from "@/components/app/RevealBar";
 import { PlanFeedCard } from "@/components/app/plans/PlanFeedCard";
-import { PLANS_MARGIN, PlansHeader, type PlansView } from "@/components/app/plans/PlansHeader";
-import { RevealBar } from "@/components/app/plans/RevealBar";
+import { PLANS_MARGIN, PlanSearchControls, PlansHeader, type PlansView } from "@/components/app/plans/PlansHeader";
 import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { currentMemberId, type Plan, plans } from "@/data/demo";
 import { soonestFirst } from "@/lib/communityCards";
@@ -14,7 +14,6 @@ import { readable } from "@/lib/layout";
 import { plansEnding } from "@/lib/pageEndings";
 import { type FeedRow, groupByDay } from "@/lib/planCards";
 import { planContext } from "@/lib/planData";
-import { restingReveal, revealed } from "@/lib/planReveal";
 import { isMine } from "@/lib/planDetail";
 import { filterPlans, isSearching } from "@/lib/planFilters";
 import { usePlanParticipation } from "@/lib/planParticipation";
@@ -47,9 +46,8 @@ function DayHeading({ label, date, first }: { label: string; date?: string; firs
   );
 }
 
-// Space between the top of the feed and the header, and how long scrolling must rest before a half-shown bar settles.
+// Space between the top of the feed and the header.
 const TOP_GAP = 13;
-const SETTLE_MS = 140;
 
 export default function PlansScreen() {
   const insets = useSafeAreaInsets();
@@ -67,26 +65,8 @@ export default function PlansScreen() {
   // iOS native tabs inset the scroll view themselves.
   const top = Platform.OS === "ios" ? 0 : insets.top;
 
-  // The sliding search bar: how much of it is out, its height, and where the page's own search has scrolled away.
-  const shown = useSharedValue(0);
-  const barHeight = useSharedValue(0);
-  const hideUntil = useSharedValue(Number.MAX_SAFE_INTEGER);
-  const lastY = useSharedValue(0);
-  const resting = useSharedValue(0);
-  // iOS reports the top of the feed as minus the inset it adds itself.
-  const inset = Platform.OS === "ios" ? insets.top : 0;
-  const onScroll = useAnimatedScrollHandler((event) => {
-    const y = event.contentOffset.y + inset;
-    const dy = y - lastY.value;
-    lastY.value = y;
-    const bar = { height: barHeight.value, hideUntil: hideUntil.value, maxY: event.contentSize.height - event.layoutMeasurement.height + inset };
-    shown.value = revealed(shown.value, dy, y, bar);
-    // Each scroll restarts the wait; once scrolling rests, a half-shown bar settles fully out or away.
-    resting.value = 0;
-    resting.value = withDelay(SETTLE_MS, withTiming(1, { duration: 1 }, (finished) => {
-      if (finished) shown.value = withSpring(restingReveal(shown.value, y, bar), { dampingRatio: 1, duration: 240 });
-    }));
-  });
+  // The search bar that slides down on scrolling up.
+  const { shown, height: barHeight, hideUntil, onScroll } = useScrollReveal();
   // The bar belongs to Upcoming; leaving it puts the bar away.
   useEffect(() => {
     if (own) shown.value = 0;
@@ -116,7 +96,11 @@ export default function PlansScreen() {
         renderItem={({ item, index }) => item.kind === "day" ? <DayHeading label={item.label} date={item.date} first={index === 0} /> : <PlanFeedCard plan={item.plan} />}
         contentContainerStyle={{ ...readable, paddingTop: top + TOP_GAP, paddingBottom: clearance + 20, paddingHorizontal: PLANS_MARGIN, gap: 12 }}
       />
-      {own ? null : <RevealBar shown={shown} height={barHeight} />}
+      {own ? null : (
+        <RevealBar shown={shown} height={barHeight} margin={PLANS_MARGIN} testID="plans-reveal-bar">
+          <PlanSearchControls prefix="pinned-" />
+        </RevealBar>
+      )}
     </KeyboardAvoidingView>
   );
 }

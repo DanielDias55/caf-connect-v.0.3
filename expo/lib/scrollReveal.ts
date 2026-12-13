@@ -1,5 +1,5 @@
 /**
- * The search bar and quick filters that slide down over the Plans feed when the person scrolls back up, and slide
+ * The search bar and quick filters that slide down over a feed (Plans, Communities) when the person scrolls back up, and slide
  * away again on the way down. Pure rules, run on the UI thread, so the bar follows the finger.
  */
 export interface Reveal {

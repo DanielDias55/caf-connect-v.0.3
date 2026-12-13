@@ -3,30 +3,35 @@ import { describe, expect, test } from "bun:test";
 import { addCounts, countPicks, newlyChosen, parseCounts, quickTopics, rankTopics, starterTopics, withChosen } from "./topicRanking";
 
 describe("quick topics", () => {
-  test("before anything is chosen the row shows the four starter topics", () => {
-    expect(quickTopics({}, [])).toEqual(["Social", "Music", "Volunteering", "Arts & Culture"]);
+  const starters = ["Social", "Music", "Volunteering", "Arts & Culture", "Outdoors", "Sports", "Food & Cooking", "Gaming", "Books"];
+
+  test("before anything is chosen the row shows the nine starter topics", () => {
+    expect(quickTopics({}, [])).toEqual(starters);
     expect(quickTopics({}, [])).toEqual([...starterTopics]);
   });
 
-  test("the topics chosen most often take the row, the most chosen first", () => {
+  test("the topics chosen most often lead the row, the most chosen first", () => {
     const counts = { Gaming: 5, Books: 3, Music: 2, Travel: 1 };
-    expect(quickTopics(counts, [])).toEqual(["Gaming", "Books", "Music", "Travel"]);
+    expect(quickTopics(counts, []).slice(0, 4)).toEqual(["Gaming", "Books", "Music", "Travel"]);
+    expect(quickTopics(counts, [])).toHaveLength(9);
   });
 
   test("a topic chosen more often than a starter topic replaces the last starter topic", () => {
-    expect(quickTopics({ Gaming: 1 }, [])).toEqual(["Gaming", "Social", "Music", "Volunteering"]);
+    const row = quickTopics({ Travel: 1 }, []);
+    expect(row).toEqual(["Travel", ...starters.slice(0, 8)]);
   });
 
   test("a chosen topic is always in the row, even when others were chosen more often", () => {
     const counts = { Social: 9, Music: 8, Volunteering: 7, Sports: 6, Travel: 1 };
-    const row = quickTopics(counts, ["Travel"]);
-    expect(row).toEqual(["Travel", "Social", "Music", "Volunteering"]);
+    const row = quickTopics(counts, ["Wellness"]);
+    expect(row[0]).toBe("Wellness");
+    expect(row).toHaveLength(9);
   });
 
   test("the row grows rather than dropping a chosen topic", () => {
-    const selected = ["Gaming", "Books", "Travel", "Wellness", "Sports"] as const;
+    const selected = ["Social", "Outdoors", "Sports", "Arts & Culture", "Music", "Food & Cooking", "Gaming", "Books", "Volunteering", "Technology"] as const;
     const row = quickTopics({}, selected);
-    expect(row).toHaveLength(5);
+    expect(row).toHaveLength(10);
     for (const area of selected) expect(row).toContain(area);
   });
 

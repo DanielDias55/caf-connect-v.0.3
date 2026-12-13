@@ -2,18 +2,20 @@ import { useState } from "react";
 import { Text } from "react-native";
 
 import { atmosphereIcon, communityTypeIcon } from "@/components/app/communities/filterIcons";
+import { topicIcon } from "@/components/app/communities/topicIcons";
 import { ChoicePill, ChoiceRow, FilterSection, MarkRow, SubLabel } from "@/components/app/communities/FilterControls";
 import { FilterPanel, resultsLabel } from "@/components/app/communities/FilterPanel";
 import { discoverCommunities } from "@/data/demo";
 import {
   accessibilityOptions,
   atmosphereChoices,
-  clearPreferences,
   commitmentOptions,
   type CommunityFilters,
   communityTypes,
   distanceOptions,
+  defaultFilters,
   filterCommunities,
+  interestAreas,
   joiningOptions,
   languageOptions,
   rhythmOptions,
@@ -21,10 +23,11 @@ import {
 } from "@/lib/communityFilters";
 import { communitySearch, useCommunitySearch } from "@/lib/communitySearch";
 import { useThemeColors } from "@/lib/theme";
+import { topicUsage } from "@/lib/topicUsage";
 
 /**
- * The panel behind the filter button on the Communities page: every filter except the topics, which have their own
- * panel under "Explore all". Choices are a draft until the confirm button is pressed.
+ * The panel behind the filter button on the Communities page: every filter, with the topics as the first section.
+ * Choices are a draft until the confirm button is pressed.
  */
 export default function CommunityFiltersScreen() {
   const colors = useThemeColors();
@@ -37,11 +40,31 @@ export default function CommunityFiltersScreen() {
       title="Filter communities"
       name="filters"
       fraction={0.85}
-      onClear={() => setDraft(clearPreferences)}
+      onClear={() => setDraft(defaultFilters)}
       confirmLabel={resultsLabel(count)}
-      onConfirm={() => communitySearch.setFilters(draft)}
+      onConfirm={() => {
+        // The quick row under the search bar follows the topics chosen here.
+        topicUsage.apply(filters.areas, draft.areas);
+        communitySearch.setFilters(draft);
+      }}
     >
-      <FilterSection title="Community type" first>
+      <FilterSection title="Topics" first>
+        <ChoiceRow columns>
+          {interestAreas.map((area) => (
+            <ChoicePill
+              key={area}
+              kind="checkbox"
+              tile
+              label={area}
+              icon={topicIcon[area]}
+              selected={draft.areas.includes(area)}
+              onPress={() => setDraft((current) => toggleChoice(current, "areas", area))}
+            />
+          ))}
+        </ChoiceRow>
+      </FilterSection>
+
+      <FilterSection title="Community type">
         <ChoiceRow columns>
           {communityTypes.map((type) => (
             <ChoicePill

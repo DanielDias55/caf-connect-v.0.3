@@ -5,9 +5,6 @@ import {
   activeFilters,
   atmosphereChoices,
   communityTypes,
-  clearPreferences,
-  clearTopics,
-  countPreferences,
   countActiveFilters,
   defaultFilters,
   filterCommunities,
@@ -245,21 +242,8 @@ describe("quick category filters", () => {
   });
 });
 
-describe("topics and the other filters live in separate panels", () => {
-  const chosen = { ...defaultFilters, areas: ["Music", "Books"] as const, types: ["Hobbies"] as const, openToJoin: true, distance: "walking" as const };
-  const filters = { ...chosen, areas: [...chosen.areas], types: [...chosen.types] };
-
-  test("clearing the topics panel removes only the topics", () => {
-    expect(clearTopics(filters)).toEqual({ ...filters, areas: [] });
-  });
-
-  test("clearing the filter panel resets everything except the topics", () => {
-    expect(clearPreferences(filters)).toEqual({ ...defaultFilters, areas: ["Music", "Books"] });
-  });
-
-  test("the filter button counts only the filters that are not topics", () => {
-    expect(countActiveFilters(filters)).toBe(5);
-    expect(countPreferences(filters)).toBe(3);
-    expect(countPreferences({ ...defaultFilters, areas: ["Music"] })).toBe(0);
-  });
+test("the filter button counts topics with every other filter, since one panel holds them all", () => {
+  const filters = { ...defaultFilters, areas: ["Music" as const, "Books" as const], types: ["Hobbies" as const], openToJoin: true, distance: "walking" as const };
+  expect(countActiveFilters(filters)).toBe(5);
+  expect(countActiveFilters({ ...defaultFilters, areas: ["Music" as const] })).toBe(1);
 });
