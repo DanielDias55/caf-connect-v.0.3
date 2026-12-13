@@ -11,6 +11,7 @@ import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
 import { Pill } from "@/components/app/communities/Pill";
 import { Avatar, RING_ROOM } from "@/components/app/community-detail/Avatar";
 import { Heading } from "@/components/app/community-detail/Sections";
+import { FriendsMark } from "@/components/app/plans/FriendsMark";
 import { HostSection } from "@/components/app/plans/HostSection";
 import { ChatButton, InterestedButton, PhotoButton, PlanJoinButton, PlanSaveButton, PlanShareButton, sharePlan } from "@/components/app/plans/PlanActions";
 import { currentMemberId, friendIds } from "@/data/demo";
@@ -18,7 +19,7 @@ import { firstName } from "@/lib/communityDetail";
 import { readable } from "@/lib/layout";
 import { costLabel, dateParts, friendsLabel, goingLabel, timeOfDay } from "@/lib/planCards";
 import { communityOf, person, planById } from "@/lib/planData";
-import { attendeeRow, attendees, capacityLabel, chatNote, pinnedPlanLine, planStatus } from "@/lib/planDetail";
+import { attendeeRow, attendees, capacityLabel, chatNote, pinnedPlanLine, planStatus, showsHost } from "@/lib/planDetail";
 import { friendsGoingCount } from "@/lib/planFilters";
 import { usePlanParticipation } from "@/lib/planParticipation";
 import { useStatusBarTone } from "@/lib/statusBarTone";
@@ -41,7 +42,7 @@ const FACE = 48;
  * adds the compact "Your host" section. Joining, Interested, Save and Share work; what is not built yet keeps a dashed outline.
  */
 export default function PlanDetailScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, from } = useLocalSearchParams<{ id: string; from?: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
@@ -155,7 +156,7 @@ export default function PlanDetailScreen() {
         <View className="flex-row flex-wrap items-center gap-x-2 gap-y-1">
           <Text accessibilityRole="header" className={cn(type.sectionHeading, "text-ink")}>Who’s going</Text>
           {friends ? <View testID="plan-friends" accessible accessibilityLabel={friends} className="flex-row items-center gap-[6px]">
-            <View className="h-[12px] w-[12px] rounded-full border-[2px] border-brand" />
+            <FriendsMark />
             <Text className={type.meta} style={{ color: colors.lowBody }}>{friends}</Text>
           </View> : null}
           <View testID="plan-capacity" accessible accessibilityLabel={`${going.length} of ${plan.spots} spots taken`} className="ml-auto"><Pill label={capacityLabel(going.length, plan.spots)} /></View>
@@ -187,7 +188,7 @@ export default function PlanDetailScreen() {
         <View className="mt-4"><ChatButton testID="plan-chat" communityPlan={community !== undefined} /></View>
         {chatHint ? <Text testID="plan-chat-note" className={cn(type.meta, "mt-2 text-center")} style={{ color: colors.lowMuted }}>{chatHint}</Text> : null}
 
-        {community ? <>
+        {community && showsHost(true, from) ? <>
           <View className="mt-8"><Heading title="Your host" /></View>
           <View className="mt-3"><HostSection community={community} /></View>
         </> : null}

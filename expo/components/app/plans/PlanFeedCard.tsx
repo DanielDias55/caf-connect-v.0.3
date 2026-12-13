@@ -12,6 +12,7 @@ import { cardWhen, costLabel, dateParts, friendsLabel, spotsLabel } from "@/lib/
 import { communityOf, person } from "@/lib/planData";
 import { attendees, planStatus } from "@/lib/planDetail";
 import { friendsGoingCount } from "@/lib/planFilters";
+import { FriendsMark } from "./FriendsMark";
 import { usePlanParticipation } from "@/lib/planParticipation";
 import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
@@ -89,7 +90,7 @@ export function PlanFeedCard({ plan }: { plan: Plan }) {
             {plan.interests.map((interest) => <Pill key={interest} label={interest} />)}
           </View>
           {friends ? <View className="flex-row items-center gap-2">
-            <CardIcon name="members" size={16} tone="brand" />
+            <FriendsMark />
             <Text className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>{friends}</Text>
           </View> : null}
           <View className="mt-1 flex-row items-center gap-2 border-t-[1px] pt-3" style={{ borderColor: colors.lowOutline }}>

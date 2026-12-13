@@ -135,3 +135,17 @@ test("the pop-up after Interested names only friends who are interested and not 
   expect(interestedFriendsLine(["Sofia", "Aiko"])).toBe("Sofia and Aiko are also interested in this plan.");
   expect(interestedFriendsLine(["Sofia", "Aiko", "Lena"])).toBe("Sofia, Aiko and Lena are also interested in this plan.");
 });
+
+test("Your host shows for a community plan opened from Plans, never when opened from the community's own page", () => {
+  const { showsHost } = require("./planDetail");
+  expect(showsHost(true, undefined)).toBe(true);
+  expect(showsHost(true, "community")).toBe(false);
+  expect(showsHost(false, undefined)).toBe(false);
+});
+
+test("Your host shows six pictures in two full rows of three, each picture once", () => {
+  const { hostPhotoRows } = require("./planDetail");
+  expect(hostPhotoRows([1, 2, undefined, 3, 2, 4, 5, 6, 7, 8])).toEqual([[1, 2, 3], [4, 5, 6]]);
+  expect(hostPhotoRows([1, 2, 3, 4])).toEqual([[1, 2, 3]]);
+  expect(hostPhotoRows([1, 2])).toEqual([]);
+});

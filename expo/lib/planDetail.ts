@@ -177,3 +177,17 @@ export function interestedFriendsLine(firstNames: readonly string[]): string {
   return `${names} ${firstNames.length === 1 ? "is" : "are"} also interested in this plan.`;
 }
 export const interestedFriendsWords = { title: "You’re not the only one", done: "Got it" } as const;
+
+/** Where a plan page was opened from; "community" is the plan list on that community's own page. */
+export const PLAN_FROM_COMMUNITY = "community";
+/** "Your host" introduces a community, so it shows for a community plan unless the reader just came from that community. */
+export const showsHost = (communityPlan: boolean, from: string | undefined): boolean => communityPlan && from !== PLAN_FROM_COMMUNITY;
+export const HOST_PHOTOS = 6;
+export const HOST_PHOTO_ROW = 3;
+/** The host's pictures in full rows of three, six at most, each picture once: a short last row is dropped. */
+export function hostPhotoRows<T>(photos: readonly (T | undefined)[], limit = HOST_PHOTOS, perRow = HOST_PHOTO_ROW): T[][] {
+  const unique = [...new Set(photos.filter((photo): photo is T => photo !== undefined))].slice(0, limit);
+  const rows: T[][] = [];
+  for (let i = 0; i + perRow <= unique.length; i += perRow) rows.push(unique.slice(i, i + perRow));
+  return rows;
+}

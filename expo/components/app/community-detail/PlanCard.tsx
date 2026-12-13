@@ -7,6 +7,7 @@ import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
 import { Pill } from "@/components/app/communities/Pill";
 import { currentMemberId, type Member, members, type Plan } from "@/data/demo";
 import { attendeeStack, firstName, planMatch } from "@/lib/communityDetail";
+import { PLAN_FROM_COMMUNITY } from "@/lib/planDetail";
 import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
 import { cn } from "@/lib/utils";
@@ -32,7 +33,7 @@ export function PlanCard({ plan, past, width }: { plan: Plan; past: boolean; wid
   const stack = attendeeStack(plan.attendeeIds);
   const shown = stack.shown.flatMap((id) => person(id) ?? []);
   const match = planMatch(plan.interests, person(currentMemberId)?.interests ?? []);
-  return <Pressable testID={`plan-${plan.id}`} accessibilityRole="button" accessibilityLabel={`Open ${plan.title}`} onPress={() => router.push(`/plan/${plan.id}`)}
+  return <Pressable testID={`plan-${plan.id}`} accessibilityRole="button" accessibilityLabel={`Open ${plan.title}`} onPress={() => router.push({ pathname: "/plan/[id]", params: { id: plan.id, from: PLAN_FROM_COMMUNITY } })}
     className="overflow-hidden rounded-[16px] border-[1px] bg-low-card active:opacity-90" style={{ width, borderColor: colors.lowOutline }}>
     <View className="bg-low-media" style={{ aspectRatio: 16 / 9 }}>
       {plan.photo === undefined
