@@ -6,6 +6,7 @@ import { CardIcon } from "@/components/app/communities/CardIcon";
 import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
 import { Pill } from "@/components/app/communities/Pill";
 import { Avatar } from "@/components/app/community-detail/Avatar";
+import { HostLine } from "@/components/app/HostLine";
 import { currentMemberId, friendIds, type Plan } from "@/data/demo";
 import { attendeeStack, firstName } from "@/lib/communityDetail";
 import { cardWhen, costLabel, dateParts, friendsLabel, ownStatus, spotsLabel } from "@/lib/planCards";
@@ -34,7 +35,7 @@ export function AttendeeStack({ ids }: { ids: readonly string[] }) {
 }
 
 /**
- * A plan in the Plans list. With a picture, the picture leads and carries the day; without one, the full date sits
+ * A plan in the Plans list: title first, with the reader's own status beside it and the organiser under it. With a picture, the picture leads and carries the day; without one, the full date sits
  * beside the calendar icon under the title. Either way the card says who organises, when, where, who is coming, how much room is left and the cost.
  * The whole card opens the plan.
  */
@@ -58,7 +59,6 @@ export function PlanFeedCard({ plan }: { plan: Plan }) {
     <View className="overflow-hidden rounded-[20px] border-[1px]" style={{ borderColor: colors.lowOutline }}>
       {plan.photo === undefined ? null : <View testID={`plan-photo-${plan.id}`} className="bg-low-media" style={{ aspectRatio: 16 / 9 }}>
         <Image source={plan.photo} style={{ width: "100%", height: "100%" }} contentFit="cover" accessibilityLabel={`Photo for ${plan.title}`} />
-        {own ? <View className="absolute left-3 top-3"><StatusBadge testID={`plan-status-${plan.id}`} {...own} onPhoto /></View> : null}
         {/* Fixed paper and charcoal: the photo under the date stays bright in dark appearance too. */}
         <View accessible accessibilityLabel={`${weekday} ${day} ${month}`} className="absolute bottom-3 right-3 min-w-[52px] items-center rounded-[14px] bg-paper px-3 py-1">
           <Text className={cn(type.cardTitle, "text-charcoal")}>{day}</Text>
@@ -67,12 +67,11 @@ export function PlanFeedCard({ plan }: { plan: Plan }) {
       </View>}
       <View className="flex-row gap-3 p-4">
         <View className="flex-1 gap-2">
-          <View className="flex-row items-center gap-2">
-            {community ? <Avatar name={community.name} photo={community.photo} size={28} /> : host ? <Avatar name={host.name} photo={host.photo} size={28} /> : null}
-            <Text numberOfLines={1} className={cn(type.meta, "flex-1")} style={{ color: colors.lowMuted }}>{organiser}</Text>
-            {own && plan.photo === undefined ? <StatusBadge testID={`plan-status-${plan.id}`} {...own} /> : null}
+          <View className="flex-row items-start gap-2">
+            <Text accessibilityRole="header" numberOfLines={2} className={cn(type.cardTitle, "flex-1 text-ink")}>{plan.title}</Text>
+            {own ? <StatusBadge testID={`plan-status-${plan.id}`} {...own} /> : null}
           </View>
-          <Text accessibilityRole="header" numberOfLines={2} className={cn(type.cardTitle, "text-ink")}>{plan.title}</Text>
+          {organiser === undefined ? null : <HostLine testID={`plan-host-${plan.id}`} name={(community ?? host)?.name ?? ""} photo={(community ?? host)?.photo} label={organiser} />}
           <View className="gap-1">
             <View className="flex-row items-center gap-2">
               <CardIcon name="calendar" size={16} />

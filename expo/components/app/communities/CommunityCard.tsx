@@ -7,6 +7,9 @@ import { cardBadges, isMember, locationLabel, upcomingPlan } from "@/lib/communi
 import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
 import { cn } from "@/lib/utils";
+import { HostLine } from "@/components/app/HostLine";
+import { firstName } from "@/lib/communityDetail";
+import { person } from "@/lib/planData";
 import { StatusBadge } from "@/components/app/StatusBadge";
 import { CardIcon } from "./CardIcon";
 import { CardMedia } from "./CardMedia";
@@ -23,6 +26,7 @@ export function CommunityCard({ community, reason }: { community: Community; rea
   const member = isMember(community, currentMemberId);
   const location = locationLabel(community.neighbourhood, member);
   const badges = cardBadges(community.badges, community.atmosphere, member);
+  const organiser = person(community.organiserId);
   const next = upcomingPlan(plans, community.id, Date.now());
   const date = next ? new Date(next.startsAt).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) : "";
   const time = next ? new Date(next.startsAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) : "";
@@ -42,6 +46,7 @@ export function CommunityCard({ community, reason }: { community: Community; rea
           {community.tags.map((tag) => <Pill key={tag} label={tag} />)}
         </View>
         <Text accessibilityRole="header" numberOfLines={2} className={cn(type.cardTitle, "mt-3 text-ink")}>{community.name}</Text>
+        {organiser ? <View className="mt-2"><HostLine testID={`host-${community.id}`} name={organiser.name} photo={organiser.photo} label={`Hosted by ${firstName(organiser.name)}`} /></View> : null}
         <View className="mt-2 flex-row flex-wrap gap-2">
           <Fact icon="members" label={`${community.memberCount} members`} />
           <Fact icon="location" label={location} describe={member ? `Location: ${location}` : "Location hidden until accepted"} />
