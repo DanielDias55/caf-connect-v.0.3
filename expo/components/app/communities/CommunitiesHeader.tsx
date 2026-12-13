@@ -141,8 +141,6 @@ export function CommunitiesHeader({
 
       <QuickTopics onLayout={onControlsEnd ? ({ nativeEvent: { layout } }) => onControlsEnd(layout.y + layout.height) : undefined} />
 
-      <View className="mt-5 h-[1px]" style={{ backgroundColor: colors.lowOutline }} />
-
       {/* The list adds 20 below the header; -8 brings the first card to 12 under its heading. */}
       <View className="-mb-2 mt-6 flex-row items-center justify-between gap-2">
         <Text accessibilityRole="header" className={cn(type.sectionHeading, "flex-1 text-ink")}>
