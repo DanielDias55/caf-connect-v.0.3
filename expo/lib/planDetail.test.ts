@@ -125,3 +125,13 @@ test("the plan page's third fact counts the people going", () => {
   expect(goingLabel(1)).toBe("1 person going");
   expect(goingLabel(6)).toBe("6 people going");
 });
+
+test("the pop-up after Interested names only friends who are interested and not already going", () => {
+  const { interestedFriends, interestedFriendsLine } = require("./planDetail");
+  expect(interestedFriends(["f1", "x", "f2", "me", "f1"], ["f2"], ["f1", "f2", "me"], "me")).toEqual(["f1"]);
+  expect(interestedFriends(["x"], [], ["f1"], "me")).toEqual([]);
+  expect(interestedFriends(undefined, [], ["f1"], "me")).toEqual([]);
+  expect(interestedFriendsLine(["Sofia"])).toBe("Sofia is also interested in this plan.");
+  expect(interestedFriendsLine(["Sofia", "Aiko"])).toBe("Sofia and Aiko are also interested in this plan.");
+  expect(interestedFriendsLine(["Sofia", "Aiko", "Lena"])).toBe("Sofia, Aiko and Lena are also interested in this plan.");
+});

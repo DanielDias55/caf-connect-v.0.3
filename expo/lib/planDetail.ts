@@ -162,3 +162,18 @@ export const planShareWords = {
 /** The share pop-up is only offered while the person is still going or still waiting for the host. */
 export const offersShare = (planId: string, state: PlanParticipation): boolean =>
   state.joined.includes(planId) || state.requested.includes(planId);
+
+/**
+ * The reader's friends who are interested in a plan without having joined it, in the order the plan lists them.
+ * The reader and anyone already going are left out. An empty answer means no pop-up after Interested.
+ */
+export function interestedFriends(interestedIds: readonly string[] | undefined, going: readonly string[], friendIds: readonly string[], memberId: string): string[] {
+  return [...new Set(interestedIds ?? [])].filter((id) => id !== memberId && friendIds.includes(id) && !going.includes(id));
+}
+/** "Sofia is", "Sofia and Aiko are", "Sofia, Aiko and Lena are": the names in the pop-up that follows Interested. */
+export function interestedFriendsLine(firstNames: readonly string[]): string {
+  if (firstNames.length === 0) return "";
+  const names = firstNames.length === 1 ? firstNames[0] : `${firstNames.slice(0, -1).join(", ")} and ${firstNames[firstNames.length - 1]}`;
+  return `${names} ${firstNames.length === 1 ? "is" : "are"} also interested in this plan.`;
+}
+export const interestedFriendsWords = { title: "You’re not the only one", done: "Got it" } as const;

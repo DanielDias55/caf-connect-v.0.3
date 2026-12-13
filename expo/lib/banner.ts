@@ -73,13 +73,6 @@ export const interestedMarked = (planTitle: string): Banner => ({
   title: "Marked as interested",
   body: `Your friends will see that you’re interested in ${planTitle}.`,
 });
-/** What a friend receives when someone marks a plan as Interested: it invites them to look at the plan or write. */
-export const friendInterested = (friendName: string, planTitle: string): Banner => ({
-  title: `${friendName} is interested`,
-  body: `${friendName} is interested in ${planTitle}. Check out the plan or send ${friendName} a message.`,
-});
-/** How long after Interested the friends' notification is shown in demo mode. */
-export const FRIEND_NOTICE_MS = 2500;
 /** Shown after "Share with friends" in the pop-up that follows joining. */
 export const planSharedWithFriends = (planTitle: string): Banner => ({
   title: "Shared with friends",

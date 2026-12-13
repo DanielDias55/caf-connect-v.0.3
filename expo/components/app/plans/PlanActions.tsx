@@ -3,12 +3,10 @@ import { Pressable, Share, Text, View } from "react-native";
 
 import { CardIcon, type CardIconName } from "@/components/app/communities/CardIcon";
 import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
-import { currentMemberId, type Plan } from "@/data/demo";
-import { banner, discussionSoon, FRIEND_NOTICE_MS, friendInterested, interestedMarked, planSaved, sharingUnavailable } from "@/lib/banner";
-import { firstName } from "@/lib/communityDetail";
+import { currentMemberId, friendIds, type Plan } from "@/data/demo";
+import { banner, discussionSoon, interestedMarked, planSaved, sharingUnavailable } from "@/lib/banner";
 import { tick } from "@/lib/haptics";
-import { person } from "@/lib/planData";
-import { chatLabel, planJoinLabel, planStatus } from "@/lib/planDetail";
+import { attendees, chatLabel, interestedFriends, planJoinLabel, type PlanParticipation, planStatus } from "@/lib/planDetail";
 import { planParticipation, usePlanParticipation } from "@/lib/planParticipation";
 import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
@@ -56,26 +54,28 @@ export function PlanShareButton({ plan, testID }: { plan: Plan; testID: string }
   return <PhotoButton testID={testID} icon="share" label={`Share ${plan.title}`} onPress={() => sharePlan(plan)} />;
 }
 
-// Demo mode has no second phone, so the notification a friend would receive is shown here a moment later.
-let friendNotice: ReturnType<typeof setTimeout> | undefined;
-function announceInterest(plan: Plan, on: boolean) {
-  clearTimeout(friendNotice);
-  if (!on) return;
-  banner.show(interestedMarked(plan.title));
-  const me = person(currentMemberId);
-  if (!me) return;
-  friendNotice = setTimeout(() => {
-    if (planParticipation.get().interested.includes(plan.id)) banner.show(friendInterested(firstName(me.name), plan.title));
-  }, FRIEND_NOTICE_MS);
-}
+/** The friends, among those interested in a plan, that the pop-up after Interested names. */
+export const friendsInterestedIn = (plan: Plan, state: PlanParticipation): string[] =>
+  interestedFriends(plan.interestedIds, attendees(plan, currentMemberId, state), friendIds, currentMemberId);
 
-/** A quick "maybe": on or off at a tap, with no pop-up. It puts the plan under My plans and tells the person's friends. */
+/**
+ * A quick "maybe": on or off at a tap. It puts the plan under My plans and tells the person their friends will see it.
+ * When friends are interested too, a pop-up names them first and the notification follows once it has left.
+ */
 export function InterestedButton({ plan, testID }: { plan: Plan; testID: string }) {
   const colors = useThemeColors();
-  const on = usePlanParticipation().interested.includes(plan.id);
+  const router = useRouter();
+  const state = usePlanParticipation();
+  const on = state.interested.includes(plan.id);
   return <Pressable testID={testID} accessibilityRole="button" accessibilityState={{ selected: on }} aria-selected={on}
     accessibilityLabel={on ? `Interested in ${plan.title}, tap to remove` : `Mark ${plan.title} as interested`}
-    onPress={() => { tick(); planParticipation.toggleInterested(plan.id); announceInterest(plan, !on); }}
+    onPress={() => {
+      tick();
+      planParticipation.toggleInterested(plan.id);
+      if (on) return;
+      if (friendsInterestedIn(plan, state).length > 0) router.push({ pathname: "/plan-interested", params: { id: plan.id } });
+      else banner.show(interestedMarked(plan.title));
+    }}
     className="min-h-[48px] flex-row items-center justify-center gap-2 rounded-[14px] border-[1px] px-3 active:opacity-80"
     style={{ backgroundColor: on ? colors.lowSelected : colors.lowCard, borderColor: on ? colors.lowSelectedOutline : colors.lowOutline }}>
     {on ? <CardIcon name="check" size={18} tone="selected" /> : <FigmaIcon name="star" width={20} />}

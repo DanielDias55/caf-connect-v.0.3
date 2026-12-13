@@ -81,6 +81,8 @@ export interface Plan {
   communityId?: string;
   spots: number;
   attendeeIds: string[];
+  /** People who tapped Interested without joining; the plan page names the reader's friends among them. */
+  interestedIds?: string[];
   interests: Interest[];
   /** The organiser repeats this plan on a regular rhythm. */
   recurring?: boolean;
@@ -527,6 +529,7 @@ export const plans: Plan[] = [
     hostId: "m4",
     spots: 15,
     attendeeIds: ["m1", "m6"],
+    interestedIds: ["m3", "m5"],
     interests: ["Photography"],
   },
   {
@@ -579,6 +582,7 @@ export const plans: Plan[] = [
     hostId: "m5",
     spots: 10,
     attendeeIds: ["m7", "m2"],
+    interestedIds: ["m6", "m3"],
     interests: ["Football"],
   },
   {
@@ -630,6 +634,7 @@ export const plans: Plan[] = [
     communityId: "c3",
     spots: 14,
     attendeeIds: ["m4", "m7"],
+    interestedIds: ["m3"],
     interests: ["Hiking"],
   },
   {
@@ -747,6 +752,7 @@ export const plans: Plan[] = [
     hostId: "m2",
     spots: 6,
     attendeeIds: ["m2", "m5"],
+    interestedIds: ["m6", "m9"],
     interests: ["Live music"],
   },
 ];
