@@ -28,11 +28,18 @@ export const SEARCH_PATH =
 /** Side margin of the Communities page; the chip rows scroll out to the screen edge through it. */
 export const COMMUNITIES_MARGIN = 18;
 
-function SectionHeading({ title, link, onLink }: { title: string; link?: string; onLink?: () => void }) {
+/** `quiet` is a small muted label for a row of tools, so it never competes with the list heading below it. */
+function SectionHeading({ title, link, onLink, quiet }: { title: string; link?: string; onLink?: () => void; quiet?: boolean }) {
+  const colors = useThemeColors();
   const label = <Text className={cn(type.chip, "text-brand-deep underline")}>{link}</Text>;
   return (
     <View className="flex-row items-center justify-between gap-2">
-      <Text accessibilityRole="header" className={cn(type.sectionHeading, "flex-1 text-ink")}>
+      <Text
+        testID={quiet ? "topics-label" : undefined}
+        accessibilityRole="header"
+        className={cn(quiet ? type.supportingStrong : type.sectionHeading, "flex-1", quiet ? undefined : "text-ink")}
+        style={quiet ? { color: colors.lowMuted } : undefined}
+      >
         {title}
       </Text>
       {link === undefined ? null : onLink === undefined ? (
@@ -217,7 +224,7 @@ export function CommunitiesHeader({
       ) : null}
 
       <View className="mt-6">
-        <SectionHeading title="What are you looking for?" link="Explore all" onLink={() => router.push("/community-topics")} />
+        <SectionHeading quiet title="What are you looking for?" link="Explore all" onLink={() => router.push("/community-topics")} />
       </View>
       <ScrollView
         horizontal
