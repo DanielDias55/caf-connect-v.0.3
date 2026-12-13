@@ -131,15 +131,15 @@ export default function PlanDetailScreen() {
 
         <View testID="plan-facts" className="mt-5 gap-3">
           <View accessible accessibilityLabel={`${longDay} at ${time}`} className="min-h-[22px] flex-row items-center gap-2">
-            <CardIcon name="calendar" size={18} />
+            <CardIcon name="calendar" size={18} tone="brand" />
             <Text className={cn(type.supportingStrong, "flex-1 text-ink")}>{longDay} · {time}</Text>
           </View>
           <View className="min-h-[22px] flex-row items-center gap-2">
-            <FigmaIcon name="location" width={18} />
+            <FigmaIcon name="location" width={18} tone="brand" />
             <Text testID="plan-place" className={cn(type.supportingStrong, "flex-1 text-ink")}>{plan.place}, {plan.neighbourhood}</Text>
           </View>
           <View className="min-h-[22px] flex-row items-center gap-2">
-            <CardIcon name="members" size={18} />
+            <CardIcon name="members" size={18} tone="brand" />
             <Text testID="plan-going-count" className={cn(type.supportingStrong, "flex-1 text-ink")}>{goingLabel(going.length)}</Text>
           </View>
         </View>

@@ -3,7 +3,7 @@ import { useRouter } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 
 import { type Community, currentMemberId, plans } from "@/data/demo";
-import { cardBadges, isMember, locationLabel, upcomingPlan } from "@/lib/communityCards";
+import { cardBadges, isMember, upcomingPlan } from "@/lib/communityCards";
 import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
 import { cn } from "@/lib/utils";
@@ -14,7 +14,6 @@ import { StatusBadge } from "@/components/app/StatusBadge";
 import { CardIcon } from "./CardIcon";
 import { CardMedia } from "./CardMedia";
 import { SaveButton, ShareButton } from "./CommunityActions";
-import { Fact } from "./Fact";
 import { FigmaIcon } from "./FigmaIcon";
 import { Pill } from "./Pill";
 
@@ -24,7 +23,6 @@ export function CommunityCard({ community, reason }: { community: Community; rea
   const router = useRouter();
   const open = () => router.push(`/community/${community.id}`);
   const member = isMember(community, currentMemberId);
-  const location = locationLabel(community.neighbourhood, member);
   const badges = cardBadges(community.badges, community.atmosphere, member);
   const organiser = person(community.organiserId);
   const next = upcomingPlan(plans, community.id, Date.now());
@@ -47,10 +45,11 @@ export function CommunityCard({ community, reason }: { community: Community; rea
         </View>
         <Text accessibilityRole="header" numberOfLines={2} className={cn(type.cardTitle, "mt-3 text-ink")}>{community.name}</Text>
         {organiser ? <View className="mt-2"><HostLine testID={`host-${community.id}`} name={organiser.name} photo={organiser.photo} label={`Hosted by ${firstName(organiser.name)}`} /></View> : null}
-        <View className="mt-2 flex-row flex-wrap gap-2">
-          <Fact icon="members" label={`${community.memberCount} members`} />
-          <Fact icon="location" label={location} describe={member ? `Location: ${location}` : "Location hidden until accepted"} />
+        <View testID={`members-${community.id}`} className="mt-2 min-h-[22px] flex-row items-center gap-2">
+          <CardIcon name="members" size={16} />
+          <Text className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>{community.memberCount} members</Text>
         </View>
+        <Text numberOfLines={3} ellipsizeMode="tail" className={cn(type.body, "mt-3")} style={{ color: colors.lowBody }}>{community.about}</Text>
         {next ? <View testID={`upcoming-${community.id}`} className="mt-3 flex-row items-center gap-3 rounded-[12px] border-[1px] p-3" style={{ borderColor: colors.lowOutline }}>
           <View className="h-[56px] w-[56px] overflow-hidden rounded-[10px] bg-low-media">
             {(next.photo ?? community.photo) !== undefined ? <Image source={next.photo ?? community.photo} style={{ width: "100%", height: "100%" }} contentFit="cover" accessibilityLabel={`Activity image for ${next.title}`} /> : <View className="flex-1 items-center justify-center"><CardIcon name="calendar" size={24} /></View>}
@@ -61,7 +60,6 @@ export function CommunityCard({ community, reason }: { community: Community; rea
             <Text className={type.meta} style={{ color: colors.lowMuted }}>{date} · {time}</Text>
           </View>
         </View> : null}
-        <Text numberOfLines={3} ellipsizeMode="tail" className={cn(type.body, "mt-3")} style={{ color: colors.lowBody }}>{community.about}</Text>
         {reason !== undefined ? <View className="mt-3 flex-row items-center gap-2 rounded-[12px] bg-brand/10 px-3 py-2">
           <FigmaIcon name="discovery" width={20} tone="brand" />
           <Text className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>{reason}</Text>
