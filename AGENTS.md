@@ -28,3 +28,4 @@
 - A community's Members page follows the Communities pattern; rules in `expo/components/app/community-members/AGENTS.md`. Why: one pattern per page.
 - A community's Activity page follows the Members pattern; rules in `expo/components/app/community-activity/AGENTS.md`. Why: one pattern per page.
 - A title inside a top bar (beside Back, pinned or not) uses `type.cardTitle` with a `type.meta` line under it; `type.pageTitle` is for main pages only. Why: the user wants every top bar title the same compact size.
+- Root `DESIGN_SYSTEM.md` mirrors the tokens and component rules; update both together. Why: the user presents it.
