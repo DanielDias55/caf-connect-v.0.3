@@ -66,7 +66,8 @@ export default function ExploreScreen() {
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{ ...readable, paddingTop: top + 13, paddingBottom: clearance + 20, paddingHorizontal: 18, gap: 32 }}
     >
-      <View>
+      {/* 24pt to the first section, as under the Communities header; the sections keep 32pt between them. */}
+      <View className="-mb-2">
         <View className="flex-row items-center justify-between">
           <Text accessibilityRole="header" className={cn(type.pageTitle, "flex-1 text-ink")}>Explore Aarhus</Text>
           {/* The same plain icons, size and spacing as the Communities and Plans headers. */}
@@ -76,7 +77,7 @@ export default function ExploreScreen() {
           </View>
         </View>
         {/* More air under the title, and kept clear of the icons so the line never runs under them. */}
-        <Text className={cn(type.supporting, "mt-[10px] pr-[72px]")} style={{ color: colors.lowMuted }}>Personalised picks for your first weeks in the city.</Text>
+        <Text className={cn(type.supporting, "mt-[10px] pr-[72px]")} style={{ color: colors.lowMuted }}>Discover people, plans, and communities that make this city feel like yours.</Text>
       </View>
       <Section title="What would you like to explore?"><PathwayTiles pathways={explorePathways} /></Section>
       <ExchangeStudentsCard exchange={exploreExchange} faces={exploreExchange.memberIds.flatMap((id) => members.find((m) => m.id === id) ?? [])} />
