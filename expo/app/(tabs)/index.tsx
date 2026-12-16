@@ -5,11 +5,12 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PageEnding } from "@/components/app/PageEnding";
 import { CardIcon } from "@/components/app/communities/CardIcon";
 import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
+import { ExchangeStudentsCard } from "@/components/app/explore/ExchangeStudentsCard";
 import { EstablishedCard } from "@/components/app/explore/EstablishedCard";
 import { PathwayTiles } from "@/components/app/explore/PathwayTiles";
 import { PlanFeedCard } from "@/components/app/plans/PlanFeedCard";
 import { useTabBarClearance } from "@/components/floating-tab-bar";
-import { communities, currentMemberId, exploreInterests, explorePathways, exploreSpotlight, exploreStartIds, plans } from "@/data/demo";
+import { communities, currentMemberId, exploreExchange, exploreInterests, explorePathways, members, exploreSpotlight, exploreStartIds, plans } from "@/data/demo";
 import { suggestPlans } from "@/lib/explore";
 import { type Banner, banner, mapSoon, savedSoon } from "@/lib/banner";
 import { tick } from "@/lib/haptics";
@@ -74,9 +75,11 @@ export default function ExploreScreen() {
             <TopButton testID="explore-map" label="Map of Aarhus" soon={mapSoon}><CardIcon name="map" size={24} /></TopButton>
           </View>
         </View>
-        <Text className={cn(type.supporting, "mt-1")} style={{ color: colors.lowMuted }}>Personalised picks for your first weeks in the city.</Text>
+        {/* More air under the title, and kept clear of the icons so the line never runs under them. */}
+        <Text className={cn(type.supporting, "mt-[10px] pr-[72px]")} style={{ color: colors.lowMuted }}>Personalised picks for your first weeks in the city.</Text>
       </View>
       <Section title="What would you like to explore?"><PathwayTiles pathways={explorePathways} /></Section>
+      <ExchangeStudentsCard exchange={exploreExchange} faces={exploreExchange.memberIds.flatMap((id) => members.find((m) => m.id === id) ?? [])} />
       {starts.length > 0 ? <Section title="A good place to start" note="Welcoming communities for people new to Aarhus.">
         <View testID="explore-communities" className="gap-5">
           {starts.map((item) => item.id === exploreSpotlight.communityId

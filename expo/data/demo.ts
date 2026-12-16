@@ -570,6 +570,18 @@ export const explorePathways: ExplorePathway[] = [
   { id: "places", title: "Discover places", note: "Get to know Aarhus", photo: require("@/assets/explore/path-places.jpg") },
 ];
 
+/** The card on Explore that says how many other exchange students are around; the faces are a few of them. Its two controls lead nowhere yet. */
+export interface ExploreExchange { label: string; title: string; note: string; button: string; link: string; memberIds: string[] }
+const exchangeOthers = 43;
+export const exploreExchange: ExploreExchange = {
+  label: "Exchange students nearby",
+  title: "You’re not the only exchange student here",
+  note: `There are ${exchangeOthers} others looking to make new connections.`,
+  button: "See who’s here",
+  link: "See what they’re doing",
+  memberIds: ["m5", "m3", "m10"],
+};
+
 /** The communities Explore leads with, in the order shown; the first is the spotlighted one and carries the reason. */
 export const exploreSpotlight: CommunityPick = { communityId: "c10", reason: "Matches your interest in Volunteering" };
 export const exploreStartIds = [exploreSpotlight.communityId, "c11"];
