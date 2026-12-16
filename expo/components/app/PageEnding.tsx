@@ -12,11 +12,12 @@ import { cn } from "@/lib/utils";
  * The small sign-off at the very bottom of a page: a mark, one line and sometimes one or two next steps.
  * An inline next step (`link`) is plain text until its flow is approved; a `button` and the link under it are real controls.
  */
-export function PageEnding({ icon, ending, onButton, onAltLink, testID = "page-ending" }: {
+export function PageEnding({ icon, ending, onButton, onSecondButton, onAltLink, testID = "page-ending" }: {
   icon: CommunityIconName;
   ending: Ending;
   /** What the button does; without it the button still responds to touch but leads nowhere yet. */
   onButton?: () => void;
+  onSecondButton?: () => void;
   onAltLink?: () => void;
   testID?: string;
 }) {
@@ -48,6 +49,13 @@ export function PageEnding({ icon, ending, onButton, onAltLink, testID = "page-e
             className="min-h-[48px] w-full max-w-[300px] flex-row items-center justify-center rounded-[14px] border-[1px] border-low-outline bg-low-card px-6 active:opacity-80">
             <Text className={cn(type.supportingStrong, "text-ink")}>{ending.button}</Text>
           </Pressable>
+          {ending.secondButton ? (
+            <Pressable testID={`${testID}-second-button`} accessibilityRole="button" accessibilityLabel={ending.secondButton}
+              onPress={() => { tick(); onSecondButton?.(); }}
+              className="mt-2 min-h-[48px] w-full max-w-[300px] flex-row items-center justify-center rounded-[14px] border-[1px] border-low-outline bg-low-card px-6 active:opacity-80">
+              <Text className={cn(type.supportingStrong, "text-ink")}>{ending.secondButton}</Text>
+            </Pressable>
+          ) : null}
           {ending.altLink ? (
             // The whole row is the target, not the underlined words alone.
             <Pressable testID={`${testID}-alt-link`} accessibilityRole="link"

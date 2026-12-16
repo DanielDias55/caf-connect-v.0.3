@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-import { communitiesEnding, communityEnding, plansEnding } from "./pageEndings";
+import { communitiesEnding, communityEnding, exploreEnding, plansEnding } from "./pageEndings";
 
 test("a community page ends with the host's own words, signed, when they wrote some", () => {
   const ending = communityEnding("Hope to see you on the trails!", "Freja");
@@ -60,4 +60,10 @@ test("the Activity page names only the posts it listed, and offers joining only 
   expect(activityEnding({ ...base, publicOnly: true }).note).toBe("That's every public post from Erasmus Aarhus.");
   expect(activityEnding({ ...base, searching: true, publicOnly: true }).note).toBe("Those are all the posts that match.");
   expect(activityEnding({ ...base, canJoin: true }).button).toBe("Request to join");
+});
+
+test("Explore ends by asking whether nothing caught the eye and offers the plans and communities pages", () => {
+  expect(exploreEnding.note).toBe("Nothing caught your eye?");
+  expect(exploreEnding.button).toBe("See all plans");
+  expect(exploreEnding.secondButton).toBe("See all communities");
 });

@@ -180,7 +180,7 @@ The community `JoinButton` is full width on the page and fills the space beside 
 - **Notification banner** (`TopBanner`): one position at the top for every message; logo mark, title, one line of description; leaves after five seconds.
 - **Pop-up** (`PopUp`): partial-height panel that slides up over the blurred, dimmed page. Used to confirm joining, to undo, to share and to show interested friends.
 - **Filter and sort panels:** same slide-up panel; choices are edited as a draft and applied only on the confirm button; an X closes without applying. Chosen option: chosen fill, accent outline, accent text.
-- **Page ending** (`PageEnding`): a small warm sign-off at the bottom of every page, with one quiet next step.
+- **Page ending** (`PageEnding`): a small warm sign-off at the bottom of every page, with one quiet next step; Explore ends with "Nothing caught your eye?" and two equal buttons to Plans and Communities.
 
 ## 6. Voice
 

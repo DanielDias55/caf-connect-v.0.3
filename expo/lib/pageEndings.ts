@@ -13,6 +13,8 @@ export interface PageEnding {
   link?: string;
   /** The main next step, drawn as a button on its own row. */
   button?: string;
+  /** A second next step of equal weight, drawn as the same button under the first. */
+  secondButton?: string;
   /** A second, quieter next step on the row under the button, introduced with "or". */
   altLink?: string;
   /** Plain words that finish the sentence after the second next step. */
@@ -40,7 +42,8 @@ export function communityEnding(hostNote: string | undefined, hostFirstName: str
 
 export const plansEnding: PageEnding = { note: "That's what's on the calendar this time.", ask: "Got an idea of your own?", link: "Host a plan" };
 
-export const exploreEnding: PageEnding = { note: "Coming on your own is welcome everywhere on CaféConnect." };
+/** Explore is a short selection, so its ending sends the reader on to everything else: all plans, or all communities. */
+export const exploreEnding: PageEnding = { note: "Nothing caught your eye?", ask: "There's more going on in Aarhus.", button: "See all plans", secondButton: "See all communities" };
 
 /** A community's Members page: the line names how many people were actually listed; people who can still ask to join get the step. */
 export function membersEnding(view: { name: string; listed: number; total: number; searching: boolean; canJoin: boolean }): PageEnding {

@@ -1,4 +1,5 @@
 import { Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { PageEnding } from "@/components/app/PageEnding";
@@ -45,6 +46,7 @@ function TopButton({ label, soon, testID, children }: { label: string; soon: Ban
 /** Explore: a short, personal selection that helps someone new to Aarhus decide what to do and where to join. */
 export default function ExploreScreen() {
   const insets = useSafeAreaInsets();
+  const router = useRouter();
   const colors = useThemeColors();
   const clearance = useTabBarClearance();
   const state = usePlanParticipation();
@@ -85,7 +87,7 @@ export default function ExploreScreen() {
           {suggestions.map(({ plan, reason }) => <PlanFeedCard key={plan.id} plan={plans.find((p) => p.id === plan.id) ?? plan} reason={reason} />)}
         </View>
       </Section> : null}
-      <PageEnding icon="star" ending={exploreEnding} />
+      <PageEnding icon="star" ending={exploreEnding} onButton={() => router.navigate("/plans")} onSecondButton={() => router.navigate("/communities")} />
     </ScrollView>
   );
 }
