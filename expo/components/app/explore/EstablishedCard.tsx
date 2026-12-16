@@ -80,7 +80,7 @@ export function EstablishedCard({ community, reason, spotlighted = false }: { co
           {community.startNote === undefined ? null : <View testID={`explore-start-${community.id}`} className="flex-row items-center gap-3 rounded-[12px] border-[1px] p-4" style={{ borderColor: colors.lowOutline }}>
             <CardIcon name="sunrise" size={28} tone="muted" />
             <View className="flex-1 gap-1">
-              <Text className={cn(type.supportingStrong, "text-ink")}>Newcomer approved</Text>
+              <Text className={cn(type.supportingStrong, "text-ink")}>Recommended by newcomers</Text>
               <Text className={type.meta} style={{ color: colors.lowBody }}>{community.startNote}</Text>
             </View>
           </View>}
