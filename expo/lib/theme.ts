@@ -42,6 +42,8 @@ export const palette = {
     photoText: "#f3f4f5",
     photoScrim: "rgba(28, 28, 30, 0.5)",
     photoScrimClear: "rgba(28, 28, 30, 0)",
+    // The deeper end of the fade under paper text on a photo tile (5:1 or more even on a white photo).
+    photoScrimDeep: "rgba(28, 28, 30, 0.8)",
     // Page surface kept behind the status bar so scrolling content stays clear of the time and battery.
     statusSurface: "rgba(248, 249, 250, 0.86)",
     lowBackground: "#f8f9fa",
@@ -95,6 +97,8 @@ export const palette = {
     photoText: "#f3f4f5",
     photoScrim: "rgba(28, 28, 30, 0.5)",
     photoScrimClear: "rgba(28, 28, 30, 0)",
+    // The deeper end of the fade under paper text on a photo tile (5:1 or more even on a white photo).
+    photoScrimDeep: "rgba(28, 28, 30, 0.8)",
     statusSurface: "rgba(18, 18, 19, 0.86)",
     lowBackground: "#121213",
     lowCard: "#1c1c1e",

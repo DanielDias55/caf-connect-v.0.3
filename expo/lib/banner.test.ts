@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-import { banner, discussionSoon, planJoined, planLeft, planRequestSent, planRequestWithdrawn, planSaved, planUnsaved, communitySaved, communityUnsaved, reportSent, requestSent, requestWithdrawn, sharingUnavailable } from "./banner";
+import { actionUnavailable, banner, discussionSoon, planJoined, planLeft, planRequestSent, planRequestWithdrawn, planSaved, planUnsaved, communitySaved, communityUnsaved, reportSent, requestSent, requestWithdrawn, sharingUnavailable } from "./banner";
 
 test("a request to join is confirmed with a title and a short line about host approval", () => {
   expect(requestSent.title).toBe("Request sent");
@@ -41,4 +41,9 @@ test("Interested tells the person their friends will see it, and nothing is sent
   const all = require("./banner");
   expect(all.interestedMarked("Board games").body).toBe("Your friends will see that you’re interested in Board games.");
   expect(all.friendInterested).toBeUndefined();
+});
+
+test("a control that leads nowhere yet says so in the user's words", () => {
+  expect(actionUnavailable.body).toBe("This action is currently unavailable. Work in progress.");
+  expect(actionUnavailable.title.length).toBeLessThanOrEqual(24);
 });

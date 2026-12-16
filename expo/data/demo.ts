@@ -561,6 +561,15 @@ export const exploreInterests: { label: string; matches: Interest[] }[] = [
   { label: "Sports", matches: ["Football", "Sea swimming", "Hiking"] },
 ];
 
+/** The four quick ways in at the top of Explore, in reading order (two rows of two). They lead nowhere yet. */
+export interface ExplorePathway { id: string; title: string; note: string; photo: number }
+export const explorePathways: ExplorePathway[] = [
+  { id: "plan", title: "Find a plan", note: "Something to join", photo: require("@/assets/explore/path-plan.jpg") },
+  { id: "people", title: "Meet people", note: "Connect with others", photo: require("@/assets/explore/path-people.jpg") },
+  { id: "communities", title: "Communities", note: "Find your crowd", photo: require("@/assets/explore/path-communities.jpg") },
+  { id: "places", title: "Discover places", note: "Get to know Aarhus", photo: require("@/assets/explore/path-places.jpg") },
+];
+
 /** The communities Explore leads with, in the order shown; the first is the spotlighted one and carries the reason. */
 export const exploreSpotlight: CommunityPick = { communityId: "c10", reason: "Matches your interest in Volunteering" };
 export const exploreStartIds = [exploreSpotlight.communityId, "c11"];

@@ -6,9 +6,10 @@ import { PageEnding } from "@/components/app/PageEnding";
 import { CardIcon } from "@/components/app/communities/CardIcon";
 import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
 import { EstablishedCard } from "@/components/app/explore/EstablishedCard";
+import { PathwayTiles } from "@/components/app/explore/PathwayTiles";
 import { PlanFeedCard } from "@/components/app/plans/PlanFeedCard";
 import { useTabBarClearance } from "@/components/floating-tab-bar";
-import { communities, currentMemberId, exploreInterests, exploreSpotlight, exploreStartIds, plans } from "@/data/demo";
+import { communities, currentMemberId, exploreInterests, explorePathways, exploreSpotlight, exploreStartIds, plans } from "@/data/demo";
 import { suggestPlans } from "@/lib/explore";
 import { type Banner, banner, mapSoon, savedSoon } from "@/lib/banner";
 import { tick } from "@/lib/haptics";
@@ -23,12 +24,12 @@ import { cn } from "@/lib/utils";
 const community = (id: string) => communities.find((c) => c.id === id);
 
 /** A group of cards with its heading and the one line that says why it is here. */
-function Section({ title, note, children }: { title: string; note: string; children: React.ReactNode }) {
+function Section({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
   const colors = useThemeColors();
   return <View className="gap-3">
     <View className="gap-1">
       <Text accessibilityRole="header" className={cn(type.sectionHeading, "text-ink")}>{title}</Text>
-      <Text className={type.supporting} style={{ color: colors.lowMuted }}>{note}</Text>
+      {note === undefined ? null : <Text className={type.supporting} style={{ color: colors.lowMuted }}>{note}</Text>}
     </View>
     {children}
   </View>;
@@ -75,6 +76,7 @@ export default function ExploreScreen() {
         </View>
         <Text className={cn(type.supporting, "mt-1")} style={{ color: colors.lowMuted }}>Personalised picks for your first weeks in the city.</Text>
       </View>
+      <Section title="What would you like to explore?"><PathwayTiles pathways={explorePathways} /></Section>
       {starts.length > 0 ? <Section title="A good place to start" note="Communities many newcomers begin with, each run by someone you can ask.">
         <View testID="explore-communities" className="gap-5">
           {starts.map((item) => item.id === exploreSpotlight.communityId

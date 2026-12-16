@@ -51,6 +51,7 @@ CaféConnect helps newcomers to a city (pilot: exchange students in Aarhus) and 
 | `paper` | `#F3F4F5` | Labels and buttons over a photo; text on charcoal |
 | `charcoal` | `#1C1C1E` | Emphasis labels; text on paper |
 | `photoScrim` | `rgba(28, 28, 30, 0.5)` | Fade behind the status bar over a photo |
+| `photoScrimDeep` | `rgba(28, 28, 30, 0.8)` | Deep end of the fade under paper text on a photo tile |
 
 ### Overlays
 
@@ -189,6 +190,7 @@ Short, warm and plain. Sentence case. Say what happened and nothing more: "Reque
 ## Explore cards
 
 - **Page order**: heading "Explore Aarhus" with two 44pt round top buttons (Saved, Map) and the interest pills with an "Edit" link; then every community card under "A good place to start"; then every plan card under "No plans? You might like these". Community and plan cards are never mixed.
+- **Pathway tiles** (`PathwayTiles`): under the heading "What would you like to explore?", four square photo tiles in two rows of two, 12pt apart, radius 20 with a `low-outline` hairline; a fade from clear to `photoScrimDeep` under a `cardTitle` and a `meta` line, both fixed `paper` (5:1 or more on any photo). Tapping one shows the notification "This action is currently unavailable. Work in progress."
 - **Established community card** (`EstablishedCard`): the community card for an organisation. Photo 366:414 with fixed `paper` label "Established community" and, when spotlighted, a `charcoal` label "Spotlighted"; then tags, title (`cardTitle`), host line naming the person who runs it ("Hosted by Mads"), member count with accent icon, description (`body`, four lines), a "What's it like to be part of it" box (no fill, a `lowOutline` hairline like the Upcoming Plan box, radius 12, `supportingStrong` heading, `meta` lines each beside a 20pt icon in the secondary text tone), an optional "Newcomer approved" note (same outlined box, 28pt sunrise icon in the secondary text tone, `supportingStrong` lead and `meta` text), optional named people (44pt picture, name, role, chevron, 64pt rows), and Share and Save.
 - **Match note** (`MatchNote`): a strip as wide as its card, on the card surface `low-card` with a `low-outline` hairline, radius 12, `chip` text in `low-body` and an accent icon (18) as its only colour, placed on the page 8pt under its card and never inside it; used under community cards, plan cards and Explore cards; not under the plan cards inside a community page.
 - **Section**: `sectionHeading` with one `supporting` line under it, 12pt above its cards, 32pt between sections.
