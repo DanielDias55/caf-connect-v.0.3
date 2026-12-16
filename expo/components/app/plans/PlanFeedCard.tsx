@@ -39,7 +39,7 @@ export function AttendeeStack({ ids }: { ids: readonly string[] }) {
  * beside the calendar icon under the title. Either way the card says who organises, when, where, who is coming, how much room is left and the cost.
  * The whole card opens the plan.
  */
-export function PlanFeedCard({ plan }: { plan: Plan }) {
+export function PlanFeedCard({ plan, reason }: { plan: Plan; reason?: string }) {
   const colors = useThemeColors();
   const router = useRouter();
   const state = usePlanParticipation();
@@ -87,6 +87,10 @@ export function PlanFeedCard({ plan }: { plan: Plan }) {
             {plan.joinMode === "approval" ? <Pill label="Host approves" /> : null}
             {plan.interests.map((interest) => <Pill key={interest} label={interest} />)}
           </View>
+          {reason === undefined ? null : <View testID={`plan-reason-${plan.id}`} className="flex-row items-center gap-2 rounded-[12px] bg-brand/10 px-3 py-2">
+            <FigmaIcon name="discovery" width={20} tone="brand" />
+            <Text className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>{reason}</Text>
+          </View>}
           {friends ? <View className="flex-row items-center gap-2">
             <FriendsMark />
             <Text className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>{friends}</Text>

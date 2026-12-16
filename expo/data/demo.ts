@@ -63,6 +63,19 @@ export interface Community extends FilterableCommunity {
   hostNote?: string;
   /** The host's short, informal welcome, shown when someone is about to ask to join. Hosts may leave it out. */
   joinNote?: string;
+  /** The organisation behind an established community; cards name it as the host instead of a person. */
+  organisation?: string;
+  /** What taking part is actually like, as short lines; shown on the community's Explore card. */
+  highlights?: Highlight[];
+  /** The heading over the people named on the Explore card, and those people with what they do there. */
+  peopleTitle?: string;
+  people?: { memberId: string; role: string }[];
+}
+
+/** One line of "What's it like to be part of it", with the small icon beside it. */
+export interface Highlight {
+  icon: "calendar" | "repeat" | "members" | "star" | "clock" | "check" | "person";
+  text: string;
 }
 
 /** A community suggested to the current member, with the reason shown on its card. */
@@ -147,6 +160,8 @@ export const members: Member[] = [
   { id: "m23", name: "Ben Carter", from: "Leeds, United Kingdom", kind: "newcomer", interests: ["Live music", "Coffee", "Board games"], tagline: "Still can’t pronounce rødgrød med fløde" },
   { id: "m24", name: "Astrid Møller", from: "Aarhus", kind: "local", interests: ["Movies", "Volunteering"], tagline: "Bring snacks and I’m your friend" },
   { id: "m25", name: "Noah Jensen", from: "Aarhus", kind: "local", interests: ["Hiking", "Video games"] },
+  { id: "m26", name: "Jacob Yun", from: "Toronto, Canada", kind: "newcomer", interests: ["Volunteering", "Coffee", "Live music"], photo: require("@/assets/communities/people/jacob.jpg"), tagline: "Makes a decent flat white now" },
+  { id: "m27", name: "Nina Marlen", from: "Hamburg, Germany", kind: "newcomer", interests: ["Volunteering", "Cooking"], photo: require("@/assets/communities/people/nina.jpg") },
 ];
 
 /** The person using the app in demo mode. */
@@ -456,6 +471,85 @@ export const communities: Community[] = [
     extraPhotos: [require("@/assets/communities/photos/c9-extra.jpg")],
     videoThumbnail: require("@/assets/communities/photos/video/c9.jpg"),
   },
+  {
+    id: "c10",
+    audience: "For everyone",
+    ...roster("m4:600", "m26:110:Welcomer", "m27:95", "m22:70", "m24:50", "m19:30", "m11:21", "m17:8"),
+    name: "Café Mellemfolk",
+    organisation: "Café Mellemfolk",
+    kind: "established",
+    about: "A volunteer-run café and meeting place on Mejlgade. Take a shift behind the bar, help at a community dinner or a debate night, and meet people from all over the world while you do it. No experience needed: your first shift is always alongside someone who knows the ropes.",
+    neighbourhood: "Latin Quarter",
+    memberCount: 138,
+    interests: ["Volunteering", "Coffee", "Live music"],
+    organiserId: "m4",
+    badges: ["Open to join"],
+    tags: ["Social", "Non-profit", "LGBTQ+ friendly", "Vegan"],
+    areas: ["Volunteering", "Social", "Food & Cooking"],
+    types: ["Volunteering", "Internationals"],
+    atmosphere: ["Relaxed & casual", "Beginners", "First-timer friendly"],
+    distanceKm: 0.7,
+    openToJoin: true,
+    exchangeFriendly: true,
+    commitment: "regular",
+    rhythm: "weekly",
+    languages: ["English", "Danish"],
+    stepFree: true,
+    lowSensory: false,
+    accessibleToilets: true,
+    wheelchairFriendly: true,
+    seating: true,
+    photo: require("@/assets/explore/mellemfolk-1.jpg"),
+    extraPhotos: [require("@/assets/explore/mellemfolk-2.jpg")],
+    highlights: [
+      { icon: "calendar", text: "Volunteer shifts and shared responsibilities" },
+      { icon: "repeat", text: "Regular activities and gatherings" },
+      { icon: "members", text: "Make new friends through volunteering" },
+      { icon: "star", text: "Earn a redeemable perk after each shift" },
+    ],
+    peopleTitle: "Exchange students who volunteer here",
+    people: [
+      { memberId: "m26", role: "Bar volunteer" },
+      { memberId: "m27", role: "Bar volunteer" },
+    ],
+  },
+  {
+    id: "c11",
+    audience: "For everyone",
+    ...roster("m12:380", "m9:200:Welcomer", "m15:160", "m16:90", "m5:40", "m22:25", "m25:10"),
+    name: "GreenKayak Aarhus",
+    organisation: "GreenKayak",
+    kind: "established",
+    about: "Borrow a kayak for free and pay with the litter you collect. You paddle the harbour for two hours with a bucket and a grabber, weigh what you picked up, and usually end with a coffee on the quay. A relaxed way to see Aarhus from the water and leave it a little cleaner.",
+    neighbourhood: "Aarhus Ø",
+    memberCount: 212,
+    interests: ["Volunteering", "Sea swimming"],
+    organiserId: "m12",
+    badges: ["Open to join"],
+    tags: ["Clean city", "Outdoors", "Non-profit", "#harbour"],
+    areas: ["Sustainability", "Sports", "Outdoors", "Volunteering"],
+    types: ["Volunteering", "Sports"],
+    atmosphere: ["Small groups", "Relaxed & casual", "Beginners", "First-timer friendly"],
+    distanceKm: 1.8,
+    openToJoin: true,
+    exchangeFriendly: true,
+    commitment: "signUp",
+    rhythm: "flexible",
+    languages: ["English", "Danish"],
+    stepFree: false,
+    lowSensory: true,
+    accessibleToilets: false,
+    wheelchairFriendly: false,
+    seating: false,
+    photo: require("@/assets/explore/kayak-1.jpg"),
+    extraPhotos: [require("@/assets/explore/kayak-2.jpg")],
+    highlights: [
+      { icon: "clock", text: "Two hours on the water, whenever it suits you" },
+      { icon: "check", text: "No experience needed, kayak and life jacket provided" },
+      { icon: "members", text: "Paddle in pairs, so bring a friend or meet one" },
+      { icon: "star", text: "See the harbour and Aarhus Ø from the water" },
+    ],
+  },
 ];
 
 /** Communities the current member belongs to, and the ones they can still join; Discover reads only the second. */
@@ -466,6 +560,16 @@ export const communityPicks: CommunityPick[] = [
   { communityId: "c2", reason: "Matches your interest in Coffee" },
   { communityId: "c6", reason: "Matches your interest in Movies" },
 ];
+
+/** What Explore knows about the reader from sign-up: each interest with the plan interests that count as a match for it. */
+export const exploreInterests: { label: string; matches: Interest[] }[] = [
+  { label: "Volunteering", matches: ["Volunteering"] },
+  { label: "Sports", matches: ["Football", "Sea swimming", "Hiking"] },
+];
+
+/** The communities Explore leads with, in the order shown: the spotlighted one, then something new to try. */
+export const exploreSpotlight: CommunityPick = { communityId: "c10", reason: "Matches your interest in Volunteering" };
+export const exploreNew: CommunityPick = { communityId: "c11", reason: "Something new: sport, fresh air and a cleaner harbour" };
 
 /** A date-time `days` from today at the given hour, so demo plans are always upcoming. */
 function inDays(days: number, hour: number, minute = 0): string {
@@ -759,6 +863,41 @@ export const plans: Plan[] = [
     attendeeIds: ["m2", "m5"],
     interestedIds: ["m6", "m9"],
     interests: ["Live music"],
+  },
+  {
+    id: "p17",
+    joinMode: "open",
+    setting: "indoor",
+    distanceKm: 0.7,
+    photo: require("@/assets/explore/mellemfolk-2.jpg"),
+    title: "New volunteer intro evening",
+    about: "Curious about volunteering but not sure where to start? Come for a free dinner, meet the people who run the café and try the coffee machine. No commitment: you decide afterwards whether a shift is for you.",
+    startsAt: inDays(2, 18, 0),
+    place: "Café Mellemfolk, Mejlgade 53",
+    neighbourhood: "Latin Quarter",
+    hostId: "m4",
+    communityId: "c10",
+    spots: 14,
+    attendeeIds: ["m26", "m27", "m22", "m19"],
+    interestedIds: ["m6"],
+    interests: ["Volunteering", "Coffee"],
+  },
+  {
+    id: "p18",
+    joinMode: "open",
+    setting: "outdoor",
+    distanceKm: 1.8,
+    photo: require("@/assets/explore/kayak-2.jpg"),
+    title: "Saturday harbour clean-up paddle",
+    about: "A group paddle for first-timers. We hand out kayaks, life jackets and buckets, show you the strokes on the quay, then paddle the harbour basin together for two hours. Coffee on the quay afterwards.",
+    startsAt: inDays(5, 10, 0),
+    place: "Bassin 7",
+    neighbourhood: "Aarhus Ø",
+    hostId: "m12",
+    communityId: "c11",
+    spots: 12,
+    attendeeIds: ["m9", "m15", "m16"],
+    interests: ["Volunteering", "Sea swimming"],
   },
 ];
 

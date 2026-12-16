@@ -185,3 +185,9 @@ The community `JoinButton` is full width on the page and fills the space beside 
 ## 6. Voice
 
 Short, warm and plain. Sentence case. Say what happened and nothing more: "Request sent", "pending host approval", "Marked as interested".
+
+## Explore cards
+
+- **Established community card** (`EstablishedCard`): the community card for an organisation. Photo 366:300 with fixed `paper` label "Established community" and, when spotlighted, a `charcoal` label "Spotlighted"; then tags, title (`cardTitle`), host line naming the organisation, member count with accent icon, description (`body`, four lines), the match reason on a soft accent strip, a "What's it like to be part of it" box (chip surface, radius 12, `supportingStrong` heading, `meta` lines with ink icons), optional named people (44pt picture, name, role, chevron, 64pt rows), and Share and Save.
+- **Match reason strip**: accent icon and `chip` text on a 10% accent fill, radius 12; used on community cards, plan cards and Explore cards alike.
+- **Section**: `sectionHeading` with one `supporting` line under it, 12pt above its cards, 32pt between sections.
