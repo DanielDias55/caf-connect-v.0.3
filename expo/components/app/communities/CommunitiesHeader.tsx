@@ -8,6 +8,7 @@ import { communitySearch, useCommunitySearch } from "@/lib/communitySearch";
 import { sortLabel } from "@/lib/communitySort";
 import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
+import { notifyUnavailable } from "@/lib/unavailable";
 import { cn } from "@/lib/utils";
 
 import { CardIcon } from "./CardIcon";
@@ -89,12 +90,15 @@ export function CommunitiesHeader({
           Communities
         </Text>
         <View className="flex-row items-center gap-3 pl-3">
-          <View accessible accessibilityLabel="Saved communities" testID="header-saved-communities">
+          {/* Saved communities and Create a community are not built yet, so they only show the notification. */}
+          <Pressable accessibilityRole="button" accessibilityLabel="Saved communities, unavailable" testID="header-saved-communities" hitSlop={10}
+            onPress={notifyUnavailable} className="active:opacity-60">
             <FigmaIcon name="savedCommunities" width={24} />
-          </View>
-          <View accessible accessibilityLabel="Create a community" testID="header-create-community">
+          </Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel="Create a community, unavailable" testID="header-create-community" hitSlop={10}
+            onPress={notifyUnavailable} className="active:opacity-60">
             <CardIcon name="plus" size={24} />
-          </View>
+          </Pressable>
         </View>
       </View>
       {/* Under the title row, at full width, so it stays on one line beside nothing. */}

@@ -1,8 +1,9 @@
 import { type ReactNode, useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import Svg, { Rect } from "react-native-svg";
 
 import { useThemeColors } from "@/lib/theme";
+import { notifyUnavailable } from "@/lib/unavailable";
 import { cn } from "@/lib/utils";
 
 /**
@@ -24,13 +25,13 @@ export function DashedOutline({ radius, color }: { radius: number; color: string
 
 /**
  * A control that is not built yet: a dashed outline and quieter content, with no "Soon" word, so it is never
- * mistaken for something that works. Not pressable; screen readers hear "coming soon".
+ * mistaken for something that works. A tap only shows the "Action unavailable" notification.
  */
 export function Unfinished({ label, children, className, testID }: { label: string; children: ReactNode; className?: string; testID?: string }) {
   const colors = useThemeColors();
-  return <View testID={testID} accessible accessibilityLabel={`${label}, coming soon`} accessibilityState={{ disabled: true }}
-    className={cn("min-h-[44px] flex-row items-center justify-center gap-2 px-3", className)}>
+  return <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={`${label}, unavailable`} onPress={notifyUnavailable}
+    className={cn("min-h-[44px] flex-row items-center justify-center gap-2 px-3 active:opacity-70", className)}>
     <DashedOutline radius={12} color={colors.lowOutline} />
     {children}
-  </View>;
+  </Pressable>;
 }

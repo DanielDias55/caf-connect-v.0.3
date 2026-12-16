@@ -3,6 +3,7 @@ import { Platform } from "react-native";
 
 import { usePlatformTabsOptions } from "@/components/native";
 import { tabs } from "@/lib/tabs";
+import { notifyUnavailable } from "@/lib/unavailable";
 import { useThemeColors } from "@/lib/theme";
 import { tabLabel } from "@/lib/typography";
 
@@ -31,7 +32,9 @@ export default function TabsLayout() {
       labelVisibilityMode="labeled"
     >
       {tabs.map((tab) => (
-        <NativeTabs.Trigger key={tab.name} name={tab.name}>
+        // A page that is not built yet stays visible but cannot be selected; the bar dims it and a tap only shows the notification.
+        <NativeTabs.Trigger key={tab.name} name={tab.name} disabled={tab.unavailable === true}
+          listeners={tab.unavailable ? { tabPress: () => notifyUnavailable() } : undefined}>
           <NativeTabs.Trigger.Icon sf={tab.sf} md={tab.md} />
           <NativeTabs.Trigger.Label>{tab.title}</NativeTabs.Trigger.Label>
         </NativeTabs.Trigger>

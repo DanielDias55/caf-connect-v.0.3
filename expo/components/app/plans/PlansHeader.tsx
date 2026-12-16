@@ -11,6 +11,7 @@ import { countPlanFilters, quickActive, quickFilters, quickLabel, toggleQuick } 
 import { planSearch, usePlanSearch } from "@/lib/planSearch";
 import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
+import { notifyUnavailable } from "@/lib/unavailable";
 import { cn } from "@/lib/utils";
 
 /** Side margin of the Plans page; the quick filter row scrolls out to the screen edge through it. */
@@ -110,14 +111,16 @@ export function PlansHeader({ view, onView, mine, results, onLayout }: {
     <View onLayout={onLayout ? (event) => onLayout(event.nativeEvent.layout.height) : undefined}>
       <View className="flex-row items-center justify-between">
         <Text accessibilityRole="header" className={cn(type.pageTitle, "flex-1 text-ink")}>Plans</Text>
-        {/* The same two icons as the Communities header; Saved plans and Create a plan are not built yet, so they are plain views. */}
+        {/* The same two icons as the Communities header; Saved plans and Create a plan are not built yet, so they only show the notification. */}
         <View className="flex-row items-center gap-3 pl-3">
-          <View accessible accessibilityLabel="Saved plans" testID="header-saved-plans">
+          <Pressable accessibilityRole="button" accessibilityLabel="Saved plans, unavailable" testID="header-saved-plans" hitSlop={10}
+            onPress={notifyUnavailable} className="active:opacity-60">
             <FigmaIcon name="savedCommunities" width={24} />
-          </View>
-          <View accessible accessibilityLabel="Create a plan" testID="header-create-plan">
+          </Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel="Create a plan, unavailable" testID="header-create-plan" hitSlop={10}
+            onPress={notifyUnavailable} className="active:opacity-60">
             <CardIcon name="plus" size={24} />
-          </View>
+          </Pressable>
         </View>
       </View>
       <Text className={cn(type.supporting, "mt-1")} style={{ color: colors.lowMuted }}>{own ? "Plans you’re part of" : "Explore what others are doing"}</Text>

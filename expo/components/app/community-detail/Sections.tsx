@@ -10,6 +10,7 @@ import { firstName, type JoinStatus, type Span, noticesTitle, relativeDay, viewC
 import { communityMembership, useCommunityMembership } from "@/lib/communityMembership";
 import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
+import { notifyUnavailable } from "@/lib/unavailable";
 import { cn } from "@/lib/utils";
 import { Avatar } from "./Avatar";
 
@@ -18,13 +19,13 @@ const MEMBERS_PREVIEW = 8;
 
 const person = (id: string): Member | undefined => members.find((m) => m.id === id);
 
-/** A section heading with its trailing "View all": a link when `onLink` is given, a plain label until that page is designed. */
+/** A section heading with its trailing "View all": it opens `onLink`, or shows the "Action unavailable" notification until that page is designed. */
 export function Heading({ title, link, onLink, testID }: { title: string; link?: string; onLink?: () => void; testID?: string }) {
   return <View className="flex-row items-center justify-between gap-2">
     <Text accessibilityRole="header" className={cn(type.sectionHeading, "flex-1 text-ink")}>{title}</Text>
-    {link === undefined ? null : onLink === undefined ? <Text className={cn(type.chip, "text-brand-deep underline")}>{link}</Text>
+    {link === undefined ? null
       // The words keep their place; the target around them is 44 tall without pushing the heading apart.
-      : <Pressable testID={testID} accessibilityRole="link" accessibilityLabel={`${link}: ${title}`} onPress={onLink}
+      : <Pressable testID={testID} accessibilityRole="link" accessibilityLabel={`${link}: ${title}`} onPress={onLink ?? notifyUnavailable}
           className="-my-[9px] min-h-[44px] min-w-[44px] items-end justify-center pl-2 active:opacity-60">
           <Text className={cn(type.chip, "text-brand-deep underline")}>{link}</Text>
         </Pressable>}
@@ -91,7 +92,7 @@ export function TrackedPost({ post, frame, register }: { post: CommunityPost; fr
   return <View ref={view.ref} collapsable={false} onLayout={view.check}><ActivityPost post={post} /></View>;
 }
 
-/** One post: who shared it, its photo and label, the words, the day and how many people viewed it. Its menu waits for a later page. */
+/** One post: who shared it, its photo and label, the words, the day and how many people viewed it. Its menu is not built yet and only shows the notification. */
 export function ActivityPost({ post }: { post: CommunityPost }) {
   const colors = useThemeColors();
   const author = person(post.authorId);
@@ -103,7 +104,8 @@ export function ActivityPost({ post }: { post: CommunityPost }) {
         <Text className={cn(type.supportingStrong, "text-ink")}>{author ? firstName(author.name) : "Member"}</Text>
         <Text className={type.meta} style={{ color: colors.lowMuted }}>{post.kind === "announcement" ? "New announcement" : "Member post"}</Text>
       </View>
-      <View className="h-[44px] w-[44px] items-center justify-center"><CardIcon name="more" size={22} /></View>
+      <Pressable testID={`post-menu-${post.id}`} accessibilityRole="button" accessibilityLabel="Post options, unavailable" onPress={notifyUnavailable}
+        className="h-[44px] w-[44px] items-center justify-center active:opacity-60"><CardIcon name="more" size={22} /></Pressable>
     </View>
     {post.photo === undefined ? null : <View className="mt-3 overflow-hidden rounded-[16px] border-[1px] bg-low-media" style={{ aspectRatio: 4 / 3, borderColor: colors.lowOutline }}>
       <Image source={post.photo} style={{ width: "100%", height: "100%" }} contentFit="cover" accessibilityLabel="Photo shared with the post" />

@@ -136,7 +136,8 @@ Rules:
 
 - Every tappable is at least **44 × 44 pt**; primary buttons, Save, Share and bottom bar tabs are at least **48 pt** tall; the slide-to-confirm track is **64 pt** with a 56 pt knob.
 - Separator and outline lines are one device pixel (`hairline`) or 1 pt.
-- Unfinished controls are drawn as plain views with a dashed outline; they are not tappable.
+- Unfinished controls open nothing: a tap shows the "Action unavailable" notification ("This action is currently unavailable. Work in progress."). Controls with their own "coming soon" notification keep it.
+- A bottom bar button whose page is not built (Profile) is dimmed to 50% and is never selected; a tap shows the same notification.
 - Each screen pads its own edges from the phone's safe areas.
 
 ## 5. Components

@@ -4,11 +4,15 @@ import { SymbolView } from "expo-symbols";
 import { Platform, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { tabAvailable } from "@/lib/tabs";
 import { useThemeColors } from "@/lib/theme";
 import { tabLabel } from "@/lib/typography";
+import { notifyUnavailable } from "@/lib/unavailable";
 
 import type { TabAction } from "./tab-action-shared";
 
+/** How strongly a bar button for a page that is not built yet is dimmed. */
+const UNAVAILABLE_OPACITY = 0.5;
 const BAR_HEIGHT = 62;
 /** The capsule floats this far above the bottom edge (or the home indicator). */
 const BAR_GAP = 8;
@@ -120,7 +124,13 @@ export function FloatingTabBar({
                 ? options.tabBarLabel
                 : (options.title ?? route.name);
             const badge = options.tabBarBadge;
+            // A page that is not built yet: dimmed, never selected, and a tap only shows the notification.
+            const available = tabAvailable(route.name);
             const onPress = () => {
+              if (!available) {
+                notifyUnavailable();
+                return;
+              }
               const event = emitter.emit({
                 type: "tabPress",
                 target: route.key,
@@ -134,9 +144,10 @@ export function FloatingTabBar({
                 accessibilityRole="tab"
                 accessibilityState={{ selected: focused }}
                 aria-selected={focused}
-                accessibilityLabel={options.tabBarAccessibilityLabel ?? label}
+                accessibilityLabel={available ? (options.tabBarAccessibilityLabel ?? label) : `${label}, unavailable`}
                 onPress={onPress}
                 style={{
+                  opacity: available ? 1 : UNAVAILABLE_OPACITY,
                   minWidth: 0,
                   flex: 1,
                   minHeight: 48,
