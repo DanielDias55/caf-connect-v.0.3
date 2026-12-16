@@ -55,10 +55,6 @@ export const palette = {
     lowSelected: "#fdf1eb",
     lowSelectedOutline: "#e26d28",
     lowSelectedText: "#a84810",
-    // A calm sage note box (what a community is like, newcomer approved): kept apart from the terracotta used for matches and choices.
-    lowCalm: "#eef4ef",
-    lowCalmOutline: "#d3e2d7",
-    lowCalmIcon: "#3d6b4f",
     // Dim laid over the blurred page behind a panel.
     scrim: "rgba(28, 28, 30, 0.32)",
     // Page tint laid under the bottom bar, fading out upwards with the blur.
@@ -110,9 +106,6 @@ export const palette = {
     lowSelected: "#3a2418",
     lowSelectedOutline: "#f0935a",
     lowSelectedText: "#f0935a",
-    lowCalm: "#1f2a23",
-    lowCalmOutline: "#34463a",
-    lowCalmIcon: "#8fc0a0",
     scrim: "rgba(0, 0, 0, 0.6)",
     tabScrim: "rgba(18, 18, 19, 0.3)",
     tabOutline: "#4c4c51",

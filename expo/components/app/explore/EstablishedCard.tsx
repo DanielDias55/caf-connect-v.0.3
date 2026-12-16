@@ -66,17 +66,17 @@ export function EstablishedCard({ community, reason, spotlighted = false }: { co
             </View>
           </View>
           <Text numberOfLines={4} className={type.body} style={{ color: colors.lowBody }}>{community.about}</Text>
-          {community.highlights && community.highlights.length > 0 ? <View testID={`explore-highlights-${community.id}`} className="gap-3 rounded-[12px] border-[1px] p-4" style={{ backgroundColor: colors.lowCalm, borderColor: colors.lowCalmOutline }}>
+          {community.highlights && community.highlights.length > 0 ? <View testID={`explore-highlights-${community.id}`} className="gap-3 rounded-[12px] border-[1px] p-4" style={{ borderColor: colors.lowOutline }}>
             <Text className={cn(type.supportingStrong, "text-ink")}>What’s it like to be part of it</Text>
             <View className="gap-3">
               {community.highlights.map((line) => <View key={line.text} className="flex-row items-center gap-3">
-                <View className="h-[32px] w-[32px] items-center justify-center rounded-full bg-low-card"><CardIcon name={line.icon} size={18} tone="calm" /></View>
+                <CardIcon name={line.icon} size={20} tone="muted" />
                 <Text className={cn(type.meta, "flex-1")} style={{ color: colors.lowBody }}>{line.text}</Text>
               </View>)}
             </View>
           </View> : null}
-          {community.startNote === undefined ? null : <View testID={`explore-start-${community.id}`} className="flex-row items-center gap-3 rounded-[12px] border-[1px] p-4" style={{ backgroundColor: colors.lowCalm, borderColor: colors.lowCalmOutline }}>
-            <View className="h-[44px] w-[44px] items-center justify-center rounded-full bg-low-card"><CardIcon name="sunrise" size={26} tone="calm" /></View>
+          {community.startNote === undefined ? null : <View testID={`explore-start-${community.id}`} className="flex-row items-center gap-3 rounded-[12px] border-[1px] p-4" style={{ borderColor: colors.lowOutline }}>
+            <CardIcon name="sunrise" size={28} tone="muted" />
             <View className="flex-1 gap-1">
               <Text className={cn(type.supportingStrong, "text-ink")}>Newcomer approved</Text>
               <Text className={type.meta} style={{ color: colors.lowBody }}>{community.startNote}</Text>
