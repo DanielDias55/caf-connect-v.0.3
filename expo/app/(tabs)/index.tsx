@@ -77,7 +77,7 @@ export default function ExploreScreen() {
         <Text className={cn(type.supporting, "mt-1")} style={{ color: colors.lowMuted }}>Personalised picks for your first weeks in the city.</Text>
       </View>
       <Section title="What would you like to explore?"><PathwayTiles pathways={explorePathways} /></Section>
-      {starts.length > 0 ? <Section title="A good place to start" note="Communities many newcomers begin with, each run by someone you can ask.">
+      {starts.length > 0 ? <Section title="A good place to start" note="Welcoming communities for people new to Aarhus.">
         <View testID="explore-communities" className="gap-5">
           {starts.map((item) => item.id === exploreSpotlight.communityId
             ? <EstablishedCard key={item.id} community={item} reason={exploreSpotlight.reason} spotlighted />
