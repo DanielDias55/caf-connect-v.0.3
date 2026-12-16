@@ -94,7 +94,8 @@ export interface Plan {
   neighbourhood: string;
   hostId: string;
   communityId?: string;
-  spots: number;
+  /** The most people the plan takes; leave it out for a plan with no limit. */
+  spots?: number;
   attendeeIds: string[];
   /** People who tapped Interested without joining; the plan page names the reader's friends among them. */
   interestedIds?: string[];
@@ -899,7 +900,6 @@ export const plans: Plan[] = [
     neighbourhood: "Latin Quarter",
     hostId: "m2",
     communityId: "c10",
-    spots: 32,
     attendeeIds: ["m26", "m27", "m19", "m6", "m3"],
     interests: ["Board games"],
   },

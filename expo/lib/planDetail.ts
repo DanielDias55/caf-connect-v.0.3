@@ -1,5 +1,6 @@
 /** Pure rules for taking part in a plan: joining straight away or by the host's approval, leaving, Interested and Save. */
 import { isUpcoming } from "./communityCards";
+import { isFull } from "./planCards";
 import type { JoinMode } from "./planFilters";
 
 /** What the person has done with plans on this device. `left` holds plans they were on and stepped out of. */
@@ -15,7 +16,8 @@ export const noPlanParticipation: PlanParticipation = { joined: [], left: [], re
 export interface JoinablePlan {
   id: string;
   startsAt: string;
-  spots: number;
+  /** The most people the plan takes; a plan without one has no limit. */
+  spots?: number;
   attendeeIds: readonly string[];
   /** Chosen by the host when creating the plan. */
   joinMode: JoinMode;
@@ -43,16 +45,13 @@ export function attendeeRow(going: readonly string[], hostId: string, friendIds:
   const ordered = faces.map((face, index) => ({ face, index })).sort((a, b) => rank(a.face) - rank(b.face) || a.index - b.index).map(({ face }) => face);
   return { shown: ordered.slice(0, limit), hidden: Math.max(0, ordered.length - limit) };
 }
-/** The pill beside "Who's going": places taken out of the plan's room. */
-export const capacityLabel = (going: number, spots: number): string => `${going} / ${spots} spots`;
-
 export type PlanStatus = "none" | "requested" | "going" | "full" | "ended";
 export function planStatus(plan: JoinablePlan, memberId: string, state: PlanParticipation, now: number): PlanStatus {
   if (!isUpcoming(plan, now)) return "ended";
   const going = attendees(plan, memberId, state);
   if (going.includes(memberId)) return "going";
   if (state.requested.includes(plan.id)) return "requested";
-  return going.length >= plan.spots ? "full" : "none";
+  return isFull(plan.spots, going.length) ? "full" : "none";
 }
 
 /** Each button names what a tap does. */

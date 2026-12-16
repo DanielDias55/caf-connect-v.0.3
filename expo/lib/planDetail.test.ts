@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test";
 
-import { costLabel, dayLabel, friendsLabel, goingLabel, groupByDay, spotsLabel } from "./planCards";
+import { costLabel, dayLabel, attendanceLabel, friendsLabel, goingLabel, groupByDay } from "./planCards";
 import {
-  attendeeRow, attendees, capacityLabel, chatLabel, chatNote, confirmJoin, hostStats, isMine, type JoinablePlan, leavePlan, noPlanParticipation as none, pinnedPlanLine, planJoinLabel, planStatus,
+  attendeeRow, attendees, chatLabel, chatNote, confirmJoin, hostStats, isMine, type JoinablePlan, leavePlan, noPlanParticipation as none, pinnedPlanLine, planJoinLabel, planStatus,
   savePlan, toggleInterested, unsavePlan, withdrawPlanRequest,
 } from "./planDetail";
 
@@ -77,9 +77,10 @@ test("cards: day headings, room left, cost and friends", () => {
   expect(dayLabel(at(3), now)).toBe("Sat 19 Dec");
   const rows = groupByDay([{ id: "a", startsAt: at(0) }, { id: "b", startsAt: at(0) }, { id: "c", startsAt: at(3) }], now);
   expect(rows.map((r) => (r.kind === "day" ? r.label : r.plan.id))).toEqual(["Today", "a", "b", "Sat 19 Dec", "c"]);
-  expect(spotsLabel(4, 4)).toBe("Full");
-  expect(spotsLabel(4, 3)).toBe("1 spot left");
-  expect(spotsLabel(10, 3)).toBe("7 spots left");
+  expect(attendanceLabel(4, 4)).toBe("Full");
+  expect(attendanceLabel(10, 5)).toBe("5 people going");
+  expect(attendanceLabel(undefined, 5)).toBe("5 people going");
+  expect(attendanceLabel(undefined, 400)).toBe("400 people going");
   expect(costLabel(undefined)).toBe("Free");
   expect(costLabel(40)).toBe("40 kr");
   expect(friendsLabel(0)).toBeUndefined();
@@ -108,8 +109,10 @@ test("faces past the row's limit are only counted", () => {
   expect(row.shown.map((face) => face.id)).toEqual(["a", "b", "c"]);
   expect(row.hidden).toBe(2);
 });
-test("the capacity pill reads places taken out of the room", () => {
-  expect(capacityLabel(6, 10)).toBe("6 / 10 spots");
+test("a plan without a limit never fills up and can always be joined", () => {
+  const open = plan({ spots: undefined, attendeeIds: ["a", "b", "c", "d"] });
+  expect(planStatus(open, "me", none, t)).toBe("none");
+  expect(planStatus(open, "me", confirmJoin(open, "me", none, t), t)).toBe("going");
 });
 
 test("the share pop-up opens two seconds after the slide, and only while the person is still in or waiting", () => {

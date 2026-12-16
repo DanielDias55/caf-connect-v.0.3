@@ -25,8 +25,8 @@ export interface FilterablePlan {
   interests: readonly string[];
   hostId: string;
   communityId?: string;
-  /** How many people the plan has room for. */
-  spots: number;
+  /** How many people the plan has room for; a plan without a limit has none. */
+  spots?: number;
   attendeeIds: readonly string[];
   /** Price per person in kroner; a plan without one is free. */
   price?: number;
@@ -164,7 +164,9 @@ export function matchesDate(iso: string, choice: DateChoice, now: Date): boolean
   return away > toSunday && away <= toSunday + 7;
 }
 
-export function planSize(spots: number): SizeChoice {
+/** A plan without a limit counts as a large group. */
+export function planSize(spots: number | undefined): SizeChoice {
+  if (spots === undefined) return "large";
   if (spots <= 4) return "small";
   return spots <= 10 ? "medium" : "large";
 }

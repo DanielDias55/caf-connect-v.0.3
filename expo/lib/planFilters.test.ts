@@ -23,6 +23,7 @@ test("group sizes are Small 1–4, Medium 5–10 and Large above 10", () => {
   expect([1, 4].map(planSize)).toEqual(["small", "small"]);
   expect([5, 10].map(planSize)).toEqual(["medium", "medium"]);
   expect([11, 40].map(planSize)).toEqual(["large", "large"]);
+  expect(planSize(undefined)).toBe("large");
 });
 
 test("Near me can be set to 2, 5 or 10 km and only shows plans within it", () => {

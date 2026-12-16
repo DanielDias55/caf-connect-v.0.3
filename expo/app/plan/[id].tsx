@@ -17,9 +17,9 @@ import { ChatButton, InterestedButton, PhotoButton, PlanJoinButton, PlanSaveButt
 import { currentMemberId, friendIds } from "@/data/demo";
 import { firstName } from "@/lib/communityDetail";
 import { readable } from "@/lib/layout";
-import { costLabel, dateParts, friendsLabel, goingLabel, timeOfDay } from "@/lib/planCards";
+import { costLabel, dateParts, friendsLabel, goingLabel, isFull, timeOfDay } from "@/lib/planCards";
 import { communityOf, person, planById } from "@/lib/planData";
-import { attendeeRow, attendees, capacityLabel, chatNote, pinnedPlanLine, planStatus, showsHost } from "@/lib/planDetail";
+import { attendeeRow, attendees, chatNote, pinnedPlanLine, planStatus, showsHost } from "@/lib/planDetail";
 import { friendsGoingCount } from "@/lib/planFilters";
 import { usePlanParticipation } from "@/lib/planParticipation";
 import { useStatusBarTone } from "@/lib/statusBarTone";
@@ -152,14 +152,14 @@ export default function PlanDetailScreen() {
       </View>
 
       <View style={{ paddingHorizontal: MARGIN }} className="mt-8">
-        {/* One line: the title, how many friends (the small ring explains the ring around a friend's picture), and the spots pill at the far end. It wraps at large text sizes. */}
+        {/* One line: the title, how many friends (the small ring explains the ring around a friend's picture), and a "Full" pill at the far end only when a limited plan has filled up. It wraps at large text sizes. */}
         <View className="flex-row flex-wrap items-center gap-x-2 gap-y-1">
           <Text accessibilityRole="header" className={cn(type.sectionHeading, "text-ink")}>Who’s going</Text>
           {friends ? <View testID="plan-friends" accessible accessibilityLabel={friends} className="flex-row items-center gap-[6px]">
             <FriendsMark />
             <Text className={type.meta} style={{ color: colors.lowBody }}>{friends}</Text>
           </View> : null}
-          <View testID="plan-capacity" accessible accessibilityLabel={`${going.length} of ${plan.spots} spots taken`} className="ml-auto"><Pill label={capacityLabel(going.length, plan.spots)} /></View>
+          {isFull(plan.spots, going.length) ? <View testID="plan-capacity" className="ml-auto"><Pill label="Full" /></View> : null}
         </View>
         {faces.length === 0 ? <Text testID="plan-going" className={cn(type.meta, "mt-1")} style={{ color: colors.lowMuted }}>Be the first to join</Text>
           // One sideways row that runs to the screen edges: the host first, then friends, then everyone else.

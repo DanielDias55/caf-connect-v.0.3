@@ -51,12 +51,8 @@ export function groupByDay<T extends { id: string; startsAt: string }>(plans: re
   return rows;
 }
 
-export const spotsLeft = (spots: number, going: number): number => Math.max(0, spots - going);
-export function spotsLabel(spots: number, going: number): string {
-  const left = spotsLeft(spots, going);
-  if (left === 0) return "Full";
-  return left === 1 ? "1 spot left" : `${left} spots left`;
-}
+/** A plan may have no limit on people (`spots` undefined); one with a limit is full once that many are going. */
+export const isFull = (spots: number | undefined, going: number): boolean => spots !== undefined && going >= spots;
 /** Plans may cost money, shown only as information: nothing is paid in the app. */
 export const costLabel = (price: number | undefined): string => (price === undefined || price === 0 ? "Free" : `${price} kr`);
 export function friendsLabel(count: number): string | undefined {
@@ -67,6 +63,8 @@ export function goingLabel(count: number): string {
   if (count === 0) return "Be the first to join";
   return count === 1 ? "1 person going" : `${count} people going`;
 }
+/** What a plan says about attendance: how many people are going, never how many places are left; only a full plan says so. */
+export const attendanceLabel = (spots: number | undefined, going: number): string => (isFull(spots, going) ? "Full" : goingLabel(going));
 
 /**
  * The reader's own relation to a plan, shown as one badge in the card's top corner and never among the topic labels.

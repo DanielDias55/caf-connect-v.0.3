@@ -10,7 +10,7 @@ import { MatchNote } from "@/components/app/MatchNote";
 import { HostLine } from "@/components/app/HostLine";
 import { currentMemberId, friendIds, type Plan } from "@/data/demo";
 import { attendeeStack, firstName } from "@/lib/communityDetail";
-import { cardWhen, costLabel, dateParts, friendsLabel, ownStatus, spotsLabel } from "@/lib/planCards";
+import { cardWhen, costLabel, dateParts, attendanceLabel, friendsLabel, ownStatus } from "@/lib/planCards";
 import { communityOf, person } from "@/lib/planData";
 import { attendees, planStatus } from "@/lib/planDetail";
 import { friendsGoingCount } from "@/lib/planFilters";
@@ -95,7 +95,7 @@ export function PlanFeedCard({ plan, reason }: { plan: Plan; reason?: string }) 
           </View> : null}
           <View className="mt-1 flex-row items-center gap-2 border-t-[1px] pt-3" style={{ borderColor: colors.lowOutline }}>
             <AttendeeStack ids={going} />
-            <Text className={cn(type.meta, "flex-1")} style={{ color: colors.lowMuted }}>{spotsLabel(plan.spots, going.length)}</Text>
+            <Text className={cn(type.meta, "flex-1")} style={{ color: colors.lowMuted }}>{attendanceLabel(plan.spots, going.length)}</Text>
             <Text testID={`plan-cost-${plan.id}`} className={cn(type.chip, "text-ink")}>{costLabel(plan.price)}</Text>
           </View>
         </View>
