@@ -36,7 +36,6 @@ export function EstablishedCard({ community, reason, spotlighted = false }: { co
   const router = useRouter();
   const open = () => router.push(`/community/${community.id}`);
   const organiser = person(community.organiserId);
-  const host = community.organisation ?? (organiser ? firstName(organiser.name) : undefined);
   const people = (community.people ?? []).flatMap((entry) => {
     const member = person(entry.memberId);
     return member ? [{ member, role: entry.role }] : [];
@@ -58,7 +57,7 @@ export function EstablishedCard({ community, reason, spotlighted = false }: { co
           </View>
           <View className="gap-2">
             <Text accessibilityRole="header" numberOfLines={2} className={cn(type.cardTitle, "text-ink")}>{community.name}</Text>
-            {host === undefined ? null : <HostLine name={host} photo={community.organisation !== undefined ? community.photo : organiser?.photo} label={`Hosted by ${host}`} />}
+            {organiser ? <HostLine testID={`explore-host-${community.id}`} name={organiser.name} photo={organiser.photo} label={`Hosted by ${firstName(organiser.name)}`} /> : null}
             <View className="min-h-[22px] flex-row items-center gap-2">
               <CardIcon name="members" size={16} tone="brand" />
               <Text className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>{community.memberCount} members</Text>
@@ -69,18 +68,21 @@ export function EstablishedCard({ community, reason, spotlighted = false }: { co
             <FigmaIcon name="discovery" width={20} tone="brand" />
             <Text className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>{reason}</Text>
           </View>}
-          {community.highlights && community.highlights.length > 0 ? <View testID={`explore-highlights-${community.id}`} className="gap-3 rounded-[12px] p-4" style={{ backgroundColor: colors.lowChip }}>
+          {community.highlights && community.highlights.length > 0 ? <View testID={`explore-highlights-${community.id}`} className="gap-3 rounded-[12px] border-[1px] border-brand/20 p-4" style={{ backgroundColor: colors.lowSelected }}>
             <Text className={cn(type.supportingStrong, "text-ink")}>What’s it like to be part of it</Text>
-            <View className="gap-2">
-              {community.highlights.map((line) => <View key={line.text} className="flex-row items-start gap-3">
-                <View className="min-h-[20px] w-[20px] items-center justify-center"><CardIcon name={line.icon} size={18} /></View>
+            <View className="gap-3">
+              {community.highlights.map((line) => <View key={line.text} className="flex-row items-center gap-3">
+                <View className="h-[32px] w-[32px] items-center justify-center rounded-full bg-low-card"><CardIcon name={line.icon} size={18} tone="brand" /></View>
                 <Text className={cn(type.meta, "flex-1")} style={{ color: colors.lowBody }}>{line.text}</Text>
               </View>)}
             </View>
           </View> : null}
-          {community.startNote === undefined ? null : <View testID={`explore-start-${community.id}`} className="flex-row items-center gap-4 rounded-[12px] p-4" style={{ backgroundColor: colors.lowChip }}>
-            <CardIcon name="sunrise" size={32} />
-            <Text className={cn(type.supporting, "flex-1")} style={{ color: colors.lowBody }}>{community.startNote}</Text>
+          {community.startNote === undefined ? null : <View testID={`explore-start-${community.id}`} className="flex-row items-center gap-3 rounded-[12px] border-[1px] border-brand/20 p-4" style={{ backgroundColor: colors.lowSelected }}>
+            <View className="h-[44px] w-[44px] items-center justify-center rounded-full bg-low-card"><CardIcon name="sunrise" size={26} tone="brand" /></View>
+            <View className="flex-1 gap-1">
+              <Text className={cn(type.supportingStrong, "text-ink")}>Newcomer approved</Text>
+              <Text className={type.meta} style={{ color: colors.lowBody }}>{community.startNote}</Text>
+            </View>
           </View>}
         </Pressable>
         {people.length > 0 ? <View testID={`explore-people-${community.id}`}>

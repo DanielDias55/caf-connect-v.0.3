@@ -63,8 +63,6 @@ export interface Community extends FilterableCommunity {
   hostNote?: string;
   /** The host's short, informal welcome, shown when someone is about to ask to join. Hosts may leave it out. */
   joinNote?: string;
-  /** The organisation behind an established community; cards name it as the host instead of a person. */
-  organisation?: string;
   /** What taking part is actually like, as short lines; shown on the community's Explore card. */
   highlights?: Highlight[];
   /** The heading over the people named on the Explore card, and those people with what they do there. */
@@ -154,7 +152,7 @@ export const members: Member[] = [
   { id: "m15", name: "Oskar Lund", from: "Silkeborg", kind: "local", interests: ["Sea swimming", "Hiking", "Coffee"], photo: require("@/assets/communities/people/oskar.jpg") },
   { id: "m16", name: "Hanna Virtanen", from: "Tampere, Finland", kind: "newcomer", interests: ["Sea swimming", "Hiking"], tagline: "Cold water, warm socks" },
   { id: "m17", name: "Diego Morales", from: "Bogotá, Colombia", kind: "newcomer", interests: ["Football", "Live music"] },
-  { id: "m18", name: "Signe Dahl", from: "Aarhus", kind: "local", interests: ["Board games", "Cooking", "Movies"], tagline: "Undefeated at Uno (self-declared)" },
+  { id: "m18", name: "Signe Dahl", from: "Aarhus", kind: "local", interests: ["Board games", "Cooking", "Movies"], photo: require("@/assets/communities/people/signe.jpg"), tagline: "Undefeated at Uno (self-declared)" },
   { id: "m19", name: "Amir Haddad", from: "Beirut, Lebanon", kind: "newcomer", interests: ["Cooking", "Language exchange", "Coffee"] },
   { id: "m20", name: "Clara Dubois", from: "Lyon, France", kind: "newcomer", interests: ["Photography", "Movies", "Live music"], tagline: "Takes 40 photos of the same sunset" },
   { id: "m21", name: "Mikkel Sørensen", from: "Odense", kind: "local", interests: ["Video games", "Football"], tagline: "Mario Kart is a serious sport" },
@@ -476,15 +474,14 @@ export const communities: Community[] = [
   {
     id: "c10",
     audience: "For everyone",
-    ...roster("m4:600", "m26:110:Welcomer", "m27:95", "m22:70", "m24:50", "m19:30", "m11:21", "m17:8"),
+    ...roster("m2:600", "m26:110:Welcomer", "m27:95", "m22:70", "m24:50", "m19:30", "m11:21", "m17:8"),
     name: "Café Mellemfolk",
-    organisation: "Café Mellemfolk",
     kind: "established",
     about: "A volunteer-run café and meeting place on Mejlgade. Take a shift behind the bar, help at a community dinner or a debate night, and meet people from all over the world while you do it. No experience needed: your first shift is always alongside someone who knows the ropes.",
     neighbourhood: "Latin Quarter",
     memberCount: 138,
     interests: ["Volunteering", "Coffee", "Live music"],
-    organiserId: "m4",
+    organiserId: "m2",
     badges: ["Open to join"],
     tags: ["Social", "Non-profit", "LGBTQ+ friendly", "Vegan"],
     areas: ["Volunteering", "Social", "Food & Cooking"],
@@ -518,15 +515,14 @@ export const communities: Community[] = [
   {
     id: "c11",
     audience: "For everyone",
-    ...roster("m12:380", "m9:200:Welcomer", "m15:160", "m16:90", "m5:40", "m22:25", "m25:10"),
+    ...roster("m18:380", "m9:200:Welcomer", "m15:160", "m16:90", "m5:40", "m22:25", "m25:10"),
     name: "GreenKayak Aarhus",
-    organisation: "GreenKayak",
     kind: "established",
     about: "Borrow a kayak for free and pay with the litter you collect. You paddle the harbour for two hours with a bucket and a grabber, weigh what you picked up, and usually end with a coffee on the quay. A relaxed way to see Aarhus from the water and leave it a little cleaner.",
     neighbourhood: "Aarhus Ø",
     memberCount: 212,
     interests: ["Volunteering", "Sea swimming"],
-    organiserId: "m12",
+    organiserId: "m18",
     badges: ["New!", "Open to join"],
     tags: ["Social", "Initiative", "#cleancity"],
     areas: ["Sustainability", "Sports", "Outdoors", "Volunteering"],
@@ -564,9 +560,9 @@ export const exploreInterests: { label: string; matches: Interest[] }[] = [
   { label: "Sports", matches: ["Football", "Sea swimming", "Hiking"] },
 ];
 
-/** The communities Explore leads with, in the order shown: the spotlighted one, then something new to try. */
+/** The communities Explore leads with, in the order shown; the first is the spotlighted one and carries the reason. */
 export const exploreSpotlight: CommunityPick = { communityId: "c10", reason: "Matches your interest in Volunteering" };
-export const exploreNewId = "c11";
+export const exploreStartIds = [exploreSpotlight.communityId, "c11"];
 
 /** A date-time `days` from today at the given hour, so demo plans are always upcoming. */
 function inDays(days: number, hour: number, minute = 0): string {
@@ -872,7 +868,7 @@ export const plans: Plan[] = [
     startsAt: inDays(2, 18, 0),
     place: "Café Mellemfolk, Mejlgade 53",
     neighbourhood: "Latin Quarter",
-    hostId: "m4",
+    hostId: "m2",
     communityId: "c10",
     spots: 14,
     attendeeIds: ["m26", "m27", "m22", "m19"],
@@ -890,7 +886,7 @@ export const plans: Plan[] = [
     startsAt: inDays(5, 10, 0),
     place: "Bassin 7",
     neighbourhood: "Aarhus Ø",
-    hostId: "m12",
+    hostId: "m18",
     communityId: "c11",
     spots: 12,
     attendeeIds: ["m9", "m15", "m16"],

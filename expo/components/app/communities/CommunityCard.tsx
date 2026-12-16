@@ -44,9 +44,7 @@ export function CommunityCard({ community, reason }: { community: Community; rea
           {community.tags.map((tag) => <Pill key={tag} label={tag} />)}
         </View>
         <Text accessibilityRole="header" numberOfLines={2} className={cn(type.cardTitle, "mt-3 text-ink")}>{community.name}</Text>
-        {community.organisation !== undefined
-          ? <View className="mt-2"><HostLine testID={`host-${community.id}`} name={community.organisation} photo={community.photo} label={`Hosted by ${community.organisation}`} /></View>
-          : organiser ? <View className="mt-2"><HostLine testID={`host-${community.id}`} name={organiser.name} photo={organiser.photo} label={`Hosted by ${firstName(organiser.name)}`} /></View> : null}
+        {organiser ? <View className="mt-2"><HostLine testID={`host-${community.id}`} name={organiser.name} photo={organiser.photo} label={`Hosted by ${firstName(organiser.name)}`} /></View> : null}
         <View testID={`members-${community.id}`} className="mt-2 min-h-[22px] flex-row items-center gap-2">
           <CardIcon name="members" size={16} tone="brand" />
           <Text className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>{community.memberCount} members</Text>
