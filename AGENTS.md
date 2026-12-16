@@ -23,10 +23,10 @@
 - A feed's sliding search bar is the shared `expo/components/app/RevealBar.tsx` with `useScrollReveal`. Why: Plans and Communities must slide the same way.
 - Text on Figma pages takes its family, size and line height from the role tokens in `expo/lib/typography.ts` (`type.*` class strings, `tabLabel` for both bottom bars), combined with colour through `cn()`; containers holding text use `min-h-*`. Why: the user wants one type scale applied consistently, and text must grow with the system text size.
 - Quick view draws a phone status bar through `expo/components/app/PreviewStatusBar.web.tsx`, mounted once in the root layout, which also reserves the top safe area; the native sibling is a pass-through. Screens choose the text tone with `useStatusBarTone` (`expo/lib/statusBarTone.ts`), never by drawing their own bar. Why: the user wants the time and battery strip on every screen, and a phone already shows its own.
-- Plans follows the Communities pattern; rules in `expo/components/app/plans/AGENTS.md`. Why: one pattern per page.
+- Plans follows the Communities pattern; rules in `expo/components/app/plans/AGENTS.md`.
 - The Communities search suggestions and quick topic row rules are in `expo/components/app/communities/AGENTS.md`.
-- A community's Members page follows the Communities pattern; rules in `expo/components/app/community-members/AGENTS.md`. Why: one pattern per page.
+- A community's Members page follows the Communities pattern; rules in `expo/components/app/community-members/AGENTS.md`.
 - A community's Activity page follows the Members pattern; rules in `expo/components/app/community-activity/AGENTS.md`. Why: one pattern per page.
 - A title inside a top bar (beside Back, pinned or not) uses `type.cardTitle` with a `type.meta` line under it; `type.pageTitle` is for main pages only. Why: the user wants every top bar title the same compact size.
 - Root `DESIGN_SYSTEM.md` mirrors the tokens and component rules; update both together. Why: the user presents it.
-- Explore is a short personal selection; rules in `expo/components/app/explore/AGENTS.md`. Why: it tailors, it does not list.
+- Explore rules: `expo/components/app/explore/AGENTS.md`.
