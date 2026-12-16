@@ -70,6 +70,8 @@ export interface Community extends FilterableCommunity {
   /** The heading over the people named on the Explore card, and those people with what they do there. */
   peopleTitle?: string;
   people?: { memberId: string; role: string }[];
+  /** A short reassurance for someone new to the city, shown in its own box on the Explore card. */
+  startNote?: string;
 }
 
 /** One line of "What's it like to be part of it", with the small icon beside it. */
@@ -525,8 +527,8 @@ export const communities: Community[] = [
     memberCount: 212,
     interests: ["Volunteering", "Sea swimming"],
     organiserId: "m12",
-    badges: ["Open to join"],
-    tags: ["Clean city", "Outdoors", "Non-profit", "#harbour"],
+    badges: ["New!", "Open to join"],
+    tags: ["Social", "Initiative", "#cleancity"],
     areas: ["Sustainability", "Sports", "Outdoors", "Volunteering"],
     types: ["Volunteering", "Sports"],
     atmosphere: ["Small groups", "Relaxed & casual", "Beginners", "First-timer friendly"],
@@ -543,12 +545,7 @@ export const communities: Community[] = [
     seating: false,
     photo: require("@/assets/explore/kayak-1.jpg"),
     extraPhotos: [require("@/assets/explore/kayak-2.jpg")],
-    highlights: [
-      { icon: "clock", text: "Two hours on the water, whenever it suits you" },
-      { icon: "check", text: "No experience needed, kayak and life jacket provided" },
-      { icon: "members", text: "Paddle in pairs, so bring a friend or meet one" },
-      { icon: "star", text: "See the harbour and Aarhus Ø from the water" },
-    ],
+    startNote: "Former volunteers have deemed this community a good place to start in a new city!",
   },
 ];
 
@@ -569,7 +566,7 @@ export const exploreInterests: { label: string; matches: Interest[] }[] = [
 
 /** The communities Explore leads with, in the order shown: the spotlighted one, then something new to try. */
 export const exploreSpotlight: CommunityPick = { communityId: "c10", reason: "Matches your interest in Volunteering" };
-export const exploreNew: CommunityPick = { communityId: "c11", reason: "Something new: sport, fresh air and a cleaner harbour" };
+export const exploreNewId = "c11";
 
 /** A date-time `days` from today at the given hour, so demo plans are always upcoming. */
 function inDays(days: number, hour: number, minute = 0): string {

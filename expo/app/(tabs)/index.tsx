@@ -6,7 +6,7 @@ import { Pill } from "@/components/app/communities/Pill";
 import { EstablishedCard } from "@/components/app/explore/EstablishedCard";
 import { PlanFeedCard } from "@/components/app/plans/PlanFeedCard";
 import { useTabBarClearance } from "@/components/floating-tab-bar";
-import { communities, currentMemberId, exploreInterests, exploreNew, exploreSpotlight, plans } from "@/data/demo";
+import { communities, currentMemberId, exploreInterests, exploreNewId, exploreSpotlight, plans } from "@/data/demo";
 import { suggestPlans } from "@/lib/explore";
 import { readable } from "@/lib/layout";
 import { exploreEnding } from "@/lib/pageEndings";
@@ -39,7 +39,7 @@ export default function ExploreScreen() {
   // iOS native tabs inset the scroll view themselves.
   const top = Platform.OS === "ios" ? 0 : insets.top;
   const spotlight = community(exploreSpotlight.communityId);
-  const fresh = community(exploreNew.communityId);
+  const fresh = community(exploreNewId);
   // A plan the reader joins here or elsewhere stops being a suggestion.
   const open = plans.map((plan) => ({ ...plan, attendeeIds: attendees(plan, currentMemberId, state) }));
   const suggestions = suggestPlans(open, exploreInterests, { memberId: currentMemberId, now: Date.now() });
@@ -70,7 +70,7 @@ export default function ExploreScreen() {
         </View>
       </Section> : null}
       {fresh ? <Section title="Something new to try" note="Not on your list, but an easy way to get to know the city.">
-        <EstablishedCard community={fresh} reason={exploreNew.reason} />
+        <EstablishedCard community={fresh} />
       </Section> : null}
       <PageEnding icon="star" ending={exploreEnding} />
     </ScrollView>

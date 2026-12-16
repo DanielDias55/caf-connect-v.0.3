@@ -2,7 +2,7 @@ import Svg, { Circle, Path } from "react-native-svg";
 import { useThemeColors } from "@/lib/theme";
 
 export type CardIconName =
-  | "members" | "calendar" | "play" | "share" | "back" | "flag" | "bell" | "plus" | "check" | "close" | "unsave" | "repeat" | "person" | "info" | "more" | "eye" | "pin" | "clock" | "history" | "star";
+  | "members" | "calendar" | "play" | "share" | "back" | "flag" | "bell" | "plus" | "check" | "close" | "unsave" | "repeat" | "person" | "info" | "more" | "eye" | "pin" | "clock" | "history" | "star" | "sunrise";
 
 /** Small line icons, matching the rounded outlines of the card's topic marks. `tone` follows the text the icon sits beside. */
 export function CardIcon({ name, onPhoto = false, onCharcoal = false, size = 18, tone = "ink" }: { name: CardIconName; onPhoto?: boolean; onCharcoal?: boolean; size?: number; tone?: "ink" | "muted" | "selected" | "inverse" | "brand" | "onAccent" }) {
@@ -27,6 +27,7 @@ export function CardIcon({ name, onPhoto = false, onCharcoal = false, size = 18,
     {name === "pin" ? <Path d="M9 4h6l-1 6 3 3v2H7v-2l3-3-1-6Zm3 11v6" /> : null}
     {name === "clock" ? <><Circle cx={12} cy={12} r={9} /><Path d="M12 7v5l3.5 2" /></> : null}
     {name === "history" ? <Path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5m0-4.5v4.5H8M12 7.5V12l3 2" /> : null}
+    {name === "sunrise" ? <Path d="M3 20h18M5 16h14M8 16a4 4 0 0 1 8 0M12 5v3M5.6 8.6l2 2M18.4 8.6l-2 2" /> : null}
     {name === "star" ? <Path d="m12 4 2.4 5 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8Z" /> : null}
     {name === "info" ? <><Circle cx={12} cy={12} r={9} /><Path d="M12 11v5m0-8.2v.2" /></> : null}
     {name === "more" ? <><Circle cx={12} cy={5} r={0.9} /><Circle cx={12} cy={12} r={0.9} /><Circle cx={12} cy={19} r={0.9} /></> : null}

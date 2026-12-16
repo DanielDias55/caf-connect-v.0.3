@@ -43,9 +43,10 @@ export function EstablishedCard({ community, reason, spotlighted = false }: { co
   });
   return <View testID={`explore-card-${community.id}`} className="rounded-[20px] bg-low-card" style={{ boxShadow: `0 6px 20px ${colors.cardShadow}` }}>
     <View className="overflow-hidden rounded-[20px] border-[1px]" style={{ borderColor: colors.lowOutline }}>
-      <View className="bg-low-media" style={{ aspectRatio: 366 / 300 }}>
+      <View className="bg-low-media" style={{ aspectRatio: 366 / 414 }}>
         <CardMedia community={community} onPress={open} />
         <View className="absolute left-3 right-3 top-3 flex-row flex-wrap gap-1" pointerEvents="none">
+          {community.badges.includes("New!") ? <Pill label="New!" tone="accent" /> : null}
           <PhotoLabel label="Established community"><FigmaIcon name="trophy" width={14} tone="onPhoto" /></PhotoLabel>
           {spotlighted ? <PhotoLabel label="Spotlighted" strong><CardIcon name="star" size={14} onCharcoal /></PhotoLabel> : null}
         </View>
@@ -77,6 +78,10 @@ export function EstablishedCard({ community, reason, spotlighted = false }: { co
               </View>)}
             </View>
           </View> : null}
+          {community.startNote === undefined ? null : <View testID={`explore-start-${community.id}`} className="flex-row items-center gap-4 rounded-[12px] p-4" style={{ backgroundColor: colors.lowChip }}>
+            <CardIcon name="sunrise" size={32} />
+            <Text className={cn(type.supporting, "flex-1")} style={{ color: colors.lowBody }}>{community.startNote}</Text>
+          </View>}
         </Pressable>
         {people.length > 0 ? <View testID={`explore-people-${community.id}`}>
           <Text className={cn(type.supportingStrong, "text-ink")}>{community.peopleTitle ?? "People you could meet here"}</Text>
