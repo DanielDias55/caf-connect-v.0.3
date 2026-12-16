@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { fullyInFrame, VIEW_DWELL_MS, viewCount, viewsLabel, invitesNotices, attendeeStack, planCardWidth, planMatch, planPreview, offersNotices, hasMemberOnlyPosts, joinStatus, latestPost, visiblePosts, postPreview, allPostsLabel, POST_PREVIEW, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest, joinConfirm, joinLabel, saveLabel, joinWelcome, removeSaved, withdrawRequest, undoConfirm, isUndoKind, pinnedFacts } from "./communityDetail";
+import { fullyInFrame, VIEW_DWELL_MS, viewCount, viewsLabel, invitesNotices, attendeeStack, planCardWidth, planPreview, offersNotices, hasMemberOnlyPosts, joinStatus, latestPost, visiblePosts, postPreview, allPostsLabel, POST_PREVIEW, noParticipation, relativeDay, splitPlans, toggleId, toggleRequest, joinConfirm, joinLabel, saveLabel, joinWelcome, removeSaved, withdrawRequest, undoConfirm, isUndoKind, pinnedFacts } from "./communityDetail";
 
 const open = { id: "a", memberIds: ["other"] };
 const mine = { id: "b", memberIds: ["me"] };
@@ -83,10 +83,6 @@ test("a lone plan fills the width between the margins; several leave the next on
   expect(planCardWidth(1, 354)).toBe(354);
   expect(planCardWidth(2, 354)).toBeLessThan(354);
   expect(planCardWidth(3, 354)).toBe(planCardWidth(2, 354));
-});
-test("a plan matches the reader through the first topic they share, or not at all", () => {
-  expect(planMatch(["Hiking", "Photography"], ["Coffee", "Photography", "Hiking"])).toBe("Hiking");
-  expect(planMatch(["Cooking"], ["Coffee"])).toBeUndefined();
 });
 test("the profile stack shows four people at most, with a plus only when more are coming", () => {
   expect(attendeeStack(["a", "b", "c", "d"])).toEqual({ shown: ["a", "b", "c", "d"], more: false });

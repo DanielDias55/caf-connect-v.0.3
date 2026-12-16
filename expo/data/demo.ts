@@ -890,6 +890,7 @@ export const plans: Plan[] = [
     joinMode: "open",
     setting: "indoor",
     distanceKm: 0.7,
+    photo: require("@/assets/explore/quiz-night.jpg"),
     title: "Quiz Night",
     about: "Teams of four, six rounds and a prize for the table with the best team name. Come alone and we will find you a team at the bar. Questions are in English.",
     // The user's date: Friday at 20:00. It comes before the café's other plans so the card shows it as the upcoming plan.

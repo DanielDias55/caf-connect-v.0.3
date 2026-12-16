@@ -112,10 +112,6 @@ export const PLAN_STACK = 4;
 export function attendeeStack<T>(attendees: readonly T[]): { shown: T[]; more: boolean } {
   return { shown: attendees.slice(0, PLAN_STACK), more: attendees.length > PLAN_STACK };
 }
-/** Why a plan suits the reader: the first of the plan's topics that is also one of theirs. */
-export const planMatch = (planInterests: readonly string[], mine: readonly string[]): string | undefined =>
-  planInterests.find((interest) => mine.includes(interest));
-
 export interface DetailPost { communityId: string; postedAt: string; public: boolean }
 /** The posts the person may see, newest first: people who are not members see public announcements only. */
 export function visiblePosts<T extends DetailPost>(posts: readonly T[], communityId: string, member: boolean): T[] {

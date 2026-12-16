@@ -5,10 +5,8 @@ import { Pressable, Text, View } from "react-native";
 import { CardIcon } from "@/components/app/communities/CardIcon";
 import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
 import { Pill } from "@/components/app/communities/Pill";
-import { currentMemberId, type Member, members, type Plan } from "@/data/demo";
-import { attendeeStack, firstName, planMatch } from "@/lib/communityDetail";
-import { MatchNote } from "@/components/app/MatchNote";
-import { matchReason } from "@/lib/explore";
+import { type Member, members, type Plan } from "@/data/demo";
+import { attendeeStack, firstName } from "@/lib/communityDetail";
 import { PLAN_FROM_COMMUNITY } from "@/lib/planDetail";
 import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
@@ -19,7 +17,7 @@ const person = (id: string): Member | undefined => members.find((m) => m.id === 
 
 /**
  * One plan inside its own community: the photo with the day on it, who hosts, when and where, who is coming,
- * a short description and why it suits the reader. The community's name is left out because the page already says it.
+ * and a short description. It carries no match line (the user removed it here). The community's name is left out because the page already says it.
  * Tapping it opens the plan's page.
  */
 export function PlanCard({ plan, past, width }: { plan: Plan; past: boolean; width: number }) {
@@ -34,10 +32,8 @@ export function PlanCard({ plan, past, width }: { plan: Plan; past: boolean; wid
   const going = plan.attendeeIds.length;
   const stack = attendeeStack(plan.attendeeIds);
   const shown = stack.shown.flatMap((id) => person(id) ?? []);
-  const match = planMatch(plan.interests, person(currentMemberId)?.interests ?? []);
-  return <View className="gap-2" style={{ width }}>
-  <Pressable testID={`plan-${plan.id}`} accessibilityRole="button" accessibilityLabel={`Open ${plan.title}`} onPress={() => router.push({ pathname: "/plan/[id]", params: { id: plan.id, from: PLAN_FROM_COMMUNITY } })}
-    className="flex-1 overflow-hidden rounded-[16px] border-[1px] bg-low-card active:opacity-90" style={{ borderColor: colors.lowOutline }}>
+  return <Pressable testID={`plan-${plan.id}`} accessibilityRole="button" accessibilityLabel={`Open ${plan.title}`} onPress={() => router.push({ pathname: "/plan/[id]", params: { id: plan.id, from: PLAN_FROM_COMMUNITY } })}
+    className="overflow-hidden rounded-[16px] border-[1px] bg-low-card active:opacity-90" style={{ borderColor: colors.lowOutline, width }}>
     <View className="bg-low-media" style={{ aspectRatio: 16 / 9 }}>
       {plan.photo === undefined
         ? <View className="flex-1 items-center justify-center"><CardIcon name="calendar" size={32} tone="muted" /></View>
@@ -83,7 +79,5 @@ export function PlanCard({ plan, past, width }: { plan: Plan; past: boolean; wid
         <Text className={cn(type.meta, "flex-1")} style={{ color: colors.lowMuted }}>{going} {past ? "went" : "going"}</Text>
       </View>
     </View>
-  </Pressable>
-  {match === undefined ? null : <MatchNote testID={`plan-match-${plan.id}`} text={matchReason(match)} />}
-  </View>;
+  </Pressable>;
 }
