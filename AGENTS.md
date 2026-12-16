@@ -11,7 +11,7 @@
 - Anything drawn over a photo uses the fixed `paper` and `charcoal` colours and the `onPhoto` icon tone. Why: photos stay bright in dark appearance.
 - Each Figma page's parts live in `expo/components/app/<page>/`, and its demo photos are bundled from `expo/assets/<page>/` with `require`. Why: Lovable asset URLs are relative and do not load on a phone.
 - Figma icons are vector paths in the page's `icons.ts`, drawn with `react-native-svg` through its `FigmaIcon`; an icon that arrives as a picture is traced to paths first. Why: pictures blur on dense screens and cannot follow light and dark.
-- A control without an approved destination is a pressable that calls `notifyUnavailable()` (`expo/lib/unavailable.ts`) and opens nothing; controls with their own "coming soon" banner keep it. A main page that is not built is marked `unavailable` in `expo/lib/tabs.ts`: both bars dim its button and never select it. Why: the user approves functionality page by page and wants every inert button to say so when tapped.
+- A control with no approved destination is a pressable calling `notifyUnavailable()` (`expo/lib/unavailable.ts`); existing "coming soon" banners stay. An unbuilt main page is `unavailable` in `expo/lib/tabs.ts`: both bars dim it and never select it. Why: the user wants every inert button to say so.
 - Cards, fields and the bottom bar share one surface tone (`low-card` and `tabBar`), and every text colour is checked for 4.5:1 against its surface. Why: the user asked for contrast checks, and the surface tone changes with the chosen palette.
 - The bottom bar takes its colours from the `tab*` entries in `expo/lib/theme.ts`, not from `primary`. Why: the bar is branded while pages without an approved design keep the scaffold colours.
 
