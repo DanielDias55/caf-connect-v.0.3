@@ -1,9 +1,8 @@
-import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 
-import { type Community, currentMemberId, plans } from "@/data/demo";
-import { cardBadges, isMember, upcomingPlan } from "@/lib/communityCards";
+import { type Community, currentMemberId } from "@/data/demo";
+import { cardBadges, isMember } from "@/lib/communityCards";
 import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
 import { cn } from "@/lib/utils";
@@ -16,6 +15,7 @@ import { CardIcon } from "./CardIcon";
 import { CardMedia } from "./CardMedia";
 import { SaveButton, ShareButton } from "./CommunityActions";
 import { Pill } from "./Pill";
+import { UpcomingPlanBox } from "./UpcomingPlanBox";
 
 /** A concise invitation to explore, with separate facts and one upcoming plan; the photo and the text open the community's page. */
 export function CommunityCard({ community, reason }: { community: Community; reason?: string }) {
@@ -25,9 +25,6 @@ export function CommunityCard({ community, reason }: { community: Community; rea
   const member = isMember(community, currentMemberId);
   const badges = cardBadges(community.badges, community.atmosphere, member);
   const organiser = person(community.organiserId);
-  const next = upcomingPlan(plans, community.id, Date.now());
-  const date = next ? new Date(next.startsAt).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) : "";
-  const time = next ? new Date(next.startsAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) : "";
   return <View className="gap-2">
   <View testID={`card-${community.id}`} className="rounded-[20px] bg-low-card" style={{ boxShadow: `0 6px 20px ${colors.cardShadow}` }}>
     <View className="overflow-hidden rounded-[20px] border-[1px]" style={{ borderColor: colors.lowOutline }}>
@@ -51,16 +48,7 @@ export function CommunityCard({ community, reason }: { community: Community; rea
           <Text className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>{community.memberCount} members</Text>
         </View>
         <Text numberOfLines={3} ellipsizeMode="tail" className={cn(type.body, "mt-3")} style={{ color: colors.lowBody }}>{community.about}</Text>
-        {next ? <View testID={`upcoming-${community.id}`} className="mt-3 flex-row items-center gap-3 rounded-[12px] border-[1px] p-3" style={{ borderColor: colors.lowOutline }}>
-          <View className="h-[56px] w-[56px] overflow-hidden rounded-[10px] bg-low-media">
-            {(next.photo ?? community.photo) !== undefined ? <Image source={next.photo ?? community.photo} style={{ width: "100%", height: "100%" }} contentFit="cover" accessibilityLabel={`Activity image for ${next.title}`} /> : <View className="flex-1 items-center justify-center"><CardIcon name="calendar" size={24} /></View>}
-          </View>
-          <View className="flex-1 gap-[2px]">
-            <Text className={type.badge} style={{ color: colors.lowMuted }}>Upcoming Plan</Text>
-            <Text numberOfLines={2} className={cn(type.supportingStrong, "text-ink")}>{next.title}</Text>
-            <Text className={type.meta} style={{ color: colors.lowMuted }}>{date} · {time}</Text>
-          </View>
-        </View> : null}
+        <UpcomingPlanBox community={community} testID={`upcoming-${community.id}`} className="mt-3" />
         </Pressable>
         <View testID={`actions-${community.id}`} className="mt-4 flex-row gap-2 border-t-[1px] pt-3" style={{ borderColor: colors.lowOutline }}>
           <ShareButton community={community} />

@@ -572,6 +572,16 @@ function inDays(days: number, hour: number, minute = 0): string {
   return d.toISOString();
 }
 
+/** The coming Friday at the given hour (today, when it is Friday and the hour has not passed), plus `plusDays`, so a plan tied to a weekday stays upcoming. */
+function comingFriday(hour: number, plusDays = 0): string {
+  const d = new Date();
+  let ahead = (5 - d.getDay() + 7) % 7;
+  if (ahead === 0 && d.getHours() >= hour) ahead = 7;
+  d.setDate(d.getDate() + ahead + plusDays);
+  d.setHours(hour, 0, 0, 0);
+  return d.toISOString();
+}
+
 /** Later today, so the Plans page always has something under "Today": 19:00, or about an hour and a half from now in the evening. */
 function tonight(): string {
   const d = new Date();
@@ -865,7 +875,7 @@ export const plans: Plan[] = [
     photo: require("@/assets/explore/mellemfolk-2.jpg"),
     title: "New volunteer intro evening",
     about: "Curious about volunteering but not sure where to start? Come for a free dinner, meet the people who run the café and try the coffee machine. No commitment: you decide afterwards whether a shift is for you.",
-    startsAt: inDays(2, 18, 0),
+    startsAt: comingFriday(18, 1),
     place: "Café Mellemfolk, Mejlgade 53",
     neighbourhood: "Latin Quarter",
     hostId: "m2",
@@ -874,6 +884,23 @@ export const plans: Plan[] = [
     attendeeIds: ["m26", "m27", "m22", "m19"],
     interestedIds: ["m6"],
     interests: ["Volunteering", "Coffee"],
+  },
+  {
+    id: "p19",
+    joinMode: "open",
+    setting: "indoor",
+    distanceKm: 0.7,
+    title: "Quiz Night",
+    about: "Teams of four, six rounds and a prize for the table with the best team name. Come alone and we will find you a team at the bar. Questions are in English.",
+    // The user's date: Friday at 20:00. It comes before the café's other plans so the card shows it as the upcoming plan.
+    startsAt: comingFriday(20),
+    place: "Café Mellemfolk, Mejlgade 53",
+    neighbourhood: "Latin Quarter",
+    hostId: "m2",
+    communityId: "c10",
+    spots: 32,
+    attendeeIds: ["m26", "m27", "m19", "m6", "m3"],
+    interests: ["Board games"],
   },
   {
     id: "p18",

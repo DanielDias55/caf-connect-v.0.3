@@ -9,6 +9,7 @@ import { CardMedia } from "@/components/app/communities/CardMedia";
 import { SaveButton, ShareButton } from "@/components/app/communities/CommunityActions";
 import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
 import { Pill } from "@/components/app/communities/Pill";
+import { UpcomingPlanBox } from "@/components/app/communities/UpcomingPlanBox";
 import { Avatar } from "@/components/app/community-detail/Avatar";
 import type { Community } from "@/data/demo";
 import { banner, profilesSoon } from "@/lib/banner";
@@ -66,6 +67,7 @@ export function EstablishedCard({ community, reason, spotlighted = false }: { co
             </View>
           </View>
           <Text numberOfLines={4} className={type.body} style={{ color: colors.lowBody }}>{community.about}</Text>
+          {spotlighted ? <UpcomingPlanBox community={community} testID={`explore-upcoming-${community.id}`} /> : null}
           {community.highlights && community.highlights.length > 0 ? <View testID={`explore-highlights-${community.id}`} className="gap-3 rounded-[12px] border-[1px] p-4" style={{ borderColor: colors.lowOutline }}>
             <Text className={cn(type.supportingStrong, "text-ink")}>What’s it like to be part of it</Text>
             <View className="gap-3">
