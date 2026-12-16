@@ -2,6 +2,7 @@ import { useRouter } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 
+import { MatchNote } from "@/components/app/MatchNote";
 import { HostLine } from "@/components/app/HostLine";
 import { CardIcon } from "@/components/app/communities/CardIcon";
 import { CardMedia } from "@/components/app/communities/CardMedia";
@@ -40,7 +41,8 @@ export function EstablishedCard({ community, reason, spotlighted = false }: { co
     const member = person(entry.memberId);
     return member ? [{ member, role: entry.role }] : [];
   });
-  return <View testID={`explore-card-${community.id}`} className="rounded-[20px] bg-low-card" style={{ boxShadow: `0 6px 20px ${colors.cardShadow}` }}>
+  return <View className="gap-2">
+  <View testID={`explore-card-${community.id}`} className="rounded-[20px] bg-low-card" style={{ boxShadow: `0 6px 20px ${colors.cardShadow}` }}>
     <View className="overflow-hidden rounded-[20px] border-[1px]" style={{ borderColor: colors.lowOutline }}>
       <View className="bg-low-media" style={{ aspectRatio: 366 / 414 }}>
         <CardMedia community={community} onPress={open} />
@@ -64,21 +66,17 @@ export function EstablishedCard({ community, reason, spotlighted = false }: { co
             </View>
           </View>
           <Text numberOfLines={4} className={type.body} style={{ color: colors.lowBody }}>{community.about}</Text>
-          {reason === undefined ? null : <View testID={`explore-reason-${community.id}`} className="flex-row items-center gap-2 rounded-[12px] bg-brand/10 px-3 py-2">
-            <FigmaIcon name="discovery" width={20} tone="brand" />
-            <Text className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>{reason}</Text>
-          </View>}
-          {community.highlights && community.highlights.length > 0 ? <View testID={`explore-highlights-${community.id}`} className="gap-3 rounded-[12px] border-[1px] border-brand/20 p-4" style={{ backgroundColor: colors.lowSelected }}>
+          {community.highlights && community.highlights.length > 0 ? <View testID={`explore-highlights-${community.id}`} className="gap-3 rounded-[12px] border-[1px] p-4" style={{ backgroundColor: colors.lowCalm, borderColor: colors.lowCalmOutline }}>
             <Text className={cn(type.supportingStrong, "text-ink")}>What’s it like to be part of it</Text>
             <View className="gap-3">
               {community.highlights.map((line) => <View key={line.text} className="flex-row items-center gap-3">
-                <View className="h-[32px] w-[32px] items-center justify-center rounded-full bg-low-card"><CardIcon name={line.icon} size={18} tone="brand" /></View>
+                <View className="h-[32px] w-[32px] items-center justify-center rounded-full bg-low-card"><CardIcon name={line.icon} size={18} tone="calm" /></View>
                 <Text className={cn(type.meta, "flex-1")} style={{ color: colors.lowBody }}>{line.text}</Text>
               </View>)}
             </View>
           </View> : null}
-          {community.startNote === undefined ? null : <View testID={`explore-start-${community.id}`} className="flex-row items-center gap-3 rounded-[12px] border-[1px] border-brand/20 p-4" style={{ backgroundColor: colors.lowSelected }}>
-            <View className="h-[44px] w-[44px] items-center justify-center rounded-full bg-low-card"><CardIcon name="sunrise" size={26} tone="brand" /></View>
+          {community.startNote === undefined ? null : <View testID={`explore-start-${community.id}`} className="flex-row items-center gap-3 rounded-[12px] border-[1px] p-4" style={{ backgroundColor: colors.lowCalm, borderColor: colors.lowCalmOutline }}>
+            <View className="h-[44px] w-[44px] items-center justify-center rounded-full bg-low-card"><CardIcon name="sunrise" size={26} tone="calm" /></View>
             <View className="flex-1 gap-1">
               <Text className={cn(type.supportingStrong, "text-ink")}>Newcomer approved</Text>
               <Text className={type.meta} style={{ color: colors.lowBody }}>{community.startNote}</Text>
@@ -108,5 +106,7 @@ export function EstablishedCard({ community, reason, spotlighted = false }: { co
         </View>
       </View>
     </View>
+  </View>
+  {reason === undefined ? null : <MatchNote testID={`explore-reason-${community.id}`} text={reason} />}
   </View>;
 }

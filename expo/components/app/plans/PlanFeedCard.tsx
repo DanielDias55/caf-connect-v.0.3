@@ -6,6 +6,7 @@ import { CardIcon } from "@/components/app/communities/CardIcon";
 import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
 import { Pill } from "@/components/app/communities/Pill";
 import { Avatar } from "@/components/app/community-detail/Avatar";
+import { MatchNote } from "@/components/app/MatchNote";
 import { HostLine } from "@/components/app/HostLine";
 import { currentMemberId, friendIds, type Plan } from "@/data/demo";
 import { attendeeStack, firstName } from "@/lib/communityDetail";
@@ -54,7 +55,8 @@ export function PlanFeedCard({ plan, reason }: { plan: Plan; reason?: string }) 
   const own = ownStatus(status, state.interested.includes(plan.id));
   const organiser = community ? community.name : host ? `Hosted by ${firstName(host.name)}` : undefined;
 
-  return <Pressable testID={`plan-card-${plan.id}`} accessibilityRole="button" accessibilityLabel={`Open ${plan.title}`}
+  return <View className="gap-2">
+  <Pressable testID={`plan-card-${plan.id}`} accessibilityRole="button" accessibilityLabel={`Open ${plan.title}`}
     onPress={() => router.push(`/plan/${plan.id}`)} className="rounded-[20px] bg-low-card active:opacity-90" style={{ boxShadow: `0 6px 20px ${colors.cardShadow}` }}>
     <View className="overflow-hidden rounded-[20px] border-[1px]" style={{ borderColor: colors.lowOutline }}>
       {plan.photo === undefined ? null : <View testID={`plan-photo-${plan.id}`} className="bg-low-media" style={{ aspectRatio: 16 / 9 }}>
@@ -87,10 +89,6 @@ export function PlanFeedCard({ plan, reason }: { plan: Plan; reason?: string }) 
             {plan.joinMode === "approval" ? <Pill label="Host approves" /> : null}
             {plan.interests.map((interest) => <Pill key={interest} label={interest} />)}
           </View>
-          {reason === undefined ? null : <View testID={`plan-reason-${plan.id}`} className="flex-row items-center gap-2 rounded-[12px] bg-brand/10 px-3 py-2">
-            <FigmaIcon name="discovery" width={20} tone="brand" />
-            <Text className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>{reason}</Text>
-          </View>}
           {friends ? <View className="flex-row items-center gap-2">
             <FriendsMark />
             <Text className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>{friends}</Text>
@@ -103,5 +101,7 @@ export function PlanFeedCard({ plan, reason }: { plan: Plan; reason?: string }) 
         </View>
       </View>
     </View>
-  </Pressable>;
+  </Pressable>
+  {reason === undefined ? null : <MatchNote testID={`plan-reason-${plan.id}`} text={reason} />}
+  </View>;
 }

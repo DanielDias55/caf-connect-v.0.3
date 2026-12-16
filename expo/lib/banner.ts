@@ -99,11 +99,6 @@ export const mapSoon: Banner = {
   title: "Map of Aarhus coming soon",
   body: "You’ll be able to see communities and plans on a map of the city.",
 };
-export const interestsSoon: Banner = {
-  title: "Editing interests coming soon",
-  body: "You’ll be able to change what Explore picks for you here.",
-};
-
 let current: ShownBanner | null = null;
 let nextId = 1;
 const listeners = new Set<() => void>();

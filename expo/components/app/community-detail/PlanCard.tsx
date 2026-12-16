@@ -7,6 +7,8 @@ import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
 import { Pill } from "@/components/app/communities/Pill";
 import { currentMemberId, type Member, members, type Plan } from "@/data/demo";
 import { attendeeStack, firstName, planMatch } from "@/lib/communityDetail";
+import { MatchNote } from "@/components/app/MatchNote";
+import { matchReason } from "@/lib/explore";
 import { PLAN_FROM_COMMUNITY } from "@/lib/planDetail";
 import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
@@ -33,8 +35,9 @@ export function PlanCard({ plan, past, width }: { plan: Plan; past: boolean; wid
   const stack = attendeeStack(plan.attendeeIds);
   const shown = stack.shown.flatMap((id) => person(id) ?? []);
   const match = planMatch(plan.interests, person(currentMemberId)?.interests ?? []);
-  return <Pressable testID={`plan-${plan.id}`} accessibilityRole="button" accessibilityLabel={`Open ${plan.title}`} onPress={() => router.push({ pathname: "/plan/[id]", params: { id: plan.id, from: PLAN_FROM_COMMUNITY } })}
-    className="overflow-hidden rounded-[16px] border-[1px] bg-low-card active:opacity-90" style={{ width, borderColor: colors.lowOutline }}>
+  return <View className="gap-2" style={{ width }}>
+  <Pressable testID={`plan-${plan.id}`} accessibilityRole="button" accessibilityLabel={`Open ${plan.title}`} onPress={() => router.push({ pathname: "/plan/[id]", params: { id: plan.id, from: PLAN_FROM_COMMUNITY } })}
+    className="flex-1 overflow-hidden rounded-[16px] border-[1px] bg-low-card active:opacity-90" style={{ borderColor: colors.lowOutline }}>
     <View className="bg-low-media" style={{ aspectRatio: 16 / 9 }}>
       {plan.photo === undefined
         ? <View className="flex-1 items-center justify-center"><CardIcon name="calendar" size={32} tone="muted" /></View>
@@ -79,10 +82,8 @@ export function PlanCard({ plan, past, width }: { plan: Plan; past: boolean; wid
         </View>
         <Text className={cn(type.meta, "flex-1")} style={{ color: colors.lowMuted }}>{going} {past ? "went" : "going"}</Text>
       </View>
-      {match === undefined ? null : <View testID={`plan-match-${plan.id}`} className="mt-auto flex-row items-center gap-2 border-t-[1px] pt-3" style={{ borderColor: colors.lowOutline }}>
-        <FigmaIcon name="discovery" width={18} tone="brand" />
-        <Text className={cn(type.chip, "flex-1 text-brand-deep")}>Matches your interest in {match.toLowerCase()}</Text>
-      </View>}
     </View>
-  </Pressable>;
+  </Pressable>
+  {match === undefined ? null : <MatchNote testID={`plan-match-${plan.id}`} text={matchReason(match)} />}
+  </View>;
 }

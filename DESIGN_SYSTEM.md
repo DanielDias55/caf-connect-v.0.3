@@ -42,6 +42,9 @@ CaféConnect helps newcomers to a city (pilot: exchange students in Aarhus) and 
 | Accent | `brand`, `iconBrand` | `#E26D28` | `#E26D28` fill, `#F0935A` icons | Fact icons, primary button fill, chosen outline |
 | Accent text | `brand-deep`, `lowSelectedText` | `#A84810` | `#F0935A` | Links, chosen labels, current tab |
 | Chosen fill | `lowSelected`, `tabIndicator` | `#FDF1EB` | `#3A2418` | Chosen filter, current tab backing |
+| Calm note fill | `lowCalm` | `#EEF4EF` | `#1F2A23` | Informational note boxes inside a card (what a community is like, newcomer approved) |
+| Calm note outline | `lowCalmOutline` | `#D3E2D7` | `#34463A` | Hairline around a calm note box |
+| Calm note icon | `lowCalmIcon` | `#3D6B4F` | `#8FC0A0` | Icons inside a calm note box |
 | On accent | `onAccent` | `#FFFFFF` | `#FFFFFF` | Label and icon on the primary button |
 
 ### Fixed colours (never change with appearance)
@@ -127,7 +130,7 @@ Rules:
 | Feed cards | 20 |
 | Notification banner | 18 |
 | Action buttons | 14 |
-| Boxes inside a card (upcoming plan, match reason) | 12 |
+| Boxes inside a card (upcoming plan, note boxes) | 12 |
 | Tags and status badges | 10 (small: 8) |
 | Search field, filter chips, slider, bottom bar | Fully round |
 
@@ -189,6 +192,6 @@ Short, warm and plain. Sentence case. Say what happened and nothing more: "Reque
 ## Explore cards
 
 - **Page order**: heading "Explore Aarhus" with two 44pt round top buttons (Saved, Map) and the interest pills with an "Edit" link; then every community card under "A good place to start"; then every plan card under "No plans? You might like these". Community and plan cards are never mixed.
-- **Established community card** (`EstablishedCard`): the community card for an organisation. Photo 366:414 with fixed `paper` label "Established community" and, when spotlighted, a `charcoal` label "Spotlighted"; then tags, title (`cardTitle`), host line naming the person who runs it ("Hosted by Mads"), member count with accent icon, description (`body`, four lines), the match reason on a soft accent strip, a "What's it like to be part of it" box (chosen fill `lowSelected` with a 20% accent hairline, radius 12, `supportingStrong` heading, `meta` lines each beside an accent icon in a 32pt round card-surface badge), an optional "Newcomer approved" note (same warm surface, accent sunrise icon in a 44pt round badge, `supportingStrong` lead and `meta` text), optional named people (44pt picture, name, role, chevron, 64pt rows), and Share and Save.
-- **Match reason strip**: accent icon and `chip` text on a 10% accent fill, radius 12; used on community cards, plan cards and Explore cards alike.
+- **Established community card** (`EstablishedCard`): the community card for an organisation. Photo 366:414 with fixed `paper` label "Established community" and, when spotlighted, a `charcoal` label "Spotlighted"; then tags, title (`cardTitle`), host line naming the person who runs it ("Hosted by Mads"), member count with accent icon, description (`body`, four lines), a "What's it like to be part of it" box (calm sage fill `lowCalm` with a `lowCalmOutline` hairline, radius 12, `supportingStrong` heading, `meta` lines each beside a sage `lowCalmIcon` icon in a 32pt round card-surface badge), an optional "Newcomer approved" note (same sage surface, sage sunrise icon in a 44pt round badge, `supportingStrong` lead and `meta` text), optional named people (44pt picture, name, role, chevron, 64pt rows), and Share and Save.
+- **Match note** (`MatchNote`): accent icon (18) and `chip` text in `brand-deep`, with no fill, placed on the page 8pt under its card and never inside it; used under community cards, plan cards, Explore cards and the plan cards inside a community page alike.
 - **Section**: `sectionHeading` with one `supporting` line under it, 12pt above its cards, 32pt between sections.

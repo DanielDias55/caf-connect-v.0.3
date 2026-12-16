@@ -4,13 +4,12 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PageEnding } from "@/components/app/PageEnding";
 import { CardIcon } from "@/components/app/communities/CardIcon";
 import { FigmaIcon } from "@/components/app/communities/FigmaIcon";
-import { Pill } from "@/components/app/communities/Pill";
 import { EstablishedCard } from "@/components/app/explore/EstablishedCard";
 import { PlanFeedCard } from "@/components/app/plans/PlanFeedCard";
 import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { communities, currentMemberId, exploreInterests, exploreSpotlight, exploreStartIds, plans } from "@/data/demo";
 import { suggestPlans } from "@/lib/explore";
-import { type Banner, banner, interestsSoon, mapSoon, savedSoon } from "@/lib/banner";
+import { type Banner, banner, mapSoon, savedSoon } from "@/lib/banner";
 import { tick } from "@/lib/haptics";
 import { readable } from "@/lib/layout";
 import { exploreEnding } from "@/lib/pageEndings";
@@ -36,10 +35,9 @@ function Section({ title, note, children }: { title: string; note: string; child
 
 /** A quiet round button at the top of the page. What it opens is not built yet, so it only says so. */
 function TopButton({ label, soon, testID, children }: { label: string; soon: Banner; testID: string; children: React.ReactNode }) {
-  const colors = useThemeColors();
-  return <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={`${label}, coming soon`}
-    onPress={() => { tick(); banner.show(soon); }}
-    className="h-[44px] w-[44px] items-center justify-center rounded-full border-[1px] bg-low-card active:opacity-70" style={{ borderColor: colors.lowOutline }}>
+  // A bare 24pt icon like the other page headers; the touch area reaches 44pt through hitSlop.
+  return <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={`${label}, coming soon`} hitSlop={10}
+    onPress={() => { tick(); banner.show(soon); }} className="active:opacity-60">
     {children}
   </Pressable>;
 }
@@ -62,28 +60,18 @@ export default function ExploreScreen() {
       style={{ flex: 1, backgroundColor: colors.lowBackground }}
       contentInsetAdjustmentBehavior="automatic"
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={{ ...readable, paddingTop: top + 13, paddingBottom: clearance + 20, paddingHorizontal: 20, gap: 32 }}
+      contentContainerStyle={{ ...readable, paddingTop: top + 13, paddingBottom: clearance + 20, paddingHorizontal: 18, gap: 32 }}
     >
-      <View className="gap-3">
-        <View className="flex-row items-start gap-3">
-          <View className="flex-1 gap-1">
-            <Text accessibilityRole="header" className={cn(type.pageTitle, "text-ink")}>Explore Aarhus</Text>
-            <Text className={type.supporting} style={{ color: colors.lowMuted }}>Picked for your first weeks in the city, from what you told us you like.</Text>
-          </View>
-          <View className="flex-row gap-2">
-            <TopButton testID="explore-saved" label="Saved" soon={savedSoon}><FigmaIcon name="saved" width={20} /></TopButton>
-            <TopButton testID="explore-map" label="Map of Aarhus" soon={mapSoon}><CardIcon name="map" size={20} /></TopButton>
+      <View>
+        <View className="flex-row items-center justify-between">
+          <Text accessibilityRole="header" className={cn(type.pageTitle, "flex-1 text-ink")}>Explore Aarhus</Text>
+          {/* The same plain icons, size and spacing as the Communities and Plans headers. */}
+          <View className="flex-row items-center gap-3 pl-3">
+            <TopButton testID="explore-saved" label="Saved" soon={savedSoon}><FigmaIcon name="savedCommunities" width={24} /></TopButton>
+            <TopButton testID="explore-map" label="Map of Aarhus" soon={mapSoon}><CardIcon name="map" size={24} /></TopButton>
           </View>
         </View>
-        <View testID="explore-interests" className="flex-row flex-wrap items-center gap-2">
-          {exploreInterests.map((interest) => <Pill key={interest.label} label={interest.label} />)}
-          <Pill label="Open to something new" tone="outline" />
-          <Pressable testID="explore-edit-interests" accessibilityRole="button" accessibilityLabel="Edit your interests, coming soon"
-            onPress={() => { tick(); banner.show(interestsSoon); }} className="min-h-[44px] min-w-[44px] flex-row items-center gap-1 px-1 active:opacity-70">
-            <FigmaIcon name="edit" width={16} tone="selected" />
-            <Text className={type.badge} style={{ color: colors.lowSelectedText }}>Edit</Text>
-          </Pressable>
-        </View>
+        <Text className={cn(type.supporting, "mt-1")} style={{ color: colors.lowMuted }}>Personalised picks for your first weeks in the city.</Text>
       </View>
       {starts.length > 0 ? <Section title="A good place to start" note="Communities many newcomers begin with, each run by someone you can ask.">
         <View testID="explore-communities" className="gap-5">

@@ -7,6 +7,7 @@ import { cardBadges, isMember, upcomingPlan } from "@/lib/communityCards";
 import { useThemeColors } from "@/lib/theme";
 import { type } from "@/lib/typography";
 import { cn } from "@/lib/utils";
+import { MatchNote } from "@/components/app/MatchNote";
 import { HostLine } from "@/components/app/HostLine";
 import { firstName } from "@/lib/communityDetail";
 import { person } from "@/lib/planData";
@@ -14,7 +15,6 @@ import { StatusBadge } from "@/components/app/StatusBadge";
 import { CardIcon } from "./CardIcon";
 import { CardMedia } from "./CardMedia";
 import { SaveButton, ShareButton } from "./CommunityActions";
-import { FigmaIcon } from "./FigmaIcon";
 import { Pill } from "./Pill";
 
 /** A concise invitation to explore, with separate facts and one upcoming plan; the photo and the text open the community's page. */
@@ -28,7 +28,8 @@ export function CommunityCard({ community, reason }: { community: Community; rea
   const next = upcomingPlan(plans, community.id, Date.now());
   const date = next ? new Date(next.startsAt).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) : "";
   const time = next ? new Date(next.startsAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) : "";
-  return <View testID={`card-${community.id}`} className="rounded-[20px] bg-low-card" style={{ boxShadow: `0 6px 20px ${colors.cardShadow}` }}>
+  return <View className="gap-2">
+  <View testID={`card-${community.id}`} className="rounded-[20px] bg-low-card" style={{ boxShadow: `0 6px 20px ${colors.cardShadow}` }}>
     <View className="overflow-hidden rounded-[20px] border-[1px]" style={{ borderColor: colors.lowOutline }}>
       <View className="bg-low-media" style={{ aspectRatio: 366 / 414 }}>
         <CardMedia community={community} onPress={open} />
@@ -60,10 +61,6 @@ export function CommunityCard({ community, reason }: { community: Community; rea
             <Text className={type.meta} style={{ color: colors.lowMuted }}>{date} · {time}</Text>
           </View>
         </View> : null}
-        {reason !== undefined ? <View className="mt-3 flex-row items-center gap-2 rounded-[12px] bg-brand/10 px-3 py-2">
-          <FigmaIcon name="discovery" width={20} tone="brand" />
-          <Text className={cn(type.chip, "flex-1")} style={{ color: colors.lowBody }}>{reason}</Text>
-        </View> : null}
         </Pressable>
         <View testID={`actions-${community.id}`} className="mt-4 flex-row gap-2 border-t-[1px] pt-3" style={{ borderColor: colors.lowOutline }}>
           <ShareButton community={community} />
@@ -71,5 +68,7 @@ export function CommunityCard({ community, reason }: { community: Community; rea
         </View>
       </View>
     </View>
+  </View>
+  {reason === undefined ? null : <MatchNote testID={`reason-${community.id}`} text={reason} />}
   </View>;
 }
