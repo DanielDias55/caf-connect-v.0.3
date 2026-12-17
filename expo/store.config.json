@@ -4,8 +4,8 @@
     "info": {
       "en-US": {
         "title": "CaféConnect",
-        "subtitle": "Find Plans, Meet Locals",
-        "description": "Meet people who share your interests, one plan at a time.\n\nCaféConnect helps you find communities that fit your tastes and the plans they organise near you. Browse by topic, atmosphere, location, language and more, then join the ones that feel right.\n\nDiscover communities\nFilter by topics, community type, atmosphere and practical preferences. Communities you join are kept together in one place, so they are easy to find again.\n\nSee what's on\nEach community has its own plans, members and activity. Check who is going, read about the plan and meet your host. Mark a plan as interested to come back to it later, or join with a slide to confirm.\n\nFind plans that suit you\nFilter plans by activity type, date, neighbourhood and how near they are. Recurring plans are clearly marked, and a calendar keeps what you have joined in view.\n\nStay in the loop\nTurn on notifications to hear whenever a community posts a new plan. Browse posts, see pinned updates, and sort or filter members and activity to find what matters.\n\nShare a community or a plan with friends and make the next meetup a good one.",
+        "subtitle": "Find were you belong",
+        "description": "Moving to a new city is exciting, but finding your people isn't always easy.\n\nCaféConnect helps exchange students discover local activities, meet like-minded people and find communities where they feel they belong.\n\n**Discover what’s happening**\nExplore activities, events and communities that match your interests in your host city.\n\n**Find your people**\nConnect with other exchange students, local residents and community hosts who share your interests.\n\n**Join with confidence**\nSee what an activity involves, who's going and whether it feels right for you before deciding to join.\n\n**Become part of something**\nGo beyond one-off encounters and discover local communities built around shared interests and experiences.\n\nCaféConnect is designed to make it easier to take the first step towards meaningful connections in an unfamiliar city.\n\nFind your people. Discover your community.",
         "keywords": [
           "meetup",
           "friends",
@@ -13,11 +13,11 @@
           "social",
           "groups",
           "local",
-          "calendar",
+          "community",
           "neighbourhood",
           "hobby",
-          "join",
-          "people"
+          "exchange",
+          "new to the city"
         ],
         "promoText": ""
       }
